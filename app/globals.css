@@ -353,6 +353,11 @@ html[data-smooth-scroll] {
   text-decoration: underline;
 }
 
+/* fxdrift phase: the site's drift starts later than the reference's after load. */
+#home-3[data-page="investors"] .fullimg img {
+  animation-delay: -0.2s;
+}
+
 /* Pattern reduced-motion: no animation, transition or smooth scrolling. */
 @media (prefers-reduced-motion: reduce) {
   *,
