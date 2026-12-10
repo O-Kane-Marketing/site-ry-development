@@ -52,20 +52,41 @@
 .xl.hold .xr.act .xtm,.xl.off .xr.act .xtm{animation-play-state:paused}
 @keyframes xtm{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
+.xhow{height:calc(707*var(--u))}
+.xhow .xg{top:calc(335*var(--u))}
+.xsp .xbtn{position:absolute;left:var(--x1);top:calc(927*var(--u))}
+.xsp.dk .btn{border-color:rgba(245,245,237,.72);color:var(--cream)}
+.xsp.dk .btn:not(.fill):hover{color:var(--ink);border-color:var(--cream)}
 .xtrk{height:calc(707*var(--u))}
+.xtrk.xtl{height:calc(753*var(--u))}
+.xtrk>.pager{position:absolute;left:var(--x1);top:calc(231*var(--u));width:var(--s3)}
+.xtrk.xtl>.pager{top:calc(311*var(--u))}
+.xtrk.xtl>.xh{width:var(--w4)}
 .xvw{position:absolute;left:0;right:0;top:calc(335*var(--u));overflow:hidden;padding-left:var(--x1)}
+.xtrk.xtl .xvw{top:calc(415*var(--u))}
 .xtk{display:flex;gap:var(--gt);transition:transform .9s var(--ease-out);will-change:transform}
 .xtk .xit{flex:none;width:var(--w2)}
 .xvw.drag .xtk{transition:none}
 
 @media (min-width:1024px){
   .hero.hx .hero-t{bottom:calc(40*var(--u))}
+  .hero.hx.hi .hero-t{bottom:calc(120*var(--u))}
+  .hero.hx.hi .lede{width:calc(685*var(--u));bottom:calc(40*var(--u));font-size:calc(16*var(--fu));line-height:calc(22*var(--fu));font-weight:500;text-transform:uppercase;letter-spacing:-.03em}
+  .hero .xpb{position:absolute;z-index:2;right:var(--gm);bottom:calc(40*var(--u));border:1px solid rgba(245,245,237,.72);height:min(calc(48*var(--u)),48px);
+    padding:0 calc(25*var(--u));display:inline-flex;align-items:center;font-size:calc(14*var(--fu));text-transform:uppercase;color:var(--cream);--wipe:var(--cream);
+    transition:color .5s var(--ease),border-color .5s var(--ease)}
+  .hero .xpb:hover,.hero .xpb:focus-visible{color:var(--ink);border-color:var(--cream)}
 }
 
 @media (max-width:1023px){
   .xs,#home-3 .xs{height:auto;padding:var(--gv) var(--gm);display:flex;flex-direction:column}
   .xs>.eyebrow{position:static;margin-bottom:28px}
-  .xs>.xh{position:static;width:auto;font-size:36px;line-height:1;margin-bottom:40px}
+  .xs>.xh,.xtrk.xtl>.xh{position:static;width:auto;font-size:36px;line-height:1;margin-bottom:40px}
+  .xsp .xbtn{position:static;margin-top:8px}
+  .xtrk>.pager,.xtrk.xtl>.pager{position:static;width:100%;margin-bottom:32px}
+  .hero.hx.hi .hero-t{bottom:calc(var(--gv) + 170px)}
+  .hero .xpb{position:absolute;z-index:2;left:var(--gm);bottom:calc(var(--gv) + 76px);border:1px solid rgba(245,245,237,.72);height:44px;padding:0 22px;
+    display:inline-flex;align-items:center;font-size:13px;text-transform:uppercase;color:var(--cream)}
   .xit,.xr{font-size:18px}
   .xit em{font-size:12px}
   .xit.big em{font-size:56px}
@@ -90,7 +111,10 @@
   .hero.hx .hero-t{bottom:var(--gv)}
 }
 @media (min-width:601px) and (max-width:1023px){
-  .xs>.xh{font-size:56px}
+  .xs>.xh,.xtrk.xtl>.xh{font-size:56px}
+  .hero.hx.hi .hero-t{bottom:calc(var(--gv) + 190px)}
+  .hero.hx.hi .lede{bottom:var(--gv)}
+  .hero .xpb{bottom:calc(var(--gv) + 76px);font-size:14px;height:48px}
   .xg{grid-template-columns:1fr 1fr;column-gap:var(--gt)}
   .xit,.xr{font-size:20px}
   .xtk .xit{width:calc(var(--cw)*3 + var(--gt)*2)}
@@ -126,15 +150,29 @@
 @media (min-width:1024px){
   .xit,.xr{font-size:calc(20*var(--fu));line-height:1.4}
   .xsp .xl,.xsp.rt .xl{top:auto;bottom:calc(120*var(--u));height:auto}
+  .xdemo{height:calc(935*var(--u))}
+  .xdemo .xim{height:calc(480*var(--u))}
+  .xdemo .xgrp{position:absolute;left:var(--x1);bottom:calc(120*var(--u));width:var(--w2);display:flex;flex-direction:column;align-items:flex-start;gap:calc(40*var(--u))}
+  .xdemo .xgrp .xpar{position:static;width:auto}
+  .xdemo .xgrp .xbtn{position:static}
+  .hero.hx.hi .hero-t{bottom:calc(40*var(--u) + 44*var(--fu) + 24*var(--u))}
+  .hero.hx.hi .lede{text-wrap:balance}
   .why .stat{align-self:end;margin-top:0}
   .why .stat span,.why .copy p:last-child{text-box:trim-end cap alphabetic}
+}
+@media (max-width:1023px){
+  .xdemo{height:auto}
+  .xdemo .xgrp{position:static;width:auto;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+  .xdemo .xgrp .xpar{margin-bottom:0}
+  .xdemo .xgrp .xbtn{margin-top:0}
 }
 .rel3 .rdesc p{text-box:trim-end cap alphabetic}
 p,blockquote,li,figcaption,.lede,.xpar,.xp,.rdesc,.copy,.xd,small,h1,h2,h3,.ttl,.tx b{text-wrap:pretty}
 
 @media (min-width:1024px){
   .xst{height:calc(800*var(--u))}
-  .xtrk{height:calc(666*var(--u))}
+  .xhow,.xtrk{height:calc(666*var(--u))}
+  .xtrk.xtl{height:calc(718*var(--u))}
   #home-3 .pil3.pilH,#home-3 .pil3.pilH.pcq{height:calc(605*var(--u))}
   .inv{height:calc(1160*var(--u))}
   .look2.cream.ctaink.cta-c{height:calc(381*var(--u))}
@@ -155,6 +193,7 @@ h1,h2,.ttl{text-wrap:balance}
   .xsp:not(.xdemo) .xim{height:var(--xph)}
 }
 .look2.cream.ctaink.cta-c:not(.cta-dk) a.cta{color:#E04200}
+.hero .xpb{font-weight:500;letter-spacing:.01em}
 .xmulti img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-out)}
 .xmulti img.on{opacity:1}
 @media (min-width:1024px){.xpt>.xs{position:sticky}}

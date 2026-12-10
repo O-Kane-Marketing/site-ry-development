@@ -258,4 +258,30 @@
   #home-3[data-page="buyers"] .pil3.pilH{height:calc(377.5*var(--u) + 2*var(--sp))}
   #home-3[data-page="buyers"] .pil3.pilH > :nth-child(1),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(2),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(3),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
 }
+@media (min-width:1024px){
+  #home-3[data-page="investors"] .xs.cr.xhow{height:calc(450.3*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .xs.cr.xhow > :nth-child(1),#home-3[data-page="investors"] .xs.cr.xhow > :nth-child(2),#home-3[data-page="investors"] .xs.cr.xhow > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .inv{height:calc(937*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .inv > :nth-child(1),#home-3[data-page="investors"] .inv > :nth-child(2),#home-3[data-page="investors"] .inv > :nth-child(3),#home-3[data-page="investors"] .inv > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.dk.xsp.xdemo{height:calc(695*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .xs.dk.xsp.xdemo > :nth-child(1),#home-3[data-page="investors"] .xs.dk.xsp.xdemo > :nth-child(2),#home-3[data-page="investors"] .xs.dk.xsp.xdemo > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.dk.xsp.xdemo > :nth-child(4){translate:0 calc(120*var(--u) - var(--sp))}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl{height:calc(502.3*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl > :nth-child(1),#home-3[data-page="investors"] .xs.cr.xtrk.xtl > :nth-child(2),#home-3[data-page="investors"] .xs.cr.xtrk.xtl > :nth-child(3),#home-3[data-page="investors"] .xs.cr.xtrk.xtl > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+}
+@media (min-width:1440px){
+  #home-3[data-page="investors"] .xs.cr.xhow{height:calc(293.4*var(--u) + 2*var(--sp) + 156.9px)}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl{height:calc(457.3*var(--u) + 2*var(--sp) + 45.0px)}
+}
+@media (min-width:1441px) and (max-width:1800px){#home-3[data-page="investors"] .xs.cr.xhow{height:calc(293.4*var(--u) + 2*var(--sp) + 156.9px + 0.07*(100vw - 1440px))}}
+@media (min-width:1801px) and (max-width:1846px){#home-3[data-page="investors"] .xs.cr.xhow{height:calc(293.4*var(--u) + 2*var(--sp) + 156.9px + 25.3px + 0.067*(100vw - 1801px))}}
+@media (min-width:1847px) and (max-width:1919px){#home-3[data-page="investors"] .xs.cr.xhow{height:calc(293.4*var(--u) + 2*var(--sp) + 156.9px - 0.07*(1920px - 100vw))}}
+@media (min-width:1024px){
+  #home-3[data-page="investors"] .inv{height:calc(642*var(--u) + 160*var(--fu) + 80px + 2*var(--sp))}
+  #home-3[data-page="investors"] .inv ol,#home-3[data-page="investors"] .inv .panel{top:calc(120*var(--u) + 160*var(--fu) + 80px)}
+  #home-3[data-page="investors"] .inv .btns{top:calc(120*var(--u) + 160*var(--fu) + 80px + var(--ph) - min(calc(48*var(--u)),48px))}
+}
+@media (min-width:601px) and (max-width:1023px){
+  #home-3[data-page="investors"] .inv ol,#home-3[data-page="investors"] .inv .panel{margin-top:80px}
+}
 html.menu-open #cmt{display:none!important}
