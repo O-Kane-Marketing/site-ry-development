@@ -68,6 +68,14 @@
 .xtk .xit{flex:none;width:var(--w2)}
 .xvw.drag .xtk{transition:none}
 
+.xnum{height:calc(633*var(--u))}
+.xnum .xg{top:calc(335*var(--u))}
+.xgal{height:auto;padding:calc(335*var(--u)) var(--x1) calc(120*var(--u))}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gt);row-gap:calc(120*var(--u));align-items:start}
+.xgrid .fig2{width:auto}
+.xgrid .fig2 .ph{height:auto;aspect-ratio:2/3}
+.xgrid .fig2.sm .ph{aspect-ratio:427/400}
+
 @media (min-width:1024px){
   .hero.hx .hero-t{bottom:calc(40*var(--u))}
   .hero.hx.hi .hero-t{bottom:calc(120*var(--u))}
@@ -93,6 +101,10 @@
   .xit{gap:16px;padding:18px 0 28px}
   .xit .tx{gap:14px}
   .xg{position:static;grid-template-columns:1fr;row-gap:0}
+  .xnum .xg,.xnum{height:auto}
+  .xgal{padding:var(--gv) var(--gm)}
+  .xgal>.xh{position:static;width:auto}
+  .xgrid{grid-template-columns:1fr;row-gap:40px}
   .xst .xg{row-gap:0}
 
   .xin .xim{left:auto;top:auto;position:relative;width:100%;height:auto;aspect-ratio:4/3;order:4}
@@ -116,6 +128,7 @@
   .hero.hx.hi .lede{bottom:var(--gv)}
   .hero .xpb{bottom:calc(var(--gv) + 76px);font-size:14px;height:48px}
   .xg{grid-template-columns:1fr 1fr;column-gap:var(--gt)}
+  .xgrid{grid-template-columns:1fr 1fr;row-gap:56px}
   .xit,.xr{font-size:20px}
   .xtk .xit{width:calc(var(--cw)*3 + var(--gt)*2)}
   .xsp .xpar{font-size:20px;max-width:calc(var(--rail) + 2*var(--cs))}
@@ -173,6 +186,7 @@ p,blockquote,li,figcaption,.lede,.xpar,.xp,.rdesc,.copy,.xd,small,h1,h2,h3,.ttl,
   .xst{height:calc(800*var(--u))}
   .xhow,.xtrk{height:calc(666*var(--u))}
   .xtrk.xtl{height:calc(718*var(--u))}
+  .xnum{height:calc(601*var(--u))}
   #home-3 .pil3.pilH,#home-3 .pil3.pilH.pcq{height:calc(605*var(--u))}
   .inv{height:calc(1160*var(--u))}
   .look2.cream.ctaink.cta-c{height:calc(381*var(--u))}
@@ -188,6 +202,18 @@ h1,h2,.ttl{text-wrap:balance}
 .pg[data-fx="3"] .irv{transition:clip-path 1.5s cubic-bezier(.76,0,.24,1) var(--id,0ms),filter .6s var(--ease)}
 .pg[data-fx="3"] .irv img,.pg[data-fx="3"] .irv .im{transition:scale 2s cubic-bezier(.16,1,.3,1) var(--id,0ms),transform 1.2s var(--ease-out)}
 .fig2 .ph img,.tl2 .ph img{will-change:transform}
+.xgrid .fig2 figcaption.cap{text-transform:uppercase}
+.xgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xgrid .fig2{min-width:0}
+@media (max-width:1023px){.xgrid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:601px) and (max-width:1023px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.page .xgrid .fig2 figcaption.cap{display:flex;justify-content:space-between;align-items:baseline;gap:calc(16*var(--u));margin-top:calc(16*var(--u));color:inherit}
+.page .xgrid .fig2 figcaption.cap span{font-size:calc(14*var(--fu));font-weight:500;line-height:1.4;letter-spacing:0;text-transform:uppercase;color:inherit;text-align:left}
+.page .xgrid .fig2 figcaption.cap span:last-child{text-align:right}
+.xgrid .fig2 .ph{height:auto;aspect-ratio:2/3;max-height:calc(100svh - 190px)}
+.xgrid .fig2.sm .ph{aspect-ratio:427/400}
+.xgrid .fig2 .ph{width:100%;aspect-ratio:2/3;height:auto;max-height:calc(100svh - 190px)}
+.xgrid .fig2.sm .ph{aspect-ratio:427/400}
 @media (min-width:1024px){
   .xsp:not(.xdemo){--xph:min(calc(642*var(--u)),calc(100svh - 160px));height:calc(335*var(--u) + var(--xph) + 120*var(--u))}
   .xsp:not(.xdemo) .xim{height:var(--xph)}

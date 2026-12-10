@@ -44,6 +44,12 @@ export const site: ConfigSite = {
         'Contact Ry Development: message the team about buying a home, investing or working with us. Office at 15 Central Ave, Suite 202, Jersey City, NJ.',
     },
     {
+      rota: '/portfolio',
+      titulo: 'Ry Development — Portfolio',
+      descricao:
+        'The Ry Development portfolio: the projects we have delivered in Jersey City and where we are heading next.',
+    },
+    {
       rota: '/investors',
       titulo: 'Ry Development — Investors',
       descricao:
