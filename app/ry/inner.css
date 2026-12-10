@@ -419,6 +419,7 @@ h1,h2,.ttl{text-wrap:balance}
 @media (max-width:1023px){
   .foot a{position:relative}
   .foot a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+  #home-3 .foot>a{position:relative!important}
 }
 .fcol h3{font-size:calc(12*var(--fu));font-weight:400;letter-spacing:.3em;line-height:calc(16*var(--fu));color:var(--ink-64);margin-bottom:calc(12*var(--u))}
 div[tabindex="0"]:focus-visible,.xvw:focus-visible,.xtk:focus-visible,.pjtr:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
