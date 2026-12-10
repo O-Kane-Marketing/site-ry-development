@@ -128,6 +128,8 @@ body{container-type:normal}
 .js .pg[data-fx="1"] .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
 .js .pg[data-fx="1"] .wipe.in{clip-path:inset(0 0 0 0)}
 .pg[data-fx="1"] .fullimg .im,.pg[data-fx="1"] .fullimg img,.pg[data-fx="2"] .fullimg .im,.pg[data-fx="2"] .fullimg img,.pg[data-fx="3"] .fullimg .im,.pg[data-fx="3"] .fullimg img{transform:translate3d(0,var(--py,0px),0) scale(1.34);will-change:transform,translate;animation:fxdrift 16s ease-in-out infinite alternate}
+/* investors: o relógio do drift começa ~0,2s depois do HTML estático (carga do app); adianta a fase para casar com a referência */
+.pg[data-page="investors"][data-fx="3"] .fullimg img{animation-delay:-.2s}
 @keyframes fxdrift{from{translate:-1.6% 1.2%;scale:1}to{translate:1.6% -1.2%;scale:1.06}}
 @media (prefers-reduced-motion:reduce){.fullimg .im{animation:none!important}}
 
