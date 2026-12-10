@@ -739,7 +739,7 @@ export function initSite() {
   let ticking = false
   function onScroll() {
     if (ticking) return; ticking = true
-    requestAnimationFrame(() => { ticking = false; if (dead) return; st.pins.forEach((p: any) => p.update()); bandUpdate(); fxScroll(); titleSweep() })
+    requestAnimationFrame(() => { ticking = false; if (dead) return; st.pins.forEach((p: any) => p.update()); bandUpdate(); fxScroll() })
   }
   if (!reduce) on(window, 'scroll', onScroll, { passive: true })
   let rz: any
