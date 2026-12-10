@@ -97,17 +97,24 @@ export default function Investors() {
       </section>
 
       <section className="inv">
-        <h2 className="disp ttl">Everything about your investment, in one place.</h2>
+        <h2 className="disp ttl rv sp" style={{ '--d': '0ms' } as CSSProperties}>
+          <span className="ln" data-sp="1">
+            <span style={idx(0)}>Everything about your</span>
+          </span>
+          <span className="ln">
+            <span style={idx(1)}>investment, in one place.</span>
+          </span>
+        </h2>
         <ol>
-          {TUDO.map(([n, t]) => (
-            <li key={n}>
+          {TUDO.map(([n, t], k) => (
+            <li key={n} className="rv" style={{ '--d': `${k * 110}ms` } as CSSProperties}>
               <em>{n}</em>
               <span>{t}</span>
             </li>
           ))}
         </ol>
         <div className="panel">
-          <div className="card">
+          <div className="card rv" style={{ '--d': '0ms' } as CSSProperties}>
             <div className="lbl">Investor portal</div>
             <div className="tiles">
               <div className="tile">
@@ -142,7 +149,7 @@ export default function Investors() {
             </div>
           </div>
         </div>
-        <div className="btns">
+        <div className="btns rv" style={{ '--d': '0ms' } as CSSProperties}>
           <a className="btn fill mbtn" href="#" data-roll data-wipe="orange" aria-label="Investor login">
             <Roll text="Investor login" />
           </a>
