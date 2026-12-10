@@ -20,7 +20,7 @@ export const site: ConfigSite = {
   "descricao": "Ry Development builds homes that look like nothing else on the block and hold up to real life. Jersey City, NJ.",
   "idioma": "en",
   "logo": null,
-  "og": null,
+  "og": "/og/compartilhamento.jpg",
   "cores": {
     "fundo": "#151311",
     "texto": "#f6f1ea",
