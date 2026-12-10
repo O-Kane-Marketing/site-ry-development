@@ -115,22 +115,26 @@ export default function Home() {
 
       <section className="why">
         <div className="wtop">
-          <div className="eyebrow">
+          <div className="eyebrow rv" style={{ '--d': '0ms' } as CSSProperties}>
             <Slash />
             Why Ry
           </div>
-          <h2 className="disp ttl">
-            Every inch planned.
-            <br />
-            Every material touched.
-            <br />
-            Every home worth the wait.
+          <h2 className="disp ttl sp">
+            <span className="ln" data-br="1">
+              <span style={idx(0)}>Every inch planned.</span>
+            </span>
+            <span className="ln" data-br="1">
+              <span style={idx(1)}>Every material touched.</span>
+            </span>
+            <span className="ln">
+              <span style={idx(2)}>Every home worth the wait.</span>
+            </span>
           </h2>
         </div>
         <div className="wbot">
-          <div className="wl">
+          <div className="wl rv" style={{ '--d': '0ms' } as CSSProperties}>
             <div className="pager">
-              <div className="rule" />
+              <div className="rule run paused" />
               <div className="row">
                 <div className="arrows">
                   <button type="button" aria-label="Previous">
@@ -144,7 +148,7 @@ export default function Home() {
                     </svg>
                   </button>
                 </div>
-                <span className="cnt">01/05</span>
+                <span className="cnt">01/02</span>
               </div>
             </div>
             <div className="stat">
@@ -153,12 +157,12 @@ export default function Home() {
             </div>
           </div>
           <div className="copy">
-            <p>
+            <p className="rv" style={{ '--d': '0ms' } as CSSProperties}>
               Most new construction follows a formula: as many units as the lot allows, finishes that
               photograph well. We start somewhere else — where the coat goes, where the tree goes in
               December, which wall moves an inch so the tile lines up.
             </p>
-            <p>
+            <p className="rv" style={{ '--d': '0ms' } as CSSProperties}>
               None of it shows up in a listing photo. You’ll notice it on an ordinary Tuesday, years
               after the sale.
             </p>
