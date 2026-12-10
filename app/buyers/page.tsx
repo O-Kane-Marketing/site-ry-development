@@ -182,14 +182,21 @@ export default function Buyers() {
       </div>
 
       <section className="xs dk xst">
-        <div className="eyebrow rvh ">
+        <div className="eyebrow rvh rv" style={{ '--d': '0ms' } as CSSProperties}>
           <Slash />
           From land to keys
         </div>
-        <h2 className="disp ttl xh">Every step stays with us.</h2>
+        <h2 className="disp ttl xh sp">
+          <span className="ln" data-sp="1">
+            <span style={idx(0)}>Every step</span>
+          </span>
+          <span className="ln">
+            <span style={idx(1)}>stays with us.</span>
+          </span>
+        </h2>
         <div className="xg">
           {PASSOS.map(([n, b, p]) => (
-            <div key={n} className="xit rvh">
+            <div key={n} className="xit rvh rv" style={{ '--d': '0ms' } as CSSProperties}>
               <em>{n}</em>
               <div className="tx">
                 <b>{b}</b>
