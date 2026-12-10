@@ -39,6 +39,12 @@ export function initSite() {
   const $ = (s: string, r?: any): any => (r || document).querySelector(s)
   const $$ = (s: string, r?: any): any[] => Array.prototype.slice.call((r || document).querySelectorAll(s))
   const pad = (n: number) => (n < 10 ? '0' : '') + n
+  const easeOut = (p: number) => {
+    let a = 0, b = 1
+    for (let k = 0; k < 24; k++) { const m = (a + b) / 2; const x = 3 * (1 - m) * (1 - m) * m * 0.16 + 3 * (1 - m) * m * m * 0.3 + m * m * m; if (x < p) a = m; else b = m }
+    const m = (a + b) / 2
+    return 3 * (1 - m) * (1 - m) * m * 1 + 3 * (1 - m) * m * m * 1 + m * m * m
+  }
   const hasIO = 'IntersectionObserver' in window
   let introHold = !reduce
   let introBusy = false
@@ -487,6 +493,53 @@ export function initSite() {
       on(rail, 'scroll', upd, { passive: true })
       on(window, 'resize', upd)
       st.lists.push({ reset: upd })
+      const pgr = $('.pager', sec)
+      if (!pgr) return
+      const cards = $$('.xit', rail), N = cards.length, trk = $('.xtk', rail)
+      const [prev, next] = $$('button', pgr), cnt = $('.cnt', pgr), rule = $('.rule', pgr)
+      let i = 0, tw = 0, own = false
+      const step = () => cards[0].offsetWidth + (parseFloat(getComputedStyle(trk).columnGap) || 0)
+      const room = () => {
+        const padL = parseFloat(getComputedStyle(rail).paddingLeft) || 0
+        trk.style.paddingRight = Math.max(0, rail.clientWidth - padL - cards[0].offsetWidth) + 'px'
+      }
+      const restart = () => { rule.classList.remove('run'); void rule.offsetWidth; rule.classList.add('run') }
+      const tween = (to: number) => {
+        cancelAnimationFrame(tw)
+        const from = rail.scrollLeft, t0 = performance.now()
+        if (reduce || from === to) { rail.scrollLeft = to; return }
+        own = true
+        const f = (t: number) => {
+          if (dead) return
+          const p = Math.min(1, (t - t0) / 900)
+          rail.scrollLeft = from + (to - from) * easeOut(p)
+          if (p < 1) tw = requestAnimationFrame(f); else own = false
+        }
+        tw = requestAnimationFrame(f)
+      }
+      const show = () => {
+        cnt.textContent = pad(i + 1) + '/' + pad(N)
+        tween(i * step())
+      }
+      const go = (n: number) => { i = (n + N) % N; show(); restart() }
+      on(prev, 'click', () => go(i - 1))
+      on(next, 'click', () => go(i + 1))
+      on(rule, 'animationend', () => go(i + 1))
+      if (hasIO) mkIO((es: any[]) => { rule.classList.toggle('paused', !es[0].isIntersecting) }, { threshold: 0.2 }).observe(sec)
+      let sett = 0
+      on(rail, 'pointerdown', () => { cancelAnimationFrame(tw); own = false })
+      on(rail, 'scroll', () => {
+        if (own) return
+        clearTimeout(sett)
+        sett = setTimeout(() => {
+          const k = Math.max(0, Math.min(N - 1, Math.round(rail.scrollLeft / step())))
+          if (k !== i && rail.dataset.arrastando === undefined) { i = k; cnt.textContent = pad(i + 1) + '/' + pad(N); restart() }
+        }, 140)
+      }, { passive: true })
+      on(window, 'resize', () => { room(); rail.scrollLeft = i * step() })
+      room()
+      restart()
+      extra.push(() => { cancelAnimationFrame(tw); clearTimeout(sett); trk.style.paddingRight = '' })
     })
     $$('.xl', pg).forEach((box) => {
       const rows = $$('.xr', box)

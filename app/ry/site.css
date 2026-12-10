@@ -18,6 +18,7 @@
 [data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(21),
 [data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(22){font-size:14px !important}
 [data-document="index.html"] #home-3 > section.inv > div.panel > div.card > div.lbl{margin-top:2px !important;margin-bottom:12px !important}
+[data-document="investors.html"] #home-3 > section.inv > div.panel > div.card > div.lbl{margin-top:2px !important;margin-bottom:12px !important}
 [data-document="index.html"] #rel > a.rrow.ai.rvh.act{color:rgb(31, 18, 2) !important}
 [data-document="contact.html"] #home-3 > section.xs.dk.xct.xmsg > div.eyebrow.rvh{margin-top:-4.8px !important}
 [data-document="contact.html"] #home-3 > section.xs.dk.xct.xoff > div.eyebrow.rvh{margin-top:-4.8px !important}
