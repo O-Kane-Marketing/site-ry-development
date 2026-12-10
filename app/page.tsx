@@ -363,7 +363,14 @@ export default function Home() {
           <Slash />
           Follow the build
         </div>
-        <h2 className="t48 ttl">We have beautiful renders. And we execute beautiful homes.</h2>
+        <h2 className="t48 ttl sp">
+          <span className="ln" data-sp="1">
+            <span style={idx(0)}>We have beautiful renders. And</span>
+          </span>
+          <span className="ln">
+            <span style={idx(1)}>we execute beautiful homes.</span>
+          </span>
+        </h2>
         <LightboxGroup className="track t2 s3" rotulo="Follow the build">
           {INTERIORES.map((n, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: static list
