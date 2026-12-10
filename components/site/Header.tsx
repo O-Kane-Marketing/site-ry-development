@@ -42,18 +42,16 @@ export function SiteHeader() {
       <button type="button" className="nmenu" data-menu aria-label="Open menu">
         Menu
       </button>
-      {noProjeto && (
-        <MobileMenu
-          className="nvmm"
-          ate={1023}
-          links={[
-            { href: '/investors', rotulo: 'Investors' },
-            { href: '/buyers', rotulo: 'Buyers' },
-            { href: '/portfolio', rotulo: 'Portfolio' },
-            { href: '/contact', rotulo: 'Contact us' },
-          ]}
-        />
-      )}
+      <MobileMenu
+        className="nvmm"
+        ate={1023}
+        links={[
+          { href: '/investors', rotulo: 'Investors' },
+          { href: '/buyers', rotulo: 'Buyers' },
+          { href: '/portfolio', rotulo: 'Portfolio' },
+          { href: '/contact', rotulo: 'Contact us' },
+        ]}
+      />
     </header>
   )
 }
