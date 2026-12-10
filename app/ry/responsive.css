@@ -204,7 +204,6 @@
   #home-3[data-page="home"] .look2.cream.ctaink{height:calc(153.8*var(--u) + 2*var(--sp))}
   #home-3[data-page="home"] .look2.cream.ctaink > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
   #home-3[data-page="home"] .look2.cream.ctaink > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
-  #home-3[data-page="home"] .look2.cream.ctaink > h2{padding-right:calc(var(--w4) + 1px - 760*var(--u))}
   #home-3[data-page="home"] .inv{height:calc(937*var(--u) + 2*var(--sp))}
   #home-3[data-page="home"] .inv > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
   #home-3[data-page="home"] .inv > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
