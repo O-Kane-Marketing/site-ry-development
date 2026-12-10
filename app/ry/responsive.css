@@ -213,10 +213,49 @@
   #home-3[data-page="home"] .build3.buildH > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
   #home-3[data-page="home"] .build3.buildH > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
   #home-3[data-page="home"] .build3.buildH > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xin{height:calc(480*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xin > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xin > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xin > :nth-child(3){translate:0 calc(120*var(--u) - var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xin > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xst{height:calc(578.3*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.dk.xst > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xst > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xst > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp{height:calc(263*var(--u) + var(--xph) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(5){translate:0 calc(72*var(--u) - var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk{height:calc(450.3*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt{height:calc(263*var(--u) + var(--xph) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(5){translate:0 calc(72*var(--u) - var(--sp))}
+  #home-3[data-page="buyers"] .look2.cream.ctaink.cta-c{height:calc(153.8*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .look2.cream.ctaink.cta-c > form > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .look2.cream.ctaink.cta-c > form > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
 }
 @media (min-width:1440px){
   #home-3[data-page="home"] .look2.cream.ctaink{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
+  #home-3[data-page="buyers"] .xs.dk.xst{height:calc(525.5*var(--u) + 2*var(--sp) + 52.8px)}
+  #home-3[data-page="buyers"] .xs.dk.xsp{height:calc(240.5*var(--u) + var(--xph) + 2*var(--sp) + 22.5px)}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(5){translate:0 calc(72*var(--u) - var(--sp) + 22.5*(var(--u) - 1px))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk{height:calc(393.9*var(--u) + 2*var(--sp) + 56.4px)}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt{height:calc(240.5*var(--u) + var(--xph) + 2*var(--sp) + 22.5px)}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(5){translate:0 calc(72*var(--u) - var(--sp) + 22.5*(var(--u) - 1px))}
+  #home-3[data-page="buyers"] .look2.cream.ctaink.cta-c{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
 }
 @media (max-width:1023px){.page{--sp:var(--gv)}}
 @media (min-width:601px) and (max-width:1023px){.page,.navfix,.mnav{--gv:80px}}
+@media (min-width:1024px){
+  #home-3[data-page="buyers"] .pil3.pilH{height:calc(377.5*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .pil3.pilH > :nth-child(1),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(2),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(3),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+}
 html.menu-open #cmt{display:none!important}

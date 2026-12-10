@@ -31,6 +31,12 @@ export const site: ConfigSite = {
       descricao:
         'Ry Development builds homes that look like nothing else on the block and hold up to real life. Jersey City, NJ.',
     },
+    {
+      rota: '/buyers',
+      titulo: 'Ry Development — Buyers',
+      descricao:
+        'How Ry Development finds, designs, builds and hands over homes in Jersey City, and how buying with us works.',
+    },
   ],
   colecoes: [],
   consentimento: {

@@ -462,7 +462,7 @@ export function initSite() {
   }
 
   /* ============ PÁGINA ============ */
-  const st: any = { sliders: [], lists: [] }
+  const st: any = { sliders: [], lists: [], pins: [] }
   function initPage(pg: any) {
     $$('.track', pg).forEach((t) => { if (!t.hasAttribute('data-cursor')) t.setAttribute('data-cursor', 'Drag'); loopTrack(t) })
     const why = $('.why', pg)
@@ -477,6 +477,76 @@ export function initSite() {
       st.lists.push(actList(rel, '.rrow', (i) => { rp.forEach((p, k) => p.classList.toggle('on', k === i)); rd.forEach((p, k) => p.classList.toggle('on', k === i)) }))
     }
     $$('.pils2', pg).forEach((box) => st.lists.push(actList(box, '.pr')))
+    $$('.xl', pg).forEach((box) => {
+      const rows = $$('.xr', box)
+      let cur = 0
+      rows.forEach((r) => { const t = document.createElement('span'); t.className = 'xtm'; t.setAttribute('aria-hidden', 'true'); r.insertBefore(t, r.firstChild) })
+      function run() { box.classList.remove('run'); void box.offsetWidth; if (!reduce) box.classList.add('run') }
+      const xsec = box.closest('.xs')
+      const ximgs = xsec ? $$('.xmulti img', xsec) : []
+      const trk = xsec && xsec.parentElement.classList.contains('xpt') ? xsec.parentElement : null
+      let lockT = 0
+      function set(i: number, keep?: boolean) {
+        cur = i
+        rows.forEach((r, k) => r.classList.toggle('act', k === i))
+        ximgs.forEach((m, k) => m.classList.toggle('on', k === i))
+        if (!keep) run()
+      }
+      on(box, 'animationend', (e: any) => { if (e.animationName === 'xtm') set((cur + 1) % rows.length) })
+      rows.forEach((r, k) => {
+        on(r, 'pointerenter', () => box.classList.add('hold'))
+        on(r, 'click', () => set(k))
+        r.setAttribute('tabindex', '0')
+        on(r, 'focus', () => { if (cur !== k) set(k) })
+      })
+      on(box, 'pointermove', (e: any) => {
+        const r = e.target.closest && e.target.closest('.xr')
+        if (r) { const k = rows.indexOf(r); if (k >= 0 && k !== cur) set(k) }
+      })
+      on(box, 'pointerleave', () => box.classList.remove('hold'))
+      if (hasIO) mkIO((es: any[]) => {
+        box.classList.toggle('off', !es[0].isIntersecting)
+        if (es[0].isIntersecting && !box.classList.contains('run')) run()
+      }, { threshold: 0.4 }).observe(box)
+      set(0, true)
+      st.lists.push({ reset: () => set(0) })
+      if (trk) {
+        const n = rows.length
+        let last = -1, extra2 = 0, T = 0
+        const pinOn = () => window.innerWidth >= 1024
+        function measure() {
+          if (!pinOn()) { trk.style.height = ''; xsec.style.top = ''; extra2 = 0; return }
+          const vh = window.innerHeight
+          const kids = $$(':scope > .xl, :scope > .xim', xsec)
+          let bot = 0
+          kids.forEach((c) => { bot = Math.max(bot, c.offsetTop + c.offsetHeight) })
+          T = Math.min(0, Math.round(vh - bot - 24))
+          extra2 = Math.round(n * Math.max(280, vh * 0.42))
+          xsec.style.top = T + 'px'
+          trk.style.height = (xsec.offsetHeight + extra2) + 'px'
+        }
+        const sOf = () => T - trk.getBoundingClientRect().top
+        const pin = {
+          update() {
+            if (!pinOn() || !extra2) return
+            const i = Math.max(0, Math.min(n - 1, Math.floor(sOf() / extra2 * n)))
+            if (i !== last) { last = i; if (performance.now() > lockT && i !== cur) set(i) }
+          },
+          reset() { last = -1; measure(); this.update() },
+          goto(k: number) {
+            if (!pinOn() || !extra2) return
+            lockT = performance.now() + 900; last = k
+            const y = window.scrollY + trk.getBoundingClientRect().top - T + ((k + 0.5) / n) * extra2
+            window.scrollTo({ top: y, behavior: reduce ? 'instant' : 'smooth' })
+          },
+        }
+        rows.forEach((r, k) => on(r, 'click', () => pin.goto(k)))
+        st.pins.push(pin)
+        on(window, 'resize', measure); on(window, 'load', measure)
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!dead) measure() })
+        measure()
+      }
+    })
   }
 
   /* ============ FAIXA, STICKY, PARALLAX ============ */
@@ -605,7 +675,7 @@ export function initSite() {
   let ticking = false
   function onScroll() {
     if (ticking) return; ticking = true
-    requestAnimationFrame(() => { ticking = false; if (dead) return; bandUpdate(); fxScroll(); titleSweep() })
+    requestAnimationFrame(() => { ticking = false; if (dead) return; st.pins.forEach((p: any) => p.update()); bandUpdate(); fxScroll(); titleSweep() })
   }
   if (!reduce) on(window, 'scroll', onScroll, { passive: true })
   let rz: any
@@ -762,8 +832,8 @@ export function initSite() {
     const s = parseFloat(t.getAttribute('data-start') || 0) * (t.clientWidth / 1440)
     t.scrollLeft = (t._home ? t._home() : 0) + s
   }))
-  safe(() => { st.sliders.forEach((s: any) => { if (s) s.reset() }); st.lists.forEach((l: any) => l.reset()) })
-  bands = $$('.band', curEl); stackEl = $('.stack>:first-child', curEl)
+  safe(() => { st.sliders.forEach((s: any) => { if (s) s.reset() }); st.pins.forEach((p: any) => p.reset()); st.lists.forEach((l: any) => l.reset()) })
+  bands =$$('.band', curEl); stackEl = $('.stack>:first-child', curEl)
   safe(() => { bandMeasure(); stickyFix() })
   if (fxBar) fxBar.classList.add('on')
   extra.push(() => { if (fxBar) fxBar.classList.remove('on') })
