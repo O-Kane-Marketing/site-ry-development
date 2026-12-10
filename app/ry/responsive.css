@@ -249,9 +249,20 @@
   #home-3[data-page="portfolio"] .look2.cream.ctaink.cta-c > form > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
   #home-3[data-page="portfolio"] .look2.cream.ctaink.cta-c > form > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
   .xgal{padding:calc(var(--sp) + 215*var(--u)) var(--x1) var(--sp)}
-  .xgal>.xh,.xgal>.eyebrow{translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .xs.cr.pjov{height:calc(760.9*var(--u) + 2*var(--sp))}
+  #home-3[data-page="project"] .xs.cr.pjov > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .xs.cr.pjov > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .xs.cr.pjov > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .look2.cream.ctaink.cta-c.cta-dk{height:calc(153.8*var(--u) + 2*var(--sp))}
+  #home-3[data-page="project"] .look2.cream.ctaink.cta-c.cta-dk > form > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .look2.cream.ctaink.cta-c.cta-dk > form > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  .xgal>.xh,.xgal>.eyebrow,.pjmore>.xh,.pjmore>.eyebrow{translate:0 calc(var(--sp) - 120*var(--u))}
+  .pjmore{padding:calc(var(--sp) + 215*var(--u)) var(--x1) var(--sp)}
+  .pjg{--pjpad:min(var(--sp),7svh)}
 }
 @media (min-width:1440px){
+  #home-3[data-page="project"] .xs.cr.pjov{height:calc(665.5*var(--u) + 2*var(--sp) + 95.4px)}
+  #home-3[data-page="project"] .look2.cream.ctaink.cta-c.cta-dk{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
   #home-3[data-page="home"] .look2.cream.ctaink{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
   #home-3[data-page="buyers"] .xs.dk.xst{height:calc(525.5*var(--u) + 2*var(--sp) + 52.8px)}
   #home-3[data-page="buyers"] .xs.dk.xsp{height:calc(240.5*var(--u) + var(--xph) + 2*var(--sp) + 22.5px)}

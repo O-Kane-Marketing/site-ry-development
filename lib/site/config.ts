@@ -50,6 +50,12 @@ export const site: ConfigSite = {
         'The Ry Development portfolio: the projects we have delivered in Jersey City and where we are heading next.',
     },
     {
+      rota: '/project',
+      titulo: 'Ry Development — The Baxter, 47 Hancock Avenue',
+      descricao:
+        'The Baxter at 47 Hancock Avenue: seven condominiums in The Heights, Jersey City, each customised for its buyer during construction.',
+    },
+    {
       rota: '/investors',
       titulo: 'Ry Development — Investors',
       descricao:

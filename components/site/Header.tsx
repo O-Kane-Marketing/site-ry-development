@@ -13,9 +13,10 @@ const ITENS = [
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const atual = (rota: string) => (pathname === rota ? 'page' : undefined)
+  const noProjeto = pathname === '/project'
+  const atual = (rota: string) => ((noProjeto ? '/portfolio' : pathname) === rota ? 'page' : undefined)
   return (
-    <header className="nav nv">
+    <header className={noProjeto ? 'nav dark nv' : 'nav nv'}>
       <Link className="logo" href="/" aria-label="Ry Development">
         <LogoSvg />
       </Link>
