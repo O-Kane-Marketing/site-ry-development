@@ -16,8 +16,6 @@
     transform:translateY(-100%);visibility:hidden;transition:transform .7s cubic-bezier(.76,0,.24,1),visibility 0s .7s}
   html.menu-open .mnav{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.76,0,.24,1)}
   html.menu-open{overflow:hidden}
-  /* página por trás do menu já aberto: fica fora do alcance sem mudar nada à vista */
-  html.menu-open .wrap{visibility:hidden;transition:visibility 0s .7s}
   .mnav .mtop{display:flex;justify-content:space-between;align-items:center;height:48px}
   .mnav .mclose{height:40px;padding:0 18px;border:1px solid rgba(245,245,237,.72);font-size:13px;text-transform:uppercase;color:var(--cream)}
   .mnav ul{list-style:none;margin-top:48px;display:grid;gap:4px}

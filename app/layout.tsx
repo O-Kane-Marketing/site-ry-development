@@ -54,13 +54,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.4" fill="none" />
           </symbol>
         </svg>
-        {/* Before the content: while the menu is open its links come first among the visible ones. */}
-        <MobileNav />
         <ChromeProvider header={<SiteHeader />} footer={<SiteFooter />}>
           <div className="wrap" id="conteudo">
             <main className="page">{children}</main>
           </div>
         </ChromeProvider>
+        <MobileNav />
         <div className="intro" id="intro" aria-hidden="true" />
         <div className="il" id="il" aria-hidden="true">
           <span />
