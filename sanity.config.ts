@@ -8,7 +8,7 @@ import { schemaTypes } from './sanity/schema'
 
 export default defineConfig({
   name: 'default',
-  title: 'Conteúdo do site',
+  title: 'Site content',
   projectId: "39fm6as4",
   dataset: 'production',
   basePath: '/studio',

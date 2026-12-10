@@ -12,7 +12,7 @@ export const schemaTypes = [
     title: "Project",
     type: 'document',
     fields: [
-      defineField({ name: 'titulo', title: 'Título', type: 'string' }),
+      defineField({ name: 'titulo', title: 'Title', type: 'string' }),
       defineField({ name: 'slug', type: 'slug', readOnly: true }),
       defineField({ name: 'ordem', type: 'number', readOnly: true }),
       defineField({ name: 'rota', type: 'string', readOnly: true }),
@@ -30,7 +30,7 @@ export const schemaTypes = [
       ] }),
     ] }),
       defineField({ name: "cover", title: "Cover", type: 'image', fields: [
-        defineField({ name: 'alt', title: 'Texto alternativo', type: 'string' }),
+        defineField({ name: 'alt', title: 'Alt text', type: 'string' }),
       ] }),
       defineField({ name: "overview_label", title: "Overview label", type: "string" }),
       defineField({ name: "overview_title", title: "Overview title", type: "string" }),
@@ -43,13 +43,13 @@ export const schemaTypes = [
       ] }),
     ] }),
       defineField({ name: "site_link", title: "Site link", type: 'object', fields: [
-        defineField({ name: 'texto', title: 'Texto', type: 'string' }),
-        defineField({ name: 'href', title: 'Endereço', type: 'string' }),
+        defineField({ name: 'texto', title: 'Text', type: 'string' }),
+        defineField({ name: 'href', title: 'Link', type: 'string' }),
       ] }),
       defineField({ name: "gallery", title: "Gallery", type: 'array', of: [
       defineArrayMember({ type: 'object', fields: [
         defineField({ name: "image", title: "Image", type: 'image', fields: [
-        defineField({ name: 'alt', title: 'Texto alternativo', type: 'string' }),
+        defineField({ name: 'alt', title: 'Alt text', type: 'string' }),
       ] }),
       ] }),
     ] }),
@@ -58,20 +58,20 @@ export const schemaTypes = [
       defineField({ name: "more", title: "More", type: 'array', of: [
       defineArrayMember({ type: 'object', fields: [
         defineField({ name: "photo", title: "Photo", type: 'image', fields: [
-        defineField({ name: 'alt', title: 'Texto alternativo', type: 'string' }),
+        defineField({ name: 'alt', title: 'Alt text', type: 'string' }),
       ] }),
         defineField({ name: "link", title: "Link", type: 'object', fields: [
-        defineField({ name: 'texto', title: 'Texto', type: 'string' }),
-        defineField({ name: 'href', title: 'Endereço', type: 'string' }),
+        defineField({ name: 'texto', title: 'Text', type: 'string' }),
+        defineField({ name: 'href', title: 'Link', type: 'string' }),
       ] }),
         defineField({ name: "category", title: "Category", type: "string" }),
       ] }),
     ] }),
       defineField({ name: "list_photo", title: "List photo", type: 'image', fields: [
-        defineField({ name: 'alt', title: 'Texto alternativo', type: 'string' }),
+        defineField({ name: 'alt', title: 'Alt text', type: 'string' }),
       ] }),
       defineField({ name: "portfolio_photo", title: "Portfolio photo", type: 'image', fields: [
-        defineField({ name: 'alt', title: 'Texto alternativo', type: 'string' }),
+        defineField({ name: 'alt', title: 'Alt text', type: 'string' }),
       ] }),
       defineField({ name: "category", title: "Category", type: "string" }),
     ],
