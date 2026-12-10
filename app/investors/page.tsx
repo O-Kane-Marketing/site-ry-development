@@ -71,18 +71,21 @@ export default function Investors() {
       </section>
 
       <section className="xs cr xhow">
-        <div className="eyebrow rvh ">
+        <div className="eyebrow rvh rv" style={{ '--d': '0ms' } as CSSProperties}>
           <Slash />
           From land to keys
         </div>
-        <h2 className="disp ttl xh">
-          How it
-          <br />
-          works
+        <h2 className="disp ttl xh sp">
+          <span className="ln" data-br="1">
+            <span style={idx(0)}>How it</span>
+          </span>
+          <span className="ln">
+            <span style={idx(1)}>works</span>
+          </span>
         </h2>
         <div className="xg">
           {COMO.map(([n, b, p]) => (
-            <div key={n} className="xit big rvh">
+            <div key={n} className="xit big rvh rv" style={{ '--d': '0ms' } as CSSProperties}>
               <em>{n}</em>
               <div className="tx">
                 <b>{b}</b>
