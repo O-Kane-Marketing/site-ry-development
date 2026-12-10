@@ -14,6 +14,7 @@ import { Roll } from '@/components/site/Roll'
 import { itemPorSlug, paramsDosItens } from '@/lib/naranja/colecao'
 import { metadataPara } from '@/lib/naranja/metadata'
 import { itens } from '@/lib/site/colecoes/project'
+import { carregarProjetos } from '@/lib/site/sanity-live'
 
 export const dynamicParams = false
 
@@ -78,7 +79,7 @@ function Dd({
 
 export default async function Project({ params }: Props) {
   const { slug } = await params
-  const item = itemPorSlug(itens, slug)
+  const item = itemPorSlug(await carregarProjetos(), slug)
   if (!item) notFound()
   const c = item.campos
   const l3Start = c.subtitle ? 2 : 1

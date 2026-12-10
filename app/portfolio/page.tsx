@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { metadataPara } from '@/lib/naranja/metadata'
-import { listPhoto, galleryPhoto, portfolioGallery, releases } from '@/lib/site/projects'
+import { listPhoto, galleryPhoto, projectLists } from '@/lib/site/projects'
 
 export const metadata = metadataPara('/portfolio')
 
@@ -51,7 +51,8 @@ function Dd({
   )
 }
 
-export default function Portfolio() {
+export default async function Portfolio() {
+  const { portfolioGallery, releases } = await projectLists()
   return (
     <div className="pg on" data-page="portfolio" id="home-3" data-fx="3">
       <section className="hero hx">

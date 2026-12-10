@@ -3,29 +3,36 @@
  * descriptions come from each project (`lib/site/colecoes/project.ts`, edited in Sanity); only
  * which projects each list shows, and the gallery's card size, live here.
  */
-import { type ItemProject, itens } from '@/lib/site/colecoes/project'
+import type { ItemProject } from '@/lib/site/colecoes/project'
+import { carregarProjetos } from '@/lib/site/sanity-live'
 
-const bySlug = new Map(itens.map((i) => [i.slug, i]))
+/** The lists, filled with the projects as they are now (live from Sanity, else from code). */
+export async function projectLists() {
+  return listsOf(await carregarProjetos())
+}
 
-function project(slug: string): ItemProject {
-  const p = bySlug.get(slug)
-  if (!p) throw new Error(`project "${slug}" is not in lib/site/colecoes/project.ts`)
-  return p
+export function listsOf(itens: readonly ItemProject[]) {
+  const bySlug = new Map(itens.map((i) => [i.slug, i]))
+  const project = (slug: string): ItemProject => {
+    const p = bySlug.get(slug)
+    if (!p) throw new Error(`project "${slug}" is not in lib/site/colecoes/project.ts`)
+    return p
+  }
+  return { releases: releaseSlugs.map(project), portfolioGallery: gallerySlugs.map(([slug, small]) => ({ project: project(slug), small })) }
 }
 
 /** "New homes, now releasing" (home and portfolio). */
-export const releases = [
+const releaseSlugs = [
   '127-congress-street',
   '14-16-oakland-ave',
   '361-central-ave',
   'project-04',
   'project-05',
   'project-06',
-].map(project)
+]
 
 /** "Every home we've built" (portfolio); `small` is the HTML's `fig2 sm` card. */
-export const portfolioGallery = (
-  [
+const gallerySlugs = [
     ['81-hutton-street', false],
     ['127-congress-street', false],
     ['the-baxter', true],
@@ -41,8 +48,7 @@ export const portfolioGallery = (
     ['project-13', false],
     ['project-14', false],
     ['project-15', true],
-  ] as const
-).map(([slug, small]) => ({ project: project(slug), small }))
+] as const
 
 /** The photo a list shows for a project: its list photo, else its portfolio photo, else its cover. */
 export const listPhoto = (p: ItemProject) => p.campos.list_photo ?? p.campos.portfolio_photo ?? p.campos.cover

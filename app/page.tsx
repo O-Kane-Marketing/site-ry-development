@@ -5,7 +5,7 @@ import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { Roll } from '@/components/site/Roll'
 import { metadataPara } from '@/lib/naranja/metadata'
-import { listPhoto, releases } from '@/lib/site/projects'
+import { listPhoto, projectLists } from '@/lib/site/projects'
 
 export const metadata = metadataPara('/')
 
@@ -54,7 +54,8 @@ function Dd({
   )
 }
 
-export default function Home() {
+export default async function Home() {
+  const { releases } = await projectLists()
   return (
     <div className="pg on" data-page="home" id="home-3" data-fx="3">
       <section className="hero">
