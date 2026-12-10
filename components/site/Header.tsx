@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { LogoSvg } from './Logo'
 import { Roll } from './Roll'
 
@@ -37,7 +38,14 @@ export function SiteHeader() {
       >
         <Roll text="Contact us" />
       </Link>
-      <button type="button" className="nmenu" data-menu aria-label="Open menu">
+      <button
+        type="button"
+        className="nmenu"
+        data-menu
+        aria-label="Open menu"
+        aria-controls="mnav"
+        aria-expanded="false"
+      >
         Menu
       </button>
     </header>
@@ -47,8 +55,24 @@ export function SiteHeader() {
 export function MobileNav() {
   const pathname = usePathname()
   const atual = (rota: string) => (pathname === rota ? 'page' : undefined)
+  const [aberto, setAberto] = useState(false)
+
+  // fx.ts opens and closes the menu with html.menu-open; the a11y state follows it.
+  useEffect(() => {
+    const root = document.documentElement
+    const sync = () => {
+      const o = root.classList.contains('menu-open')
+      setAberto(o)
+      for (const b of document.querySelectorAll('[data-menu]')) b.setAttribute('aria-expanded', String(o))
+    }
+    sync()
+    const mo = new MutationObserver(sync)
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] })
+    return () => mo.disconnect()
+  }, [])
+
   return (
-    <div className="mnav" id="mnav" aria-hidden="true">
+    <div className="mnav" id="mnav" aria-hidden={!aberto}>
       <div className="mtop">
         <span className="logo">
           <LogoSvg />
