@@ -181,6 +181,7 @@ export function initSite() {
     }
     const units: any[] = [], fs = parseFloat(getComputedStyle(el).fontSize) || 16
     Array.prototype.slice.call(el.childNodes).forEach((n: any) => {
+      if (n.nodeType === 8) return
       if (n.nodeType === 3) {
         n.textContent.split(/\s+/).forEach((w: string) => {
           if (!w) return
