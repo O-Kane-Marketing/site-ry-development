@@ -4,6 +4,7 @@
  */
 import type { TextosConsentimento } from '@/components/naranja/Tracking'
 import type { RotasSite } from '@/lib/naranja/seo'
+import { itens as projetos } from '@/lib/site/colecoes/project'
 
 export type ConfigSite = RotasSite & {
   idioma: string
@@ -56,14 +57,19 @@ export const site: ConfigSite = {
       "rota": "/portfolio",
       "titulo": "Ry Development — Portfolio",
       "descricao": "The Ry Development portfolio: the projects we have delivered in Jersey City and where we are heading next."
-    },
-    {
-      "rota": "/project",
-      "titulo": "Ry Development — The Baxter, 47 Hancock Avenue",
-      "descricao": "The Baxter at 47 Hancock Avenue: seven condominiums in The Heights, Jersey City, each customised for its buyer during construction."
     }
   ],
-  "colecoes": [],
+  // One page per project (`/project/[slug]`): title and description come from the item.
+  "colecoes": [
+    {
+      "base": "/project",
+      "itens": projetos.map((p) => ({
+        "slug": p.slug,
+        "titulo": `Ry Development — ${p.titulo}${p.campos.subtitle ? `, ${p.campos.subtitle}` : ''}`,
+        "descricao": p.campos.seo_description ?? p.campos.description,
+      })),
+    },
+  ],
   "consentimento": {
     "texto": "We use cookies to understand how the site is used and to improve our campaigns. You can accept or decline non-essential cookies at any time.",
     "aceitar": "Accept",

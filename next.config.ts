@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   // e2e builds one app per environment/consent mode side by side (playwright.config.ts).
   distDir: process.env.NW_DIST_DIR || '.next',
+  // The HTML had a single project page; every project now has its own route (`/project/[slug]`).
+  async redirects() {
+    return [{ source: '/project', destination: '/project/the-baxter', permanent: true }]
+  },
   // Outside production every response carries X-Robots-Tag: noindex (ADR-026).
   async headers() {
     return cabecalhosDeIndexacao(ambiente)

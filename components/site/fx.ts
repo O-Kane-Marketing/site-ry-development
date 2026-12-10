@@ -529,8 +529,17 @@ export function initSite() {
     }
     const rel = $('#rel', pg)
     if (rel) {
-      const rp = $$('.rpic .ph', pg), rd = $$('.rdesc p', pg)
-      st.lists.push(actList(rel, '.rrow', (i) => { rp.forEach((p, k) => p.classList.toggle('on', k === i)); rd.forEach((p, k) => p.classList.toggle('on', k === i)) }))
+      const rp = $$('.rpic .ph', pg), rd = $$('.rdesc p', pg), pic = $('.rpic', pg)
+      let ativa: any = null
+      st.lists.push(actList(rel, '.rrow', (i, el) => {
+        rp.forEach((p, k) => p.classList.toggle('on', k === i)); rd.forEach((p, k) => p.classList.toggle('on', k === i))
+        // the photo opens the active project: its href follows the row, and its click goes through the row's link
+        ativa = el; if (pic && el) pic.setAttribute('href', el.getAttribute('href'))
+      }))
+      if (pic) on(pic, 'click', (e: any) => {
+        if (!ativa || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        e.preventDefault(); e.stopPropagation(); ativa.click()
+      })
     }
     $$('.pils2', pg).forEach((box) => st.lists.push(actList(box, '.pr')))
     $$('.xtrk', pg).forEach((sec) => {

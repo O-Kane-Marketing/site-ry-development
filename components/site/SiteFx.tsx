@@ -10,13 +10,12 @@ const DOCUMENTOS: Record<string, string> = {
   '/contact': 'contact.html',
   '/investors': 'investors.html',
   '/portfolio': 'portfolio.html',
-  '/project': 'project.html',
 }
 
 export function SiteFx() {
   const pathname = usePathname()
   useEffect(() => {
-    document.body.setAttribute('data-document', DOCUMENTOS[pathname] ?? 'index.html')
+    document.body.setAttribute('data-document', DOCUMENTOS[pathname] ?? (pathname.startsWith('/project/') ? 'project.html' : 'index.html'))
     try {
       return initSite()
     } catch (e) {

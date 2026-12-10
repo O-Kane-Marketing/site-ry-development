@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { metadataPara } from '@/lib/naranja/metadata'
+import { listPhoto, galleryPhoto, portfolioGallery, releases } from '@/lib/site/projects'
 
 export const metadata = metadataPara('/portfolio')
 
@@ -14,41 +15,6 @@ const NUMEROS = [
   ['JC+', 'Jersey City first, and the markets around it.'],
 ]
 
-const PROJETOS = [
-  '127 Congress Street',
-  '14-16 Oakland Ave',
-  '361 Central Ave',
-  'Project 04',
-  'Project 05',
-  'Project 06',
-]
-const FOTOS = ['home-1', 'home-3', 'home-2', 'home-1', 'home-3', 'home-2']
-const DESCS = [
-  'Four duplex residences behind a full-height window wall, each with its own private roof deck. There are 4 residences in total, with 3–4 bed duplex layouts, and delivery is set for Spring 2027.',
-  'A corner building with deep bay windows and a shared garden. Homes are laid out around the coat closet first, the view second.',
-  'Our next building is already on paper. Join the list and see the plans before anyone else does.',
-  'Coming soon. Join the list to see the plans before anyone else does.',
-  'Coming soon. Join the list to see the plans before anyone else does.',
-  'Coming soon. Join the list to see the plans before anyone else does.',
-]
-
-const GALERIA: [string, string, boolean][] = [
-  ['home-2', '81 Hutton Street', false],
-  ['home-3', '127 Congress Street', false],
-  ['home-2', 'The Baxter', true],
-  ['home-3', '84 Manhattan Avenue', true],
-  ['home-2', '47 Hancock Avenue', false],
-  ['home-3', '17 Duncan Avenue', false],
-  ['home-2', 'Project 07', true],
-  ['home-3', 'Project 08', true],
-  ['home-2', 'Project 09', false],
-  ['home-3', 'Project 10', false],
-  ['home-2', 'Project 11', true],
-  ['home-3', 'Project 12', true],
-  ['home-2', 'Project 13', false],
-  ['home-3', 'Project 14', false],
-  ['home-2', 'Project 15', true],
-]
 
 function Slash() {
   return (
@@ -138,35 +104,34 @@ export default function Portfolio() {
           New homes, now releasing
         </div>
         <div className="rlist actgrp" id="rel">
-          {PROJETOS.map((p, i) => (
+          {releases.map((p, i) => (
             <Link
-              key={p}
+              key={p.slug}
               className="rrow ai rvh"
-              href="/project"
+              href={p.rota}
               data-cursor="View Project"
               data-i={i}
             >
-              {p}
+              {p.titulo}
             </Link>
           ))}
         </div>
+        {/* Follows the active row: components/site/fx.ts sends its click to that row's link. */}
         <Link
           className="rpic ph"
-          href="/project"
+          href={releases[0].rota}
           data-cursor="View Project"
           aria-label="View project"
         >
-          {FOTOS.map((f, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: static list
-            <span key={i} className="ph">
-              <img src={`/assets/img/${f}.jpg`} alt="" />
+          {releases.map((p) => (
+            <span key={p.slug} className="ph">
+              <img src={listPhoto(p).src} alt={listPhoto(p).alt} />
             </span>
           ))}
         </Link>
         <div className="rdesc">
-          {DESCS.map((d, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: static list
-            <p key={i}>{d}</p>
+          {releases.map((p) => (
+            <p key={p.slug}>{p.campos.description}</p>
           ))}
         </div>
       </section>
@@ -178,19 +143,19 @@ export default function Portfolio() {
         </div>
         <h2 className="disp ttl xh">Every home we’ve built.</h2>
         <div className="xgrid">
-          {GALERIA.map(([img, nome, sm]) => (
+          {portfolioGallery.map(({ project: p, small }) => (
             <Link
-              key={nome}
-              className={sm ? 'fig2 sm rvh' : 'fig2 rvh'}
-              href="/project"
+              key={p.slug}
+              className={small ? 'fig2 sm rvh' : 'fig2 rvh'}
+              href={p.rota}
               data-cursor="View Project"
             >
               <div className="ph">
-                <img src={`/assets/img/${img}.jpg`} alt="" />
+                <img src={galleryPhoto(p).src} alt={galleryPhoto(p).alt} />
               </div>
               <figcaption className="cap">
-                <span>{nome}</span>
-                <span>Residential</span>
+                <span>{p.titulo}</span>
+                <span>{p.campos.category}</span>
               </figcaption>
             </Link>
           ))}
