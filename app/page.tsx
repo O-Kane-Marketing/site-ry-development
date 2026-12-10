@@ -290,25 +290,33 @@ export default function Home() {
       </div>
 
       <section className="inv">
-        <h2 className="disp ttl">
-          The thinking that shapes a home also shapes how we run a project.
+        <h2 className="disp ttl rv sp" style={{ '--d': '0ms' } as CSSProperties}>
+          <span className="ln" data-sp="1">
+            <span style={idx(0)}>The thinking that shapes</span>
+          </span>
+          <span className="ln" data-sp="1">
+            <span style={idx(1)}>a home also shapes</span>
+          </span>
+          <span className="ln">
+            <span style={idx(2)}>how we run a project.</span>
+          </span>
         </h2>
         <ol>
-          <li>
+          <li className="rv" style={{ '--d': '0ms' } as CSSProperties}>
             <em>01</em>
             <span>Hands-on from sourcing to asset management</span>
           </li>
-          <li>
+          <li className="rv" style={{ '--d': '110ms' } as CSSProperties}>
             <em>02</em>
             <span>A modern investor experience in a traditional industry</span>
           </li>
-          <li>
+          <li className="rv" style={{ '--d': '220ms' } as CSSProperties}>
             <em>03</em>
             <span>Technology and transparency, working together</span>
           </li>
         </ol>
         <div className="panel">
-          <div className="card">
+          <div className="card rv" style={{ '--d': '0ms' } as CSSProperties}>
             <div className="lbl">Investor portal</div>
             <div className="tiles">
               <div className="tile">
@@ -343,7 +351,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="btns">
+        <div className="btns rv" style={{ '--d': '0ms' } as CSSProperties}>
           <a className="btn fill mbtn" href="#" data-roll data-wipe="orange" aria-label="Investor login">
             <Roll text="Investor login" />
           </a>
