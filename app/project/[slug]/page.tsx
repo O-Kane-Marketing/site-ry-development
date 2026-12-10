@@ -1,29 +1,45 @@
+/**
+ * Route of the collection `project` (ADR-033): one static page per project, rendering the item
+ * root and the sections of the HTML's project page with the item's data. Project content belongs
+ * to `lib/site/colecoes/project.ts` (filled from Sanity at build), never to this file.
+ */
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
+import { notFound } from 'next/navigation'
+import { type CSSProperties, Fragment } from 'react'
+import { RaizDoItem } from '@/components/naranja/RaizDoItem'
 import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { ProjectGallery } from '@/components/site/project/ProjectGallery'
 import { Roll } from '@/components/site/Roll'
+import { itemPorSlug, paramsDosItens } from '@/lib/naranja/colecao'
 import { metadataPara } from '@/lib/naranja/metadata'
+import { itens } from '@/lib/site/colecoes/project'
 
-export const metadata = metadataPara('/project')
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return paramsDosItens(itens)
+}
+
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params
+  return metadataPara(`/project/${slug}`)
+}
 
 const idx = (i: number) => ({ '--i': i }) as CSSProperties
 
-const NUMEROS = [
-  ['homes', '7 condominiums'],
-  ['layouts', '3–4 bedrooms'],
-  ['completed', '2022'],
-  ['status', 'Sold out'],
-]
-
-const DESTAQUES = [
-  ['01', 'Seven layouts, not one'],
-  ['02', 'A private storage room in every home'],
-  ['03', 'Two roof decks on the top floor'],
-]
-
-const GALERIA = ['/assets/img/home-2.jpg', '/assets/img/home-1.jpg', '/assets/img/home-3.jpg']
+/** A text field with line breaks, as the HTML's `<br>`. */
+function Lines({ text }: { text: string }) {
+  return text.split('\n').map((line, i) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: lines of one text
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {line}
+    </Fragment>
+  ))
+}
 
 function Slash() {
   return (
@@ -60,43 +76,54 @@ function Dd({
   )
 }
 
-export default function Project() {
+export default async function Project({ params }: Props) {
+  const { slug } = await params
+  const item = itemPorSlug(itens, slug)
+  if (!item) notFound()
+  const c = item.campos
+  const l3Start = c.subtitle ? 2 : 1
   return (
-    <div className="pg on" data-page="project" id="home-3" data-fx="3">
+    <RaizDoItem raiz={item.raiz}>
       <section className="hero pjh">
         <HeaderSlot />
         <div className="pjt">
-          <h1 className="disp hero-t" aria-label="The Baxter, 47 Hancock Avenue">
+          <h1
+            className="disp hero-t"
+            aria-label={c.subtitle ? `${item.titulo}, ${c.subtitle}` : item.titulo}
+          >
             <span className="hl l1">
               <span className="hw a0">
-                <span style={idx(0)}>The Baxter</span>
+                <span style={idx(0)}>{item.titulo}</span>
               </span>
             </span>
-            <span className="hl l2">
-              <span className="hw a">
-                <span style={idx(1)}>47 Hancock Avenue</span>
+            {c.subtitle && (
+              <span className="hl l2">
+                <span className="hw a">
+                  <span style={idx(1)}>{c.subtitle}</span>
+                </span>
               </span>
-            </span>
+            )}
             <span className="hl l3">
-              <span className="hw b mv loc">
-                <span style={idx(2)}>The Heights,</span>
-              </span>
-              <span className="hw b mv loc">
-                <span style={idx(3)}>Jersey City</span>
-              </span>
+              {c.location.map((l, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: words of one line
+                <span key={i} className="hw b mv loc">
+                  <span style={idx(l3Start + i)}>{l.text}</span>
+                </span>
+              ))}
             </span>
           </h1>
         </div>
         <div className="pjm">
           <div className="eyebrow rvh ">
             <Slash />
-            Project in numbers
+            {c.stats_label}
           </div>
           <div className="pjd">
-            {NUMEROS.map(([a, b]) => (
-              <div key={a} className="pjr">
-                <span>{a}</span>
-                <span>{b}</span>
+            {c.stats.map((n, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: editable list
+              <div key={i} className="pjr">
+                <span>{n.label}</span>
+                <span>{n.value}</span>
               </div>
             ))}
           </div>
@@ -105,60 +132,57 @@ export default function Project() {
 
       <section className="pjimg">
         <div className="ph">
-          <img src="/assets/img/home-1.jpg" alt="" />
+          <img src={c.cover.src} alt={c.cover.alt} />
         </div>
       </section>
 
       <section className="xs cr pjov">
         <div className="eyebrow rvh ">
           <Slash />
-          Overview
+          {c.overview_label}
         </div>
-        <h2 className="disp ttl xh">Seven homes, each laid out for the people who bought it.</h2>
+        <h2 className="disp ttl xh">{c.overview_title}</h2>
         <div className="pjb">
-          <p className="pjp rvh">
-            Seven condominiums on one Heights lot, each customised for its buyer during construction:
-            layouts chosen on paper, walked while framed.
-          </p>
+          <p className="pjp rvh">{c.description}</p>
           <ul className="pjl rvh">
-            {DESTAQUES.map(([n, t]) => (
-              <li key={n}>
-                <em>{n}</em>
-                <span>{t}</span>
+            {c.highlights.map((d, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: editable list
+              <li key={i}>
+                <em>{d.number}</em>
+                <span>{d.text}</span>
               </li>
             ))}
           </ul>
           <div className="xbtn">
-            <a className="btn mbtn" href="#" data-roll data-wipe="ink" aria-label="Visit the project site">
-              <Roll text="Visit the project site" />
+            <a className="btn mbtn" href={c.site_link.href} data-roll data-wipe="ink" aria-label={c.site_link.texto}>
+              <Roll text={c.site_link.texto} />
             </a>
           </div>
         </div>
       </section>
 
       <section className="pjg" aria-label="Project gallery">
-        <ProjectGallery imagens={GALERIA} />
+        <ProjectGallery imagens={c.gallery.map((g) => g.image.src)} />
       </section>
 
       <section className="xs dk pjmore">
         <div className="eyebrow rvh ">
           <Slash />
-          Completed
+          {c.more_label}
         </div>
         <h2 className="disp ttl xh">
-          More from
-          <br />
-          the portfolio
+          <Lines text={c.more_title} />
         </h2>
         <div className="pjgrid">
-          {[0, 1, 2].map((i) => (
-            <Link key={i} className="fig2 sm rvh" href="/project" data-cursor="View Project">
+          {c.more.map((m, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: editable list
+            <Link key={i} className="fig2 sm rvh" href={m.link.href} data-cursor="View Project">
               <div className="ph">
-                <img src="/assets/img/home-2.jpg" alt="" />
+                <img src={m.photo.src} alt={m.photo.alt} />
               </div>
               <figcaption className="cap">
-                <span>81 Hutton Street</span>
-                <span>Residential</span>
+                <span>{m.link.texto}</span>
+                <span>{m.category}</span>
               </figcaption>
             </Link>
           ))}
@@ -212,6 +236,6 @@ export default function Project() {
       </section>
 
       <FooterSlot />
-    </div>
+    </RaizDoItem>
   )
 }

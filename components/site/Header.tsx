@@ -14,7 +14,7 @@ const ITENS = [
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const noProjeto = pathname === '/project'
+  const noProjeto = pathname.startsWith('/project/')
   const atual = (rota: string) => ((noProjeto ? '/portfolio' : pathname) === rota ? 'page' : undefined)
   return (
     <header className={noProjeto ? 'nav dark nv' : 'nav nv'}>
