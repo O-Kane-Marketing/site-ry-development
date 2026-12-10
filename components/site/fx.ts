@@ -74,8 +74,15 @@ export function initSite() {
     if (!t) return
     if (t.closest('[data-menu]')) root.classList.add('menu-open')
     if (t.closest('[data-menu-close],.mnav a')) root.classList.remove('menu-open')
+    syncMenu()
   })
-  extra.push(() => root.classList.remove('menu-open'))
+  function syncMenu() {
+    const open = root.classList.contains('menu-open')
+    document.querySelectorAll('[data-menu]').forEach((b) => b.setAttribute('aria-expanded', open ? 'true' : 'false'))
+    const m = document.getElementById('mnav')
+    if (m) m.setAttribute('aria-hidden', open ? 'false' : 'true')
+  }
+  extra.push(() => { root.classList.remove('menu-open'); syncMenu() })
 
   /* cursor personalizado */
   if (fine && !reduce) {

@@ -38,7 +38,7 @@ export function SiteHeader() {
       >
         <Roll text="Contact us" />
       </Link>
-      <button type="button" className="nmenu" data-menu aria-label="Open menu">
+      <button type="button" className="nmenu" data-menu aria-label="Open menu" aria-controls="mnav" aria-expanded="false">
         Menu
       </button>
     </header>
