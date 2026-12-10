@@ -477,6 +477,17 @@ export function initSite() {
       st.lists.push(actList(rel, '.rrow', (i) => { rp.forEach((p, k) => p.classList.toggle('on', k === i)); rd.forEach((p, k) => p.classList.toggle('on', k === i)) }))
     }
     $$('.pils2', pg).forEach((box) => st.lists.push(actList(box, '.pr')))
+    $$('.xtrk', pg).forEach((sec) => {
+      const rail = $('.nw-drag-rail', sec)
+      if (!rail) return
+      const upd = () => {
+        sec.classList.toggle('at0', rail.scrollLeft <= 1)
+        sec.classList.toggle('atend', rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 1)
+      }
+      on(rail, 'scroll', upd, { passive: true })
+      on(window, 'resize', upd)
+      st.lists.push({ reset: upd })
+    })
     $$('.xl', pg).forEach((box) => {
       const rows = $$('.xr', box)
       let cur = 0
