@@ -245,20 +245,23 @@ export default function Buyers() {
       </section>
 
       <section className="xs cr xtrk">
-        <div className="eyebrow rvh ">
+        <div className="eyebrow rvh rv" style={{ '--d': '0ms' } as CSSProperties}>
           <Slash />
           From land to keys
         </div>
-        <h2 className="disp ttl xh">
-          Buying
-          <br />
-          with Ry
+        <h2 className="disp ttl xh sp">
+          <span className="ln" data-br="1">
+            <span style={idx(0)}>Buying</span>
+          </span>
+          <span className="ln">
+            <span style={idx(1)}>with Ry</span>
+          </span>
         </h2>
-        <div className="xvw rvh" data-cursor="Drag">
+        <div className="xvw rvh rv" data-cursor="Drag" style={{ '--d': '0ms' } as CSSProperties}>
           <DragRail rotulo="Buying with Ry">
             <div className="xtk">
-              {COMPRAR.map(([n, b, p]) => (
-                <div key={n} className="xit big">
+              {COMPRAR.map(([n, b, p], i) => (
+                <div key={n} className={i === 0 ? 'xit big on' : 'xit big'}>
                   <em>{n}</em>
                   <div className="tx">
                     <b>{b}</b>
