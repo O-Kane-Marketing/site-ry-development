@@ -73,9 +73,16 @@ export function initSite() {
     const t = e.target.closest ? e.target : null
     if (!t) return
     if (t.closest('[data-menu]')) root.classList.add('menu-open')
-    if (t.closest('[data-menu-close],.mnav a')) root.classList.remove('menu-open')
+    if (t.closest('[data-menu-close]')) root.classList.remove('menu-open')
+    const link = t.closest('.mnav a') as HTMLAnchorElement | null
+    if (link && (!e.defaultPrevented || link.pathname === location.pathname)) root.classList.remove('menu-open')
   })
-  extra.push(() => root.classList.remove('menu-open'))
+  extra.push(() => {
+    const m = document.getElementById('mnav')
+    if (m) m.style.transition = 'none'
+    root.classList.remove('menu-open')
+    if (m) { void m.offsetWidth; m.style.transition = '' }
+  })
 
   /* cursor personalizado */
   if (fine && !reduce) {
