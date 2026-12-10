@@ -1,8 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import { LogoSvg } from './Logo'
 import { Roll } from './Roll'
 
@@ -48,10 +47,6 @@ export function SiteHeader() {
 
 export function MobileNav() {
   const pathname = usePathname()
-  const router = useRouter()
-  useEffect(() => {
-    for (const r of ['/investors', '/buyers', '/portfolio', '/contact']) router.prefetch(r)
-  }, [router])
   const atual = (rota: string) => (pathname === rota ? 'page' : undefined)
   return (
     <div className="mnav" id="mnav" aria-hidden="true">

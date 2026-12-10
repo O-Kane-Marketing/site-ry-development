@@ -21,7 +21,6 @@
 [data-document="project.html"] #home-3 > section.hero.pjh > div.pjt > h1.disp.hero-t{row-gap:24px !important;column-gap:24px !important}
 [data-document="project.html"] #home-3 > section.hero.pjh > div.pjt > h1.disp.hero-t > span.hl.l3{row-gap:24px !important}
 html:has(body[data-document="project.html"]){overflow-anchor:none}
-.intro{pointer-events:none}
 [data-document="index.html"] #home-3 > section.inv > div.panel > div.card > div.lbl{margin-top:2px !important;margin-bottom:12px !important}
 [data-document="investors.html"] #home-3 > section.inv > div.panel > div.card > div.lbl{margin-top:2px !important;margin-bottom:12px !important}
 [data-document="index.html"] #rel > a.rrow.ai.rvh.act{color:rgb(31, 18, 2) !important}
