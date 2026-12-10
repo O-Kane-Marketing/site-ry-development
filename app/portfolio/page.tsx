@@ -143,7 +143,6 @@ export default function Portfolio() {
               key={p}
               className="rrow ai rvh"
               href="/project"
-              prefetch={false}
               data-cursor="View Project"
               data-i={i}
             >
@@ -154,7 +153,6 @@ export default function Portfolio() {
         <Link
           className="rpic ph"
           href="/project"
-          prefetch={false}
           data-cursor="View Project"
           aria-label="View project"
         >
@@ -185,11 +183,10 @@ export default function Portfolio() {
               key={nome}
               className={sm ? 'fig2 sm rvh' : 'fig2 rvh'}
               href="/project"
-              prefetch={false}
               data-cursor="View Project"
             >
               <div className="ph">
-                <img src={`/assets/img/${img}.jpg`} alt="" decoding="async" />
+                <img src={`/assets/img/${img}.jpg`} alt="" />
               </div>
               <figcaption className="cap">
                 <span>{nome}</span>
