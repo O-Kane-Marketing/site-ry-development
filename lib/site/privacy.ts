@@ -1,6 +1,7 @@
 /**
- * Privacy Policy copy (end-user content, English). The policy is Ry Development's; contact data
- * matches the site (office in Jersey City, NJ). Update `effective` whenever the text changes.
+ * Privacy Policy copy (end-user content, English). A generic policy for Ry Development, pending
+ * the client's review; contact data matches the site (office in Jersey City, NJ). Update
+ * `effective` whenever the text changes.
  */
 export type PolicyBlock = { title: string; body: (string | string[])[] }
 
@@ -16,115 +17,77 @@ export const privacy = {
   },
   blocks: [
     {
-      title: 'Introduction',
+      title: 'About this policy',
       body: [
-        'Welcome to Ry Development (“we,” “our,” or “us”). We are committed to protecting your privacy and keeping your personal information secure. This Privacy Policy explains how we collect, use, disclose and safeguard your information when you visit our website and use our services.',
-        'By using our website, you agree to the collection and use of information in accordance with this policy. This policy is governed by the laws of the State of New Jersey.',
+        'This Privacy Policy describes how Ry Development (“Ry Development,” “we,” “us”) handles personal information collected through this website. It applies only to this website and to the inquiries you send us through it.',
       ],
     },
     {
-      title: 'Information we collect',
+      title: 'What we collect',
       body: [
-        'We collect personal information that you voluntarily provide to us when you:',
+        'Information you give us. When you send a message or ask for a first look at a home, we receive what you type or choose in the form: your name, email address, phone number, the subject and content of your message, and home preferences such as the number of bedrooms and your timeline.',
+        'Information collected automatically. Like most websites, our hosting and analytics tools record technical data about each visit, such as your IP address, browser and device type, the pages you view and the site that referred you.',
+      ],
+    },
+    {
+      title: 'How we use it',
+      body: [
+        'We use personal information to:',
         [
-          'Send us a message through our contact form',
-          'Ask for a first look at a home through one of our “First Look” forms',
-          'Request information about our homes, projects or investment opportunities',
-          'Otherwise interact with our website',
-        ],
-        'The types of information we may collect include:',
-        [
-          'Name and contact information (email address, phone number)',
-          'Home preferences and inquiry details, such as the number of bedrooms and your timeline',
-          'Any other information you choose to provide',
-        ],
-        'We also automatically collect certain information when you visit our website, including:',
-        [
-          'IP address and browser type',
-          'Pages visited and time spent on our site',
-          'Referring website addresses',
-          'Device information and operating system',
+          'Reply to your inquiry and follow up about the homes or opportunities you asked about',
+          'Keep a record of our conversations with you',
+          'Understand how the website is used and improve it',
+          'Measure our advertising, where we run it',
+          'Keep the website secure and meet our legal obligations',
         ],
       ],
     },
     {
-      title: 'How we use your information',
+      title: 'Cookies and similar technologies',
       body: [
-        'We use the information we collect to:',
-        [
-          'Respond to your inquiries and provide the information you request',
-          'Communicate with you about our homes, projects, services and updates',
-          'Improve our website and services',
-          'Analyze website usage and trends',
-          'Comply with legal obligations',
-          'Protect against fraud and abuse',
-        ],
+        'We use cookies and similar technologies that the website needs to work, and we may use analytics and advertising tools (for example, Google Analytics or the Meta Pixel) to understand visits and measure campaigns. You can block or delete cookies in your browser settings; some parts of the site may then work differently.',
       ],
     },
     {
-      title: 'Meta (Facebook) Pixel',
+      title: 'Who we share it with',
       body: [
-        'We may use the Meta Pixel (Facebook Pixel) to measure the effectiveness of our advertising campaigns and to show you relevant ads on Facebook and Instagram. The Meta Pixel collects information about your visit to our website, including pages viewed and actions taken.',
+        'We do not sell your personal information. We share it only with service providers that help us run the website and answer you, such as our website host, email delivery and analytics providers, and only for those purposes. We may also disclose information when the law requires it or to protect our rights.',
       ],
     },
     {
-      title: 'Your privacy choices (California residents)',
+      title: 'How long we keep it',
       body: [
-        'If you are a California resident, you have the right to opt out of the “sale” or “sharing” of your personal information for targeted advertising purposes. To opt out, you can:',
-        [
-          'Use the Global Privacy Control (GPC) signal in your browser, if enabled',
-          'Contact us using the information provided below',
-        ],
-        'We do not sell your personal information in the traditional sense, but sharing data with advertising partners like Meta may be considered a “sale” under California law.',
+        'We keep inquiry information for as long as we need it to respond to you and follow up, and for any longer period the law requires. You can ask us to delete it sooner.',
       ],
     },
     {
-      title: 'Global Privacy Control (GPC)',
+      title: 'Your choices',
       body: [
-        'We honor Global Privacy Control (GPC) signals. If your browser sends a GPC signal, we will treat it as a request to opt out of the sharing of your personal information for targeted advertising purposes.',
+        'You can ask us to access, correct or delete the personal information we hold about you, and you can ask us to stop contacting you at any time. Depending on where you live, you may have additional rights under local law. To make a request, contact us using the details below.',
       ],
     },
     {
-      title: 'Data retention',
+      title: 'Security',
       body: [
-        'We keep inquiry data only as long as needed for the purposes described above or as required by law, and delete it sooner if you ask us to.',
+        'We take reasonable measures to protect personal information. No website or method of transmission is completely secure, so we cannot guarantee absolute security.',
       ],
     },
     {
-      title: 'Your rights',
+      title: 'Links to other websites',
       body: [
-        'You have the following rights regarding your personal information:',
-        [
-          'Access: request a copy of the personal information we hold about you',
-          'Correction: request correction of inaccurate or incomplete information',
-          'Deletion: request deletion of your personal information',
-          'Opt-out: opt out of marketing communications at any time',
-        ],
-        'To exercise any of these rights, please contact us using the information provided below.',
+        'This website may link to websites we do not control. Their privacy practices are their own, and we encourage you to read their policies.',
       ],
     },
     {
-      title: 'Data security',
+      title: 'Children',
       body: [
-        'We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure or destruction. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.',
+        'This website is not directed to children under 13, and we do not knowingly collect their personal information.',
       ],
     },
     {
-      title: 'Third-party links',
+      title: 'Changes to this policy',
       body: [
-        'Our website may contain links to third-party websites. We are not responsible for the privacy practices or content of these external sites. We encourage you to review the privacy policies of any third-party sites you visit.',
-      ],
-    },
-    {
-      title: 'Children’s privacy',
-      body: [
-        'Our services are not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately.',
-      ],
-    },
-    {
-      title: 'Changes to this Privacy Policy',
-      body: [
-        'We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the effective date at the top of this policy. You are advised to review this Privacy Policy periodically for any changes.',
+        'We may update this policy from time to time. The effective date at the top shows when it last changed.',
       ],
     },
   ] satisfies PolicyBlock[],
