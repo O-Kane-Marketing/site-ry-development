@@ -99,7 +99,7 @@ function Dd({
 
 function Lista({ itens }: { itens: string[][] }) {
   return (
-    <div className="xl actgrp rvh">
+    <div className="xl actgrp rvh rv" style={{ '--d': '0ms' } as CSSProperties}>
       {itens.map(([n, b, p], i) => (
         <div key={n} className={i === 0 ? 'xr act' : 'xr'}>
           <em>{n}</em>
@@ -209,16 +209,23 @@ export default function Buyers() {
 
       <div className="xpt">
         <section className="xs dk xsp">
-          <div className="eyebrow rvh ">
+          <div className="eyebrow rvh rv" style={{ '--d': '0ms' } as CSSProperties}>
             <Slash />
             Proud to hand over.
           </div>
-          <h2 className="disp ttl xh">Selective, on purpose.</h2>
-          <p className="xpar rvh">
+          <h2 className="disp ttl xh sp">
+            <span className="ln" data-sp="1">
+              <span style={idx(0)}>Selective,</span>
+            </span>
+            <span className="ln">
+              <span style={idx(1)}>on purpose.</span>
+            </span>
+          </h2>
+          <p className="xpar rvh rv" style={{ '--d': '0ms' } as CSSProperties}>
             We pass on far more sites than we take. A site has to work for the block, the budget and
             the family who will live in it. If it doesn’t, we walk away.
           </p>
-          <div className="xim ph rvh xmulti">
+          <div className="xim ph rvh xmulti rv" style={{ '--d': '0ms' } as CSSProperties}>
             <img className="on" src="/assets/img/home-1.jpg" alt="" />
             <img src="/assets/img/interior-2.jpg" alt="" />
           </div>
