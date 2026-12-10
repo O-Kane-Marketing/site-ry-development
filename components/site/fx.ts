@@ -2,6 +2,9 @@
 /* Efeitos do site: porte do interactions.js da referência (cursor, intro, títulos, reveals, scroll suave, faixa, rodapé, menu). */
 
 let booted = false
+/* Last pointer position, kept across route changes: initSite runs again on every navigation and the
+   custom cursor must resume where the pointer is, not glide in from the top-left corner. */
+const pointer = { x: 0, y: 0, known: false }
 
 export function initSite() {
   const first = !booted
@@ -98,8 +101,15 @@ export function initSite() {
     const cu = $('.cursor'), cw = $('.cursor.cw')
     if (cu && cw) {
       const lbl = cw.querySelector('.cl')
-      let tx = -100, ty = -100, x = tx, y = ty
-      on(window, 'pointermove', (e: any) => { tx = e.clientX; ty = e.clientY; cu.classList.remove('hide'); cw.classList.remove('hide') }, { passive: true })
+      let tx = pointer.x, ty = pointer.y, x = tx, y = ty
+      if (!pointer.known) { cu.classList.add('hide'); cw.classList.add('hide') }
+      on(window, 'pointermove', (e: any) => {
+        tx = e.clientX; ty = e.clientY
+        // First known position: snap there instead of easing in from where the cursor was parked.
+        if (!pointer.known) { x = tx; y = ty; pointer.known = true }
+        pointer.x = tx; pointer.y = ty
+        cu.classList.remove('hide'); cw.classList.remove('hide')
+      }, { passive: true })
       on(document, 'pointerleave', () => { cu.classList.add('hide'); cw.classList.add('hide') })
       ;(function loop() {
         if (dead) return
