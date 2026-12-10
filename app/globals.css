@@ -1,4 +1,13 @@
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./ry/styles.css";
+@import "./ry/interactions.css";
+@import "./ry/pages.css";
+@import "./ry/home.css";
+@import "./ry/inner.css";
+@import "./ry/responsive.css";
+@import "./ry/site.css";
 /*
  * Ported CSS owns these class names: Tailwind would generate a utility of the same name from the
  * ported markup and add its own rules (`.container` caps the width at the breakpoint, `.collapse`
@@ -15,10 +24,6 @@
   --nw-foco: #ff6a13;
 }
 
-html {
-  background: var(--nw-fundo);
-  color: var(--nw-texto);
-}
 
 /* Pattern focus-visible: keyboard focus is always visible. Ported CSS may restyle it, never remove it. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {

@@ -17,14 +17,20 @@ export type ConfigSite = RotasSite & {
 }
 
 export const site: ConfigSite = {
-  marca: 'Naranja Site Base',
-  descricao: 'Site gerado pela esteira de sites da Naranja.',
-  idioma: 'pt-BR',
+  marca: 'Ry Development',
+  descricao:
+    'Ry Development builds homes that look like nothing else on the block and hold up to real life. Jersey City, NJ.',
+  idioma: 'en',
   logo: null,
   og: null,
   cores: { fundo: '#151311', texto: '#f6f1ea', destaque: '#ff6a13' },
   paginas: [
-    { rota: '/', titulo: 'Início', descricao: 'Site gerado pela esteira de sites da Naranja.' },
+    {
+      rota: '/',
+      titulo: 'Ry Development — Home',
+      descricao:
+        'Ry Development builds homes that look like nothing else on the block and hold up to real life. Jersey City, NJ.',
+    },
   ],
   colecoes: [],
   consentimento: {

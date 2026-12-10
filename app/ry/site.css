@@ -1,0 +1,23 @@
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(1),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(2),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(3),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(4),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(5),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(6),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(8),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(9),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(10),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(11),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(13),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(14),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(16),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(17),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(18),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(19),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(20),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(21),
+[data-document="index.html"] #home-3 > section.hero > a.scroll > span.roll > span.c:nth-of-type(22){font-size:14px !important}
+[data-document="index.html"] #home-3 > section.inv > div.panel > div.card > div.lbl{margin-top:2px !important;margin-bottom:12px !important}
+[data-document="index.html"] #rel > a.rrow.ai.rvh.act{color:rgb(31, 18, 2) !important}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { * { cursor: none !important; } input, textarea { cursor: text !important; } }
