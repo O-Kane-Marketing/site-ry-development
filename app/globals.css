@@ -176,7 +176,7 @@ html[data-smooth-scroll] {
   background: currentColor;
 }
 .nav.dark .nmenu {
-  display: none;
+  visibility: hidden;
 }
 .nav .nvmm {
   position: absolute;
