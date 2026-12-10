@@ -8,6 +8,7 @@
 @import "./ry/inner.css";
 @import "./ry/responsive.css";
 @import "./ry/site.css";
+@import "./ry/legal.css";
 /*
  * Ported CSS owns these class names: Tailwind would generate a utility of the same name from the
  * ported markup and add its own rules (`.container` caps the width at the breakpoint, `.collapse`

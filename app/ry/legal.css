@@ -1,0 +1,27 @@
+/* Privacy Policy (legal page): the site's grid, labels and body type; no motion beyond the hero. */
+.hero.lg-hero{height:calc(560*var(--u));min-height:0}
+.xs.lg{display:grid;grid-template-columns:var(--x1) calc(var(--x3) - var(--x1)) 1fr var(--gm);padding:calc(120*var(--u)) 0 calc(160*var(--u))}
+.xs.lg .eyebrow{grid-column:2;position:static;align-self:start}
+.lg-body{grid-column:3;max-width:calc(760*var(--u));display:grid;gap:calc(64*var(--u))}
+.lg-block h2{font-size:calc(14*var(--fu));line-height:calc(20*var(--fu));font-weight:500;text-transform:uppercase;letter-spacing:.02em;
+  margin-bottom:calc(20*var(--u))}
+.lg-block p,.lg-block li,.lg-block dl{font-size:calc(18*var(--fu));line-height:1.5;color:var(--body)}
+.lg-block p+p,.lg-block p+ul,.lg-block ul+p,.lg-block p+dl,.lg-block dl+p{margin-top:calc(16*var(--u))}
+.lg-block ul{list-style:none;display:grid;gap:calc(8*var(--u))}
+.lg-block li{position:relative;padding-left:calc(24*var(--u))}
+.lg-block li::before{content:"";position:absolute;left:0;top:.7em;width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:var(--orange)}
+.lg-block dl{display:grid;grid-template-columns:max-content 1fr;gap:calc(8*var(--u)) calc(32*var(--u))}
+.lg-block dt{text-transform:uppercase;font-size:calc(12*var(--fu));letter-spacing:.3em;color:var(--ink-64);align-self:center}
+.lg-block a{border-bottom:1px solid currentColor}
+.lg-block a:hover{color:var(--orange)}
+@media (max-width:1023px){
+  .hero.lg-hero{height:60svh}
+  .xs.lg{display:block;padding:64px var(--gm) 96px}
+  .xs.lg .eyebrow{margin-bottom:40px}
+  .lg-body{max-width:none;gap:48px}
+  .lg-block h2{font-size:14px;line-height:20px;margin-bottom:16px}
+  .lg-block p,.lg-block li,.lg-block dl{font-size:16px}
+  .lg-block li{padding-left:20px}.lg-block li::before{width:5px;height:5px}
+  .lg-block dl{grid-template-columns:1fr;gap:4px}.lg-block dd{margin-bottom:12px}
+  .lg-block dt{font-size:11px}
+}

@@ -93,7 +93,7 @@ export function MobileNav() {
       </ul>
       <div className="minfo">
         <span>15 Central Ave, Suite 202, Jersey City, NJ 07306</span>
-        <span>(201) 000-0000</span>
+        <a href="tel:+12010000000">(201) 000-0000</a>
       </div>
     </div>
   )

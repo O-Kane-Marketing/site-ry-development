@@ -66,7 +66,9 @@ export function SiteFooter() {
         >
           <Roll text="hello@[domain TBC]" />
         </button>
-        <span>(201) 000-0000</span>
+        <a className="fl" href="tel:+12010000000" data-roll aria-label="(201) 000-0000">
+          <Roll text="(201) 000-0000" />
+        </a>
       </div>
       <div className="fcol c3">
         <h4>Office</h4>
@@ -74,10 +76,17 @@ export function SiteFooter() {
         <span>Jersey City, NJ 07306</span>
       </div>
       <span className="fbot b1">© 2026 Ry Development</span>
-      <a className="fbot b2 fl" href="#" data-roll aria-label="Privacy · Terms">
+      <Link className="fbot b2 fl" href="/privacy-policy" data-roll aria-label="Privacy · Terms">
         <Roll text="Privacy · Terms" />
-      </a>
-      <a className="fbot b3 fl" href="#" data-roll aria-label="Made by Okane Marketing">
+      </Link>
+      <a
+        className="fbot b3 fl"
+        href="https://www.okanemarketing.com/"
+        target="_blank"
+        rel="noopener"
+        data-roll
+        aria-label="Made by Okane Marketing"
+      >
         <Roll text="Made by Okane Marketing" />
       </a>
     </footer>

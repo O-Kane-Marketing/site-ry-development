@@ -48,6 +48,11 @@ export const site: ConfigSite = {
       "descricao": "How investing with Ry Development works: straight numbers, monthly reports and an investor portal."
     },
     {
+      "rota": "/privacy-policy",
+      "titulo": "Ry Development — Privacy Policy",
+      "descricao": "How Ry Development collects, uses and protects the personal information you share through this website."
+    },
+    {
       "rota": "/portfolio",
       "titulo": "Ry Development — Portfolio",
       "descricao": "The Ry Development portfolio: the projects we have delivered in Jersey City and where we are heading next."
@@ -60,8 +65,8 @@ export const site: ConfigSite = {
   ],
   "colecoes": [],
   "consentimento": {
-    "texto": "Usamos cookies para entender como o site é usado e melhorar nossas campanhas. Você pode aceitar ou recusar os cookies não essenciais quando quiser.",
-    "aceitar": "Aceitar",
-    "recusar": "Recusar"
+    "texto": "We use cookies to understand how the site is used and to improve our campaigns. You can accept or decline non-essential cookies at any time.",
+    "aceitar": "Accept",
+    "recusar": "Decline"
   }
 }
