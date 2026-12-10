@@ -812,7 +812,7 @@ export function initSite() {
   /* logo: na home volta ao topo */
   on(document, 'click', (e: any) => {
     const l = e.target.closest && e.target.closest('.logo')
-    if (!l || introBusy || l.closest('.mnav')) return
+    if (!l || introBusy || l.closest('.mnav') || location.pathname !== '/') return
     const a = l.closest('a[href]'); if (!a || a.getAttribute('href') !== '/') return
     e.preventDefault(); e.stopPropagation()
     ss.snapping = false
