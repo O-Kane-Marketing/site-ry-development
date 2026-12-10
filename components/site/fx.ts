@@ -583,10 +583,28 @@ export function initSite() {
       f.style.setProperty('--py', Math.max(-lim, Math.min(lim, py)) + 'px')
     })
   }
+  function titleSweep() {
+    if (dead || introHold) return
+    const H = window.innerHeight
+    $$('.ttl').forEach((t) => {
+      if (t.closest('.hero')) return
+      if (!t.classList.contains('sp')) { try { split(t) } catch (e) { return } }
+      if (t.classList.contains('go')) return
+      const r = t.getBoundingClientRect()
+      if (!r.height) return
+      const vis = Math.min(r.bottom, H * 0.92) - Math.max(r.top, 0)
+      if (vis >= r.height * 0.2) {
+        if (titleIO) titleIO.unobserve(t)
+        t.classList.add('go'); after(() => t.classList.add('done'), 2600)
+      }
+    })
+  }
+  const sweepId = setInterval(titleSweep, 350)
+  extra.push(() => clearInterval(sweepId))
   let ticking = false
   function onScroll() {
     if (ticking) return; ticking = true
-    requestAnimationFrame(() => { ticking = false; if (dead) return; bandUpdate(); fxScroll() })
+    requestAnimationFrame(() => { ticking = false; if (dead) return; bandUpdate(); fxScroll(); titleSweep() })
   }
   if (!reduce) on(window, 'scroll', onScroll, { passive: true })
   let rz: any
