@@ -152,9 +152,45 @@ export function initSite() {
   })
   on(document, 'click', () => closeAll())
   on(document, 'keydown', (e: any) => { if (e.key === 'Escape') closeAll() })
+  // First Look forms: the answer shows in the email field itself (the sentence has no room for a message).
+  $$('form.nw-form').forEach((form) => {
+    const mail = form.querySelector('input.mail')
+    if (!mail) return
+    const placeholder = mail.getAttribute('placeholder')
+    let timer: any
+    // The lead reads as a sentence (the same one the reference wrote into its mailto body).
+    const message = document.createElement('input')
+    message.type = 'hidden'; message.name = 'mensagem'
+    form.appendChild(message)
+    const pick = (k: string) => {
+      const d = form.querySelector('.dd[data-key=' + k + ']')
+      return (d?.getAttribute('data-val') || d?.querySelector('[role=option]')?.textContent || '').trim().toLowerCase()
+    }
+    on(form, 'submit', () => {
+      message.value = 'I’m ' + pick('who') + ' and looking for ' + pick('beds') + ' within ' + pick('when') + '.'
+      const watch = new MutationObserver(() => {
+        const state = form.getAttribute('data-estado')
+        if (state !== 'sucesso' && state !== 'erro') return
+        watch.disconnect()
+        clearTimeout(timer)
+        if (state === 'sucesso') mail.value = ''
+        mail.setAttribute('placeholder', state === 'sucesso' ? 'sent. thank you.' : 'try again.')
+        timer = setTimeout(() => mail.setAttribute('placeholder', placeholder), 6000)
+      })
+      watch.observe(form, { attributes: true, attributeFilter: ['data-estado'] })
+    })
+  })
   $$('a.cta').forEach((cta) => {
-    on(cta, 'click', () => {
+    on(cta, 'click', (e: any) => {
       const sec = cta.closest('section'), mail = sec.querySelector('input.mail')
+      // The lead goes through the site form (Resend) when the section has one; mailto is the fallback.
+      const form = cta.closest('form.nw-form')
+      if (form) {
+        e.preventDefault()
+        if (!mail.value || !mail.checkValidity()) { mail.focus(); mail.reportValidity(); return }
+        form.requestSubmit()
+        return
+      }
       const v = (k: string, f: string) => { const d = sec.querySelector('.dd[data-key=' + k + ']'); return d.getAttribute('data-val') || f }
       const body = 'I’m ' + v('who', 'Buying a Home') + ' and looking for ' + v('beds', '4 Bedrooms') + ' within ' + v('when', '6 Months') + '.\n\nMy email: ' + (mail.value || '')
       cta.href = 'mailto:hello@ry.development?subject=' + encodeURIComponent('First look') + '&body=' + encodeURIComponent(body)

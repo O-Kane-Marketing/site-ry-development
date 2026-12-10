@@ -3,6 +3,7 @@ import { Resend } from 'resend'
 import { type Envio, processarEnvio, type ResultadoEnvio } from '@/lib/naranja/formularios'
 import { lerCorpoLimitado } from '@/lib/naranja/corpo'
 import { criarLimitador } from '@/lib/naranja/limite'
+import { site } from '@/lib/site/config'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -49,6 +50,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ form: string }
     enviar: enviarPorResend,
     limitador,
     log: (linha) => console.info(linha),
+    idioma: site.idioma,
   })
   return Response.json(r.corpo, { status: r.status })
 }

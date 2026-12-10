@@ -139,3 +139,13 @@ button.copy.done::after{opacity:1;transform:none}
 .track.drag *{pointer-events:none}
 
 .cursor.cw.ondk .cl{background:#F5F5ED;color:#1F1202}
+
+/* First Look: an open dropdown stays above the next section (it overlapped the home's full image). */
+.pg>.look2:has(.dd.open),.pg[data-fx="3"]>.look2:has(.dd.open){z-index:5}
+/* First Look email: the placeholder keeps the sentence's size; what the visitor types follows the
+   site's input style (contact form), and the browser autofill keeps the section's colors. */
+.look2 h2 input.mail:not(:placeholder-shown){font-size:calc(24*var(--fu));font-weight:400;letter-spacing:0;word-spacing:0;
+  text-transform:none;line-height:1.4;vertical-align:middle;min-width:calc(330*var(--u))}
+.look2 h2 input.mail:-webkit-autofill,.look2 h2 input.mail:-webkit-autofill:focus{-webkit-text-fill-color:currentColor;
+  transition:background-color 600000s 0s,color 600000s 0s}
+@media (max-width:1023px){.look2 h2 input.mail:not(:placeholder-shown){font-size:18px;min-width:200px}}

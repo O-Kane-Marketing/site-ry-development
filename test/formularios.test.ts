@@ -66,6 +66,42 @@ describe('processarEnvio', () => {
     expect(logs).toEqual([])
   })
 
+  test('the email body follows the site language', async () => {
+    const enviar = mock(async (_: Envio) => ({ ok: true as const }))
+    await processarEnvio({
+      formId: 'contato',
+      corpo: { nome: 'Ana', email: 'ana@exemplo.com', mensagem: 'Hi', who: 'Investing' },
+      ip: '10.0.0.9',
+      env: { RESEND_API_KEY: 're_test', FORMS_CONFIG: config },
+      enviar,
+      limitador: criarLimitador({ max: 5, janelaMs: 60_000 }),
+      log: () => {},
+      idioma: 'en',
+    })
+    const text = enviar.mock.calls[0]?.[0]?.text
+    expect(text).toContain('Form: contato')
+    expect(text).toContain('Name: Ana')
+    expect(text).toContain('Email: ana@exemplo.com')
+    expect(text).toContain('Message: Hi')
+    expect(text).toContain('who: Investing')
+  })
+
+  test('known fields come first in the email body, extras after', async () => {
+    const enviar = mock(async (_: Envio) => ({ ok: true as const }))
+    await processarEnvio({
+      formId: 'contato',
+      corpo: { who: 'Investing', email: 'ana@exemplo.com', mensagem: 'I’m investing.', nome: 'Ana' },
+      ip: '10.0.0.8',
+      env: { RESEND_API_KEY: 're_test', FORMS_CONFIG: config },
+      enviar,
+      limitador: criarLimitador({ max: 5, janelaMs: 60_000 }),
+      log: () => {},
+      idioma: 'en',
+    })
+    const linhas = (enviar.mock.calls[0]?.[0]?.text ?? '').split('\n').slice(2)
+    expect(linhas).toEqual(['Name: Ana', 'Email: ana@exemplo.com', 'Message: I’m investing.', 'who: Investing'])
+  })
+
   test('without the key: success pending configuration, one log line without PII', async () => {
     const { enviar, rodar, logs } = cenario({ FORMS_CONFIG: config })
     const r = await rodar('contato', valido)

@@ -145,9 +145,9 @@
 .look2.cream.ctaink.cta-c input.mail:focus{color:var(--ink)}
 .look2.cream.ctaink.cta-c .eyebrow{color:var(--ink)}
 @media (min-width:1024px){.look2.cream.ctaink.cta-c h2{width:calc(676*var(--u));text-wrap:wrap}}
-.cta-c .nw-form{display:block}
-@media (max-width:1023px){.cta-c .nw-form{display:contents}}
-.cta-c .nw-form>button,.cta-c .nw-form>.nw-form__estado,.cta-c .nw-form>.nw-form__erro{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.look2 .nw-form{display:block}
+@media (max-width:1023px){.look2 .nw-form{display:contents}}
+.look2 .nw-form>button,.look2 .nw-form>.nw-form__estado,.look2 .nw-form>.nw-form__erro{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .fig .ph,.fig2 .ph,.tl2 .ph,.gi .ph,.sgcard .ph,.buildH .track.s3 .fig2 .ph{clip-path:none;--ch:0px}
 .fig2 figcaption.cap span{text-align:right}

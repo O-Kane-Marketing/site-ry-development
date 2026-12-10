@@ -34,6 +34,13 @@ export function SiteForm({
     const form = e.currentTarget
     const dados: Record<string, string> = {}
     for (const [k, v] of new FormData(form)) if (typeof v === 'string' && v !== '') dados[k] = v
+    // Choice fields that are not inputs (a `[data-key]` dropdown): the picked `data-val`, or the
+    // first option while the visitor kept the default.
+    for (const el of form.querySelectorAll<HTMLElement>('[data-key]')) {
+      const k = el.dataset.key
+      const v = el.dataset.val || el.querySelector('[role=option]')?.textContent?.trim()
+      if (k && v && !dados[k]) dados[k] = v
+    }
     setEstado('enviando')
     setInvalidos([])
     try {

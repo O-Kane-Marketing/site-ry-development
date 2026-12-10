@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { LightboxGroup } from '@/components/naranja/Lightbox'
+import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { Roll } from '@/components/site/Roll'
 import { metadataPara } from '@/lib/naranja/metadata'
@@ -243,46 +244,49 @@ export default function Home() {
       </section>
 
       <section className="look2 cream ctaink">
-        <div className="eyebrow rvh ">
-          <Slash />
-          First Look
-        </div>
-        <h2 className="ttl" data-lines="inline">
-          I’m{' '}
-          <Dd
-            k="who"
-            rotulo="buying a home"
-            opcoes={['Buying a Home', 'Investing', 'A broker']}
-          />{' '}
-          and looking for{' '}
-          <Dd k="beds" rotulo="4 bedrooms" opcoes={['4 Bedrooms', '3 Bedrooms', '2 Bedrooms']} />{' '}
-          within{' '}
-          <Dd
-            k="when"
-            sufixo="."
-            rotulo="6 months."
-            opcoes={['6 Months', 'A year', 'No Rush']}
-          />{' '}
-          Send it to{' '}
-          <input
-            className="mail"
-            type="email"
-            placeholder="your email."
-            aria-label="Your email"
-            autoComplete="email"
-          />{' '}
-          <a className="cta" href="mailto:hello@ry.development">
-            Let’s talk
-            <span className="arw" aria-hidden="true">
-              <svg viewBox="0 0 48 32">
-                <path d="M2 16h42M31 4l13 12-13 12" fill="none" stroke="currentColor" strokeWidth="4.5" />
-              </svg>
-              <svg viewBox="0 0 48 32">
-                <path d="M2 16h42M31 4l13 12-13 12" fill="none" stroke="currentColor" strokeWidth="4.5" />
-              </svg>
-            </span>
-          </a>
-        </h2>
+        <SiteForm formId="home-look2" botao="Send">
+          <div className="eyebrow rvh ">
+            <Slash />
+            First Look
+          </div>
+          <h2 className="ttl" data-lines="inline">
+            I’m{' '}
+            <Dd
+              k="who"
+              rotulo="buying a home"
+              opcoes={['Buying a Home', 'Investing', 'A broker']}
+            />{' '}
+            and looking for{' '}
+            <Dd k="beds" rotulo="4 bedrooms" opcoes={['4 Bedrooms', '3 Bedrooms', '2 Bedrooms']} />{' '}
+            within{' '}
+            <Dd
+              k="when"
+              sufixo="."
+              rotulo="6 months."
+              opcoes={['6 Months', 'A year', 'No Rush']}
+            />{' '}
+            Send it to{' '}
+            <input
+              className="mail"
+              type="email"
+              name="email"
+              placeholder="your email."
+              aria-label="Your email"
+              autoComplete="email"
+            />{' '}
+            <a className="cta" href="mailto:hello@ry.development">
+              Let’s talk
+              <span className="arw" aria-hidden="true">
+                <svg viewBox="0 0 48 32">
+                  <path d="M2 16h42M31 4l13 12-13 12" fill="none" stroke="currentColor" strokeWidth="4.5" />
+                </svg>
+                <svg viewBox="0 0 48 32">
+                  <path d="M2 16h42M31 4l13 12-13 12" fill="none" stroke="currentColor" strokeWidth="4.5" />
+                </svg>
+              </span>
+            </a>
+          </h2>
+        </SiteForm>
       </section>
 
       <div className="fullimg ph">

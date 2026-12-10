@@ -100,18 +100,22 @@ export type RespostaFormulario =
   | { status: 429; corpo: { status: 'limite' } }
   | { status: 502; corpo: { status: 'falha_envio' } }
 
-const ROTULOS: Record<string, string> = {
-  nome: 'Nome',
-  email: 'E-mail',
-  telefone: 'Telefone',
-  mensagem: 'Mensagem',
+/** Labels of the email body, in the site's language (whoever reads the lead speaks it). */
+const ROTULOS: Record<'pt' | 'en', Record<string, string>> = {
+  pt: { _form: 'Formulário', nome: 'Nome', email: 'E-mail', telefone: 'Telefone', mensagem: 'Mensagem' },
+  en: { _form: 'Form', nome: 'Name', email: 'Email', telefone: 'Phone', mensagem: 'Message' },
 }
 
-function corpoDoEmail(formId: string, dados: Record<string, string | undefined>): string {
+function corpoDoEmail(
+  formId: string,
+  dados: Record<string, string | undefined>,
+  idioma = 'pt',
+): string {
+  const rotulos = idioma.toLowerCase().startsWith('pt') ? ROTULOS.pt : ROTULOS.en
   const linhas = Object.entries(dados)
     .filter(([k, v]) => k !== CAMPO_HONEYPOT && v)
-    .map(([k, v]) => `${ROTULOS[k] ?? k}: ${v}`)
-  return [`Formulário: ${formId}`, '', ...linhas].join('\n')
+    .map(([k, v]) => `${rotulos[k] ?? k}: ${v}`)
+  return [`${rotulos._form}: ${formId}`, '', ...linhas].join('\n')
 }
 
 export async function processarEnvio(entrada: {
@@ -122,6 +126,8 @@ export async function processarEnvio(entrada: {
   enviar: (envio: Envio) => Promise<ResultadoEnvio>
   limitador: Limitador
   log: (linha: string) => void
+  /** Site language (`site.idioma`); the email body labels follow it. Default: pt. */
+  idioma?: string
 }): Promise<RespostaFormulario> {
   const { formId, env } = entrada
   if (!ID_FORMULARIO.test(formId))
@@ -166,7 +172,7 @@ export async function processarEnvio(entrada: {
     from: config.from,
     to: config.to,
     subject: config.subject,
-    text: corpoDoEmail(formId, r.data),
+    text: corpoDoEmail(formId, r.data, entrada.idioma),
     ...(r.data.email ? { replyTo: r.data.email } : {}),
   })
   if (!resultado.ok) {
