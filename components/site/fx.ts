@@ -50,12 +50,6 @@ export function initSite() {
   let introBusy = false
   let introT: any[] = []
   const curEl = document.getElementById('home-3')
-  if (curEl) {
-    const drift = $$('.fullimg img, .fullimg .im', curEl)
-    drift.forEach((el) => { el.style.animation = 'none' })
-    void curEl.offsetWidth
-    drift.forEach((el) => { el.style.animation = '' })
-  }
   let dragging = 0
   let lockY = 0
   const ss = { cur: 0, tgt: 0, raf: 0, snapT: 0 as any, dir: 1, snapping: false }
