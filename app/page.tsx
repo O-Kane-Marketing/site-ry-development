@@ -233,8 +233,12 @@ export default function Home() {
 
       <section className="band ink b3 flow" aria-label="Eleven years of building it right">
         <div className="pin">
-          <p className="disp r1">Eleven years of building it right</p>
-          <p className="disp r2">Eleven years of building it right</p>
+          <p className="disp r1" style={{ '--bx': '1440px' } as CSSProperties}>
+            Eleven years of building it right
+          </p>
+          <p className="disp r2" style={{ '--bx2': '-2122px' } as CSSProperties}>
+            Eleven years of building it right
+          </p>
         </div>
       </section>
 
