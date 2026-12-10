@@ -732,27 +732,27 @@ export function initSite() {
   on(window, 'scroll', navFade, { passive: true }); on(window, 'resize', navFade); navFade()
 
   /* ============ MONTAR ============ */
-  initPage(curEl)
+  const safe = (fn: () => void) => { try { fn() } catch (e) { console.error(e) } }
+  safe(() => initPage(curEl))
   const hero = $('.hero', curEl)
   if (hero) { hero.classList.remove('go'); void hero.offsetWidth; if (!introHold) frame(() => hero.classList.add('go')) }
   const hp = $('.hero .ph', curEl); if (hp) hp.style.setProperty('--hy', '0px')
-  splitAll(curEl)
-  armTitles(curEl); armReveal(curEl)
-  $$('.track', curEl).forEach((t) => {
+  safe(() => splitAll(curEl))
+  safe(() => { armTitles(curEl); armReveal(curEl) })
+  safe(() => $$('.track', curEl).forEach((t) => {
     const s = parseFloat(t.getAttribute('data-start') || 0) * (t.clientWidth / 1440)
     t.scrollLeft = (t._home ? t._home() : 0) + s
-  })
-  st.sliders.forEach((s: any) => { if (s) s.reset() })
-  st.lists.forEach((l: any) => l.reset())
+  }))
+  safe(() => { st.sliders.forEach((s: any) => { if (s) s.reset() }); st.lists.forEach((l: any) => l.reset()) })
   bands = $$('.band', curEl); stackEl = $('.stack>:first-child', curEl)
-  bandMeasure(); stickyFix()
+  safe(() => { bandMeasure(); stickyFix() })
   if (fxBar) fxBar.classList.add('on')
   extra.push(() => { if (fxBar) fxBar.classList.remove('on') })
-  navBuild(curEl); lastY = window.scrollY
+  safe(() => { navBuild(curEl); lastY = window.scrollY })
   if (scrIO && !reduce) $$('.eyebrow', curEl).forEach((el) => { scrIO.unobserve(el); scrIO.observe(el) })
 
   if (first) {
-    runIntro()
+    try { runIntro() } catch (e) { console.error(e); introFinish() }
   } else if (!reduce) {
     introHold = true
     after(() => {

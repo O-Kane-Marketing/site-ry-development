@@ -17,7 +17,11 @@ export function SiteFx() {
   const pathname = usePathname()
   useEffect(() => {
     document.body.setAttribute('data-document', DOCUMENTOS[pathname] ?? 'index.html')
-    return initSite()
+    try {
+      return initSite()
+    } catch (e) {
+      console.error(e)
+    }
   }, [pathname])
   return null
 }
