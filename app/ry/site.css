@@ -30,3 +30,6 @@ html:has(body[data-document="project.html"]){overflow-anchor:none}
 [data-document="contact.html"] #home-3 > section.xs.dk.xct.xoff > div.eyebrow.rvh{margin-top:-4.8px !important}
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { * { cursor: none !important; } input, textarea { cursor: text !important; } }
+
+/* carga inteira depois da troca pela cortina (referência: html.cv-on .cv): a página não aparece antes da cortina */
+html.cv-on::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; background: var(--ink); pointer-events: none; }

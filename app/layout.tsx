@@ -22,6 +22,31 @@ import '@/lib/site/transicao.css'
 const plano = planoDeTracking(envPublico())
 const planoRevisao = planoDeRevisao(envPublico())
 
+/*
+ * Before first paint: the js class; the curtain still covering after a swap (ry-cv, as the HTML's
+ * cv-on); and, until the site's scripts are up (window.__ryFx), the HTML's page-link handler: the
+ * dark curtain rises and the next page loads under it.
+ */
+const CEDO = `document.documentElement.classList.add("js");
+try{if(sessionStorage.getItem("ry-cv")==="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("cv-on")}catch(e){}
+document.addEventListener("click",function(e){
+var a=e.target&&e.target.closest&&e.target.closest("a[href]");
+if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download"))return;
+var u=new URL(a.href,location.href);
+if(u.origin!==location.origin||u.pathname===location.pathname)return;
+if(window.__ryGo){e.preventDefault();e.stopImmediatePropagation();return}
+if(window.__ryFx||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+e.preventDefault();e.stopImmediatePropagation();
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){location.href=u.href;return}
+window.__ryGo=1;
+try{sessionStorage.setItem("ry-cv","1")}catch(_){}
+var c=document.createElement("div");c.setAttribute("aria-hidden","true");
+c.style.cssText="position:fixed;inset:0;z-index:2147483000;pointer-events:none;background-color:rgb(31,18,2)";
+document.documentElement.appendChild(c);
+c.animate([{transform:"translateY(100%)"},{transform:"none"}],{duration:900,easing:"cubic-bezier(0.76, 0, 0.24, 1)",fill:"both"});
+setTimeout(function(){location.href=u.href},950);
+},true);`
+
 export const metadata: Metadata = {
   ...metadataPara('/'),
   metadataBase: new URL(ambiente.url),
@@ -35,7 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: adds the js class before first paint
-          dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }}
+          dangerouslySetInnerHTML={{ __html: CEDO }}
         />
       </head>
       <body data-document="index.html">

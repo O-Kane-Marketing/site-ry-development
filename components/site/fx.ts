@@ -6,6 +6,7 @@ let booted = false
 export function initSite() {
   const first = !booted
   booted = true
+  ;(window as any).__ryFx = true
   let dead = false
   const offs: Array<() => void> = []
   const tms: any[] = []
@@ -73,9 +74,22 @@ export function initSite() {
     const t = e.target.closest ? e.target : null
     if (!t) return
     if (t.closest('[data-menu]')) root.classList.add('menu-open')
-    if (t.closest('[data-menu-close],.mnav a')) root.classList.remove('menu-open')
+    if (t.closest('[data-menu-close]')) root.classList.remove('menu-open')
+    /* link para outra página: como na referência, o menu fica aberto sob a cortina e fecha na troca */
+    const ma = t.closest('.mnav a[href]')
+    if (ma && new URL(ma.href, location.href).pathname === location.pathname) root.classList.remove('menu-open')
   })
   extra.push(() => root.classList.remove('menu-open'))
+
+  /* troca pela cortina: marca a sessão, como a referência (ry-cv); uma carga inteira da próxima página não refaz o loading */
+  on(document, 'click', (e: any) => {
+    if (reduce || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const a = e.target.closest && e.target.closest('a[href]')
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
+    const u = new URL(a.href, location.href)
+    if (u.origin !== location.origin || u.pathname === location.pathname) return
+    try { sessionStorage.setItem('ry-cv', '1') } catch (_) {}
+  }, true)
 
   /* cursor personalizado */
   if (fine && !reduce) {
@@ -799,6 +813,34 @@ export function initSite() {
     if (wasHold) { armTitles(curEl); armReveal(curEl) }
   }
   extra.push(() => root.classList.remove('ih-logo', 'ih-nav'))
+  /* desmontar com o loading no meio: a camada creme não passa para a próxima página */
+  extra.push(() => {
+    if (!introBusy) return
+    introBusy = false
+    const intro = $('#intro'), il = $('#il')
+    if (intro) intro.classList.remove('on', 'wipe')
+    if (il) il.classList.remove('on', 'in', 'ctr')
+  })
+  /* entrada pela cortina (referência: cvEnter) — a cortina escura desce e o hero entra */
+  let viaCv = false
+  try { viaCv = sessionStorage.getItem('ry-cv') === '1'; sessionStorage.removeItem('ry-cv') } catch (_) {}
+  if (reduce || !first) viaCv = false
+  function cvEnter() {
+    introHold = true
+    const c = document.createElement('div')
+    c.setAttribute('aria-hidden', 'true')
+    Object.assign(c.style, { position: 'fixed', inset: '0', zIndex: '2147483000', pointerEvents: 'none', backgroundColor: 'rgb(31, 18, 2)' })
+    root.appendChild(c)
+    root.classList.remove('cv-on')
+    c.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 1000, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'both' })
+    extra.push(() => c.remove())
+    after(() => {
+      c.remove()
+      introHold = false
+      const h = $('.hero', curEl); if (h) h.classList.add('go')
+      armTitles(curEl); armReveal(curEl)
+    }, 1050)
+  }
   let bgDone = false
   function bgRest() {
     if (bgDone) return; bgDone = true
@@ -904,7 +946,10 @@ export function initSite() {
   safe(() => { navBuild(curEl); lastY = window.scrollY })
   if (scrIO && !reduce) $$('.eyebrow', curEl).forEach((el) => { scrIO.unobserve(el); scrIO.observe(el) })
 
-  if (first) {
+  root.classList.remove('cv-on')
+  if (viaCv) {
+    cvEnter(); bgRest()
+  } else if (first) {
     try { runIntro() } catch (e) { console.error(e); introFinish() }
   } else if (!reduce) {
     introHold = true
