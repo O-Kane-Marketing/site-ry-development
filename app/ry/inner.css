@@ -380,6 +380,7 @@ h1,h2,.ttl{text-wrap:balance}
 .cact .btn{transition:color .5s var(--ease),border-color .5s var(--ease)}
 .cact .btn:hover,.cact .btn:focus-visible{color:var(--ink);border-color:var(--cream)}
 @media (min-width:1024px){.xs.xoff{height:auto;padding-bottom:calc(240*var(--u))}}
+@media (min-width:1400px) and (max-width:1480px){[data-page="contact"]>.xs.xmsg{padding-bottom:calc(var(--sp) - 3px)}}
 .cform>button[type="submit"]{display:none}
 .cform>.nw-form__estado,.cform>.nw-form__erro{margin:0;font-size:calc(14*var(--fu));color:var(--cream-64);text-transform:uppercase;letter-spacing:-.02em}
 .cform>.nw-form__erro{color:var(--orange)}
