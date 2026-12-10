@@ -175,6 +175,16 @@ html[data-smooth-scroll] {
   height: 2px;
   background: currentColor;
 }
+.nav.dark .nmenu {
+  display: none;
+}
+.nav .nvmm {
+  position: absolute;
+  right: var(--gm, 16px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink);
+}
 .nw-menu-mobile {
   position: fixed;
   inset: 0;
