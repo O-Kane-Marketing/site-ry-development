@@ -82,33 +82,32 @@ export default async function Project({ params }: Props) {
   const item = itemPorSlug(await carregarProjetos(), slug)
   if (!item) notFound()
   const c = item.campos
-  const l3Start = c.subtitle ? 2 : 1
+  const linhas = c.hero_title
+    ? c.hero_title.split('\n')
+    : [item.titulo, ...(c.subtitle ? [c.subtitle] : [])]
+  // As the HTML: the hero_title pages read "Title, Neighborhood, City"; the others "Title, Subtitle".
+  const rotulo = c.hero_title
+    ? `${item.titulo}, ${c.location.map((l) => l.text).join(' ')}`
+    : [item.titulo, c.subtitle].filter(Boolean).join(', ')
   return (
     <RaizDoItem raiz={item.raiz}>
       <section className="hero pjh">
         <HeaderSlot />
         <div className="pjt">
-          <h1
-            className="disp hero-t"
-            aria-label={c.subtitle ? `${item.titulo}, ${c.subtitle}` : item.titulo}
-          >
-            <span className="hl l1">
-              <span className="hw a0">
-                <span style={idx(0)}>{item.titulo}</span>
-              </span>
-            </span>
-            {c.subtitle && (
-              <span className="hl l2">
-                <span className="hw a">
-                  <span style={idx(1)}>{c.subtitle}</span>
+          <h1 className="disp hero-t" aria-label={rotulo}>
+            {linhas.map((linha, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: lines of one title
+              <span key={i} className={`hl l${i + 1}`}>
+                <span className={i === 0 ? 'hw a0' : 'hw a'}>
+                  <span style={idx(i)}>{linha}</span>
                 </span>
               </span>
-            )}
-            <span className="hl l3">
+            ))}
+            <span className={`hl l${linhas.length + 1}`}>
               {c.location.map((l, i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: words of one line
                 <span key={i} className="hw b mv loc">
-                  <span style={idx(l3Start + i)}>{l.text}</span>
+                  <span style={idx(linhas.length + i)}>{l.text}</span>
                 </span>
               ))}
             </span>
@@ -131,11 +130,13 @@ export default async function Project({ params }: Props) {
         </div>
       </section>
 
-      <section className="pjimg">
-        <div className="ph">
-          <img src={c.cover.src} alt={c.cover.alt} />
-        </div>
-      </section>
+      {c.cover && (
+        <section className="pjimg">
+          <div className="ph">
+            <img src={c.cover.src} alt={c.cover.alt} />
+          </div>
+        </section>
+      )}
 
       <section className="xs cr pjov">
         <div className="eyebrow rvh ">
@@ -144,7 +145,7 @@ export default async function Project({ params }: Props) {
         </div>
         <h2 className="disp ttl xh">{c.overview_title}</h2>
         <div className="pjb">
-          <p className="pjp rvh">{c.description}</p>
+          <p className="pjp rvh">{c.overview_text}</p>
           <ul className="pjl rvh">
             {c.highlights.map((d, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: editable list
@@ -162,9 +163,11 @@ export default async function Project({ params }: Props) {
         </div>
       </section>
 
-      <section className="pjg" aria-label="Project gallery">
-        <ProjectGallery imagens={c.gallery.map((g) => g.image.src)} />
-      </section>
+      {c.gallery.length > 0 && (
+        <section className="pjg" aria-label="Project gallery">
+          <ProjectGallery imagens={c.gallery.map((g) => g.image)} />
+        </section>
+      )}
 
       <section className="xs dk pjmore">
         <div className="eyebrow rvh ">
@@ -221,7 +224,7 @@ export default async function Project({ params }: Props) {
               aria-label="Your email"
               autoComplete="email"
             />{' '}
-            <a className="cta" href="mailto:hello@ry.development">
+            <a className="cta" href="mailto:joe@rydevelopmentjc.com">
               Let’s talk
               <span className="arw" aria-hidden="true">
                 <svg viewBox="0 0 48 32">
