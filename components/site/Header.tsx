@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { MobileMenu } from '@/components/naranja/MobileMenu'
+import { MAPS, PHONE, PHONE_HREF } from '@/lib/site/contact'
 import { LogoSvg } from './Logo'
 import { Roll } from './Roll'
 
@@ -71,6 +72,11 @@ export function MobileNav() {
       </div>
       <ul>
         <li>
+          <Link href="/" aria-current={atual('/')}>
+            Home
+          </Link>
+        </li>
+        <li>
           <Link href="/investors" aria-current={atual('/investors')}>
             Investors
           </Link>
@@ -92,8 +98,12 @@ export function MobileNav() {
         </li>
       </ul>
       <div className="minfo">
-        <span>15 Central Ave, Suite 202, Jersey City, NJ 07306</span>
-        <a href="tel:+12010000000">(201) 000-0000</a>
+        <a href={MAPS} target="_blank" rel="noopener">
+          15 Central Ave, Suite 202
+          <br />
+          Jersey City, NJ 07306
+        </a>
+        <a href={PHONE_HREF}>{PHONE}</a>
       </div>
     </div>
   )

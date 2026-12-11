@@ -3,6 +3,7 @@ import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { ContactFields } from '@/components/site/contact/ContactFields'
 import { metadataPara } from '@/lib/naranja/metadata'
+import { EMAIL, MAPS, PHONE, PHONE_HREF } from '@/lib/site/contact'
 
 export const metadata = metadataPara('/contact')
 
@@ -78,11 +79,20 @@ export default function Contact() {
           <div className="ocols">
             <div>
               <p>
-                <a href="mailto:contact@rydev.com">contact@rydev.com</a>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </p>
-              <p>15 Central Ave, Suite 202</p>
-              <p>Jersey City, New Jersey</p>
-              <p>07306, USA</p>
+              <p>
+                <a href={PHONE_HREF}>{PHONE}</a>
+              </p>
+              <p>
+                <a href={MAPS} target="_blank" rel="noopener">
+                  15 Central Ave, Suite 202
+                  <br />
+                  Jersey City, New Jersey
+                  <br />
+                  07306, USA
+                </a>
+              </p>
             </div>
           </div>
         </div>
