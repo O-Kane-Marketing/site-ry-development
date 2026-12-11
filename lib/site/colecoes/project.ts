@@ -7,16 +7,23 @@ import type { Imagem, ItemColecao, Link } from '@/lib/naranja/colecao'
 
 export type CamposProject = {
   subtitle?: string
+  /** Hero title as the HTML breaks it ("127 Congress\nStreet"); the item title when absent. */
+  hero_title?: string
   location: { text: string }[]
   stats_label: string
   stats: { label: string; value: string }[]
-  cover: Imagem
+  /** Wide image under the hero; the section is left out when the project has none yet. */
+  cover?: Imagem
   overview_label: string
   overview_title: string
+  /** Overview paragraph on the project page. */
+  overview_text: string
+  /** Short text of the project in the home and portfolio lists. */
   description: string
   seo_description?: string
   highlights: { number: string; text: string }[]
   site_link: Link
+  /** Gallery images; the gallery is left out when the project has none yet. */
   gallery: { image: Imagem }[]
   more_label: string
   more_title: string
@@ -43,6 +50,7 @@ export const itens: ItemProject[] = [
       }
     },
     "campos": {
+      "hero_title": "127 Congress\nStreet",
       "location": [
         {
           "text": "The Heights,"
@@ -54,120 +62,194 @@ export const itens: ItemProject[] = [
       "stats_label": "Project in numbers",
       "stats": [
         {
-          "label": "homes",
-          "value": "7 condominiums"
+          "label": "neighborhood",
+          "value": "The Heights"
         },
         {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
+          "label": "lot",
+          "value": "25 × 100 ft"
         },
         {
-          "label": "completed",
-          "value": "2022"
+          "label": "site",
+          "value": "2,500 sq ft"
         },
         {
           "label": "status",
-          "value": "Sold out"
+          "value": "Now releasing"
         }
       ],
       "cover": {
-        "src": "/assets/img/home-1.jpg",
-        "alt": ""
+        "src": "/assets/img/c127-kitchen-dining.webp",
+        "alt": "127 Congress Street — Kitchen and dining"
       },
       "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Four duplex residences behind a full-height window wall, each with its own private roof deck. There are 4 residences in total, with 3–4 bed duplex layouts, and delivery is set for Spring 2027.",
+      "overview_title": "New homes on a classic Heights block.",
+      "overview_text": "A 25 × 100 ft lot on Congress Street, in The Heights neighborhood that sits on the Palisades above Hoboken. The site replaces an 1890 frame building with new homes laid out from the inside out. Join the list and see the plans before anyone else does.",
+      "description": "New homes on a 25 × 100 ft lot in The Heights, on a classic Congress Street block. Plans and release dates go to the list first.",
+      "seo_description": "127 Congress Street: new homes by Ry Development on a classic block in The Heights, Jersey City. Plans and release details shared with the list first.",
       "highlights": [
         {
           "number": "01",
-          "text": "Seven layouts, not one"
+          "text": "A 2,500 sq ft Heights lot"
         },
         {
           "number": "02",
-          "text": "A private storage room in every home"
+          "text": "New construction, designed from the inside out"
         },
         {
           "number": "03",
-          "text": "Two roof decks on the top floor"
+          "text": "Plans shared with the list first"
         }
       ],
       "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
+        "href": "/contact",
+        "texto": "Join the list"
       },
       "gallery": [
         {
           "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/c127-front.webp",
+            "alt": "127 Congress Street — Front elevation"
           }
         },
         {
           "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
+            "src": "/assets/img/c127-rear-garden.webp",
+            "alt": "127 Congress Street — Rear garden"
           }
         },
         {
           "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
+            "src": "/assets/img/c127-living.webp",
+            "alt": "127 Congress Street — Living room"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-kitchen.webp",
+            "alt": "127 Congress Street — Kitchen"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-kitchen-unit1.webp",
+            "alt": "127 Congress Street — Kitchen, Unit 1"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-kitchen-unit2.webp",
+            "alt": "127 Congress Street — Kitchen, Unit 2"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-living-2.webp",
+            "alt": "127 Congress Street — Living room"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-living-kitchen.webp",
+            "alt": "127 Congress Street — Living room and kitchen"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-bedroom.webp",
+            "alt": "127 Congress Street — Primary bedroom"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-bath-primary.webp",
+            "alt": "127 Congress Street — Primary bath"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-bath-shared.webp",
+            "alt": "127 Congress Street — Shared bath, Unit 2"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-powder.webp",
+            "alt": "127 Congress Street — Powder room"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-basement-lounge.webp",
+            "alt": "127 Congress Street — Basement lounge"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-basement-bar.webp",
+            "alt": "127 Congress Street — Basement bar"
+          }
+        },
+        {
+          "image": {
+            "src": "/assets/img/c127-roof-deck.webp",
+            "alt": "127 Congress Street — Roof deck"
           }
         }
       ],
-      "more_label": "Completed",
+      "more_label": "Portfolio",
       "more_title": "More from\nthe portfolio",
       "more": [
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/c127-front.webp",
+            "alt": "127 Congress Street"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/127-congress-street",
+            "texto": "127 Congress Street"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         },
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/14o-building.webp",
+            "alt": "14-16 Oakland Ave"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/14-16-oakland-avenue",
+            "texto": "14-16 Oakland Ave"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         },
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/hero-investor.webp",
+            "alt": "361 Central Ave"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/361-central-avenue",
+            "texto": "361 Central Ave"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         }
       ],
       "list_photo": {
-        "src": "/assets/img/home-1.jpg",
+        "src": "/assets/img/c127-front.webp",
         "alt": ""
       },
       "portfolio_photo": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
+        "src": "/assets/img/c127-front.webp",
+        "alt": "127 Congress Street"
       },
-      "category": "Residential"
+      "category": "Now releasing"
     }
   },
   {
-    "slug": "14-16-oakland-ave",
+    "slug": "14-16-oakland-avenue",
     "titulo": "14-16 Oakland Ave",
     "ordem": 1,
-    "rota": "/project/14-16-oakland-ave",
+    "rota": "/project/14-16-oakland-avenue",
     "raiz": {
       "tag": "div",
       "props": {
@@ -178,9 +260,10 @@ export const itens: ItemProject[] = [
       }
     },
     "campos": {
+      "hero_title": "14-16 Oakland\nAvenue",
       "location": [
         {
-          "text": "The Heights,"
+          "text": "Journal Square,"
         },
         {
           "text": "Jersey City"
@@ -190,115 +273,111 @@ export const itens: ItemProject[] = [
       "stats": [
         {
           "label": "homes",
-          "value": "7 condominiums"
+          "value": "20 rental residences"
         },
         {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
+          "label": "height",
+          "value": "4 stories"
         },
         {
-          "label": "completed",
-          "value": "2022"
+          "label": "plan",
+          "value": "Journal Square 2060"
         },
         {
           "label": "status",
-          "value": "Sold out"
+          "value": "Site plan approved"
         }
       ],
-      "cover": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
       "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "A corner building with deep bay windows and a shared garden. Homes are laid out around the coat closet first, the view second.",
+      "overview_title": "Twenty rental homes in Journal Square.",
+      "overview_text": "Twenty rental homes in a four-story building on two lots on Oakland Avenue, inside the Journal Square 2060 redevelopment area. The site plan is approved by the Jersey City Planning Board. Join the list for floor plans and leasing dates.",
+      "description": "Twenty rental residences over four stories in Journal Square, inside the Journal Square 2060 plan. Site plan approved.",
+      "seo_description": "14-16 Oakland Avenue: new rental homes by Ry Development in Journal Square, Jersey City, within the Journal Square 2060 redevelopment area.",
       "highlights": [
         {
           "number": "01",
-          "text": "Seven layouts, not one"
+          "text": "20 rental residences over 4 stories"
         },
         {
           "number": "02",
-          "text": "A private storage room in every home"
+          "text": "Site plan approved by the Planning Board"
         },
         {
           "number": "03",
-          "text": "Two roof decks on the top floor"
+          "text": "Inside the Journal Square 2060 plan"
         }
       ],
       "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
+        "href": "/contact",
+        "texto": "Join the list"
       },
       "gallery": [
         {
           "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/14o-building.webp",
+            "alt": "14-16 Oakland Ave — Street elevation"
           }
         },
         {
           "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
+            "src": "/assets/img/14o-rooftop.webp",
+            "alt": "14-16 Oakland Ave — Rooftop terrace"
           }
         }
       ],
-      "more_label": "Completed",
+      "more_label": "Portfolio",
       "more_title": "More from\nthe portfolio",
       "more": [
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/c127-front.webp",
+            "alt": "127 Congress Street"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/127-congress-street",
+            "texto": "127 Congress Street"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         },
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/14o-building.webp",
+            "alt": "14-16 Oakland Ave"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/14-16-oakland-avenue",
+            "texto": "14-16 Oakland Ave"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         },
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/hero-investor.webp",
+            "alt": "361 Central Ave"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/361-central-avenue",
+            "texto": "361 Central Ave"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         }
       ],
       "list_photo": {
-        "src": "/assets/img/home-3.jpg",
+        "src": "/assets/img/14o-building.webp",
         "alt": ""
       },
-      "category": "Residential"
+      "portfolio_photo": {
+        "src": "/assets/img/14o-building.webp",
+        "alt": "14-16 Oakland Ave"
+      },
+      "category": "Now releasing"
     }
   },
   {
-    "slug": "361-central-ave",
+    "slug": "361-central-avenue",
     "titulo": "361 Central Ave",
     "ordem": 2,
-    "rota": "/project/361-central-ave",
+    "rota": "/project/361-central-avenue",
     "raiz": {
       "tag": "div",
       "props": {
@@ -309,6 +388,7 @@ export const itens: ItemProject[] = [
       }
     },
     "campos": {
+      "hero_title": "361 Central\nAvenue",
       "location": [
         {
           "text": "The Heights,"
@@ -320,2338 +400,92 @@ export const itens: ItemProject[] = [
       "stats_label": "Project in numbers",
       "stats": [
         {
-          "label": "homes",
-          "value": "7 condominiums"
+          "label": "neighborhood",
+          "value": "The Heights"
         },
         {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
+          "label": "frontage",
+          "value": "50 ft on Central Ave"
         },
         {
-          "label": "completed",
-          "value": "2022"
+          "label": "lot",
+          "value": "0.10 acre"
         },
         {
-          "label": "status",
-          "value": "Sold out"
+          "label": "zoning",
+          "value": "NC-1 Commercial"
         }
       ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
       "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Our next building is already on paper. Join the list and see the plans before anyone else does.",
+      "overview_title": "A new address on the main street of The Heights.",
+      "overview_text": "Fifty feet of frontage on Central Avenue, the neighborhood shopping district at the heart of The Heights. A 0.10-acre lot zoned NC-1, where a 1940s three-story building will make way for a new mixed-use address. Join the list to see the plans before anyone else does.",
+      "description": "A new address with 50 ft of frontage on Central Avenue, the main shopping street of The Heights. Now in design.",
+      "seo_description": "361 Central Avenue: a new Ry Development project on Central Avenue, the main shopping street of The Heights, Jersey City.",
       "highlights": [
         {
           "number": "01",
-          "text": "Seven layouts, not one"
+          "text": "50 ft of frontage on Central Avenue"
         },
         {
           "number": "02",
-          "text": "A private storage room in every home"
+          "text": "0.10-acre lot, NC-1 Neighborhood Commercial zoning"
         },
         {
           "number": "03",
-          "text": "Two roof decks on the top floor"
+          "text": "Plans shared with the list first"
         }
       ],
       "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
+        "href": "/contact",
+        "texto": "Join the list"
       },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
+      "gallery": [],
+      "more_label": "Portfolio",
       "more_title": "More from\nthe portfolio",
       "more": [
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/c127-front.webp",
+            "alt": "127 Congress Street"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/127-congress-street",
+            "texto": "127 Congress Street"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         },
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/14o-building.webp",
+            "alt": "14-16 Oakland Ave"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/14-16-oakland-avenue",
+            "texto": "14-16 Oakland Ave"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         },
         {
           "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
+            "src": "/assets/img/hero-investor.webp",
+            "alt": "361 Central Ave"
           },
           "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
+            "href": "/project/361-central-avenue",
+            "texto": "361 Central Ave"
           },
-          "category": "Residential"
+          "category": "Now releasing"
         }
       ],
       "list_photo": {
-        "src": "/assets/img/home-2.jpg",
+        "src": "/assets/img/hero-investor.webp",
         "alt": ""
       },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-04",
-    "titulo": "Project 04",
-    "ordem": 3,
-    "rota": "/project/project-04",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-1.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Coming soon. Join the list to see the plans before anyone else does.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "list_photo": {
-        "src": "/assets/img/home-1.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-05",
-    "titulo": "Project 05",
-    "ordem": 4,
-    "rota": "/project/project-05",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Coming soon. Join the list to see the plans before anyone else does.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "list_photo": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-06",
-    "titulo": "Project 06",
-    "ordem": 5,
-    "rota": "/project/project-06",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Coming soon. Join the list to see the plans before anyone else does.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "list_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "81-hutton-street",
-    "titulo": "81 Hutton Street",
-    "ordem": 6,
-    "rota": "/project/81-hutton-street",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
       "portfolio_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
+        "src": "/assets/img/hero-investor.webp",
+        "alt": "361 Central Ave"
       },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "the-baxter",
-    "titulo": "The Baxter",
-    "ordem": 7,
-    "rota": "/project/the-baxter",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "subtitle": "47 Hancock Avenue",
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-1.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "seo_description": "The Baxter at 47 Hancock Avenue: seven condominiums in The Heights, Jersey City, each customised for its buyer during construction.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "84-manhattan-avenue",
-    "titulo": "84 Manhattan Avenue",
-    "ordem": 8,
-    "rota": "/project/84-manhattan-avenue",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "47-hancock-avenue",
-    "titulo": "47 Hancock Avenue",
-    "ordem": 9,
-    "rota": "/project/47-hancock-avenue",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "17-duncan-avenue",
-    "titulo": "17 Duncan Avenue",
-    "ordem": 10,
-    "rota": "/project/17-duncan-avenue",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-07",
-    "titulo": "Project 07",
-    "ordem": 11,
-    "rota": "/project/project-07",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-08",
-    "titulo": "Project 08",
-    "ordem": 12,
-    "rota": "/project/project-08",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-09",
-    "titulo": "Project 09",
-    "ordem": 13,
-    "rota": "/project/project-09",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-10",
-    "titulo": "Project 10",
-    "ordem": 14,
-    "rota": "/project/project-10",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-11",
-    "titulo": "Project 11",
-    "ordem": 15,
-    "rota": "/project/project-11",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-12",
-    "titulo": "Project 12",
-    "ordem": 16,
-    "rota": "/project/project-12",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-13",
-    "titulo": "Project 13",
-    "ordem": 17,
-    "rota": "/project/project-13",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-14",
-    "titulo": "Project 14",
-    "ordem": 18,
-    "rota": "/project/project-14",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-3.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
-    }
-  },
-  {
-    "slug": "project-15",
-    "titulo": "Project 15",
-    "ordem": 19,
-    "rota": "/project/project-15",
-    "raiz": {
-      "tag": "div",
-      "props": {
-        "className": "pg on",
-        "data-page": "project",
-        "id": "home-3",
-        "data-fx": "3"
-      }
-    },
-    "campos": {
-      "location": [
-        {
-          "text": "The Heights,"
-        },
-        {
-          "text": "Jersey City"
-        }
-      ],
-      "stats_label": "Project in numbers",
-      "stats": [
-        {
-          "label": "homes",
-          "value": "7 condominiums"
-        },
-        {
-          "label": "layouts",
-          "value": "3–4 bedrooms"
-        },
-        {
-          "label": "completed",
-          "value": "2022"
-        },
-        {
-          "label": "status",
-          "value": "Sold out"
-        }
-      ],
-      "cover": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "overview_label": "Overview",
-      "overview_title": "Seven homes, each laid out for the people who bought it.",
-      "description": "Seven condominiums on one Heights lot, each customised for its buyer during construction: layouts chosen on paper, walked while framed.",
-      "highlights": [
-        {
-          "number": "01",
-          "text": "Seven layouts, not one"
-        },
-        {
-          "number": "02",
-          "text": "A private storage room in every home"
-        },
-        {
-          "number": "03",
-          "text": "Two roof decks on the top floor"
-        }
-      ],
-      "site_link": {
-        "href": "#",
-        "texto": "Visit the project site"
-      },
-      "gallery": [
-        {
-          "image": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-1.jpg",
-            "alt": ""
-          }
-        },
-        {
-          "image": {
-            "src": "/assets/img/home-3.jpg",
-            "alt": ""
-          }
-        }
-      ],
-      "more_label": "Completed",
-      "more_title": "More from\nthe portfolio",
-      "more": [
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        },
-        {
-          "photo": {
-            "src": "/assets/img/home-2.jpg",
-            "alt": ""
-          },
-          "link": {
-            "href": "/project/81-hutton-street",
-            "texto": "81 Hutton Street"
-          },
-          "category": "Residential"
-        }
-      ],
-      "portfolio_photo": {
-        "src": "/assets/img/home-2.jpg",
-        "alt": ""
-      },
-      "category": "Residential"
+      "category": "Now releasing"
     }
   }
 ]
