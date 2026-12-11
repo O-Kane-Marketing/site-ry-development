@@ -17,7 +17,24 @@ const PILARES = [
   ['Set the standard', 'Then raise it.'],
   ['Say it straight', 'Honest answers, including the hard ones.'],
 ]
-const INTERIORES = ['interior-4', 'interior-1', 'interior-2', 'interior-3', 'interior-4', 'interior-1']
+/** "Follow the build": renderings of the current projects, as the HTML lists them. */
+const BUILD = [
+  ['c127-front', 'Front elevation'],
+  ['c127-kitchen-unit1', 'Kitchen · Unit 1'],
+  ['14o-building', 'Street elevation'],
+  ['c127-living-2', 'Living room'],
+  ['c127-roof-deck', 'Roof deck'],
+  ['c127-kitchen-unit2', 'Kitchen · Unit 2'],
+  ['c127-bath-primary', 'Primary bath'],
+  ['c127-rear-garden', 'Rear garden'],
+  ['c127-living-kitchen', 'Living & kitchen'],
+  ['c127-bedroom', 'Bedroom'],
+  ['14o-rooftop', 'Rooftop terrace'],
+  ['c127-kitchen', 'Kitchen'],
+  ['c127-powder', 'Powder room'],
+  ['c127-living', 'Living room'],
+  ['c127-bath-shared', 'Shared bath · Unit 2'],
+]
 
 function Slash() {
   return (
@@ -60,7 +77,7 @@ export default async function Home() {
     <div className="pg on" data-page="home" id="home-3" data-fx="3">
       <section className="hero">
         <div className="ph">
-          <img src="/assets/img/hero-home.jpg" alt="" />
+          <img src="/assets/img/hero-home.webp" alt="" />
         </div>
         <HeaderSlot />
         <h1
@@ -113,7 +130,7 @@ export default async function Home() {
               <span style={idx(1)}>Every material touched.</span>
             </span>
             <span className="ln">
-              <span style={idx(2)}>Every home worth the wait.</span>
+              <span style={idx(2)}>Every home built to last.</span>
             </span>
           </h2>
         </div>
@@ -197,10 +214,7 @@ export default async function Home() {
 
         <section className="pil3 pilH">
           <div className="pqrule" />
-          <p className="pq rvh">
-            “We waited a year for their next building instead of buying something else. We’d do it
-            again.”
-          </p>
+          <p className="pq rvh">Planned before it’s built. Worth the wait.</p>
           <div className="eyebrow rvh ">
             <Slash />
             Yes, we thought about where the Christmas tree goes.
@@ -258,7 +272,7 @@ export default async function Home() {
               aria-label="Your email"
               autoComplete="email"
             />{' '}
-            <a className="cta" href="mailto:hello@ry.development">
+            <a className="cta" href="mailto:joe@rydevelopmentjc.com">
               Let’s talk
               <span className="arw" aria-hidden="true">
                 <svg viewBox="0 0 48 32">
@@ -274,77 +288,8 @@ export default async function Home() {
       </section>
 
       <div className="fullimg ph">
-        <img src="/assets/img/fullimg-new.jpg" alt="" />
+        <img src="/assets/img/c127-basement-lounge.webp" alt="" />
       </div>
-
-      <section className="inv">
-        <h2 className="disp ttl rv sp" style={{ '--d': '0ms' } as CSSProperties}>
-          <span className="ln" data-sp="1">
-            <span style={idx(0)}>The thinking that shapes</span>
-          </span>
-          <span className="ln" data-sp="1">
-            <span style={idx(1)}>a home also shapes</span>
-          </span>
-          <span className="ln">
-            <span style={idx(2)}>how we run a project.</span>
-          </span>
-        </h2>
-        <ol>
-          <li className="rv" style={{ '--d': '0ms' } as CSSProperties}>
-            <em>01</em>
-            <span>Hands-on from sourcing to asset management</span>
-          </li>
-          <li className="rv" style={{ '--d': '110ms' } as CSSProperties}>
-            <em>02</em>
-            <span>A modern investor experience in a traditional industry</span>
-          </li>
-          <li className="rv" style={{ '--d': '220ms' } as CSSProperties}>
-            <em>03</em>
-            <span>Technology and transparency, working together</span>
-          </li>
-        </ol>
-        <div className="panel">
-          <div className="card rv" style={{ '--d': '0ms' } as CSSProperties}>
-            <div className="lbl">Investor portal</div>
-            <div className="tiles">
-              <div className="tile">
-                <b>4</b>
-                <i>Active</i>
-              </div>
-              <div className="tile">
-                <b>Q3</b>
-                <i>Reported</i>
-              </div>
-              <div className="tile">
-                <b>On plan</b>
-                <i>Schedule</i>
-              </div>
-            </div>
-            <div className="docs">
-              <div className="doc">
-                <Slash />
-                <span>Quarterly report — 81 Hutton Street</span>
-                <span className="f">PDF</span>
-              </div>
-              <div className="doc">
-                <Slash />
-                <span>Construction draw schedule</span>
-                <span className="f">XLS</span>
-              </div>
-              <div className="doc">
-                <Slash />
-                <span>Capital account statement</span>
-                <span className="f">PDF</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="btns rv" style={{ '--d': '0ms' } as CSSProperties}>
-          <a className="btn fill mbtn" href="#" data-roll data-wipe="orange" aria-label="Investor login">
-            <Roll text="Investor login" />
-          </a>
-        </div>
-      </section>
 
       <section className="build3 buildH">
         <div className="eyebrow rvh ">
@@ -360,15 +305,15 @@ export default async function Home() {
           </span>
         </h2>
         <LightboxGroup className="track t2 s3" rotulo="Follow the build">
-          {INTERIORES.map((n, i) => (
+          {BUILD.map(([n, nome], i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: static list
             <figure key={i} className="fig2 rvh">
-              <div className="ph" data-lightbox data-lightbox-src={`/assets/img/${n}.jpg`}>
-                <img src={`/assets/img/${n}.jpg`} alt="" />
+              <div className="ph" data-lightbox data-lightbox-src={`/assets/img/${n}.webp`}>
+                <img src={`/assets/img/${n}.webp`} alt={`${nome} rendering`} loading="lazy" />
               </div>
               <figcaption className="cap">
-                <b>81 Hutton Street</b>
-                <span>Residential</span>
+                <b>{nome}</b>
+                <span>Rendering</span>
               </figcaption>
             </figure>
           ))}
