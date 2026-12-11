@@ -1,15 +1,16 @@
 // @ts-nocheck
 /* Efeitos do site: porte do interactions.js da referência (cursor, intro, títulos, reveals, scroll suave, faixa, rodapé, menu). */
 
+import { EMAIL } from '@/lib/site/contact'
+
 /* First Look (client change 1): validation, lead subject and the mailto fallback to Joe. */
 const FIRST_LOOK_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const LEADS_MAILTO = 'joe@rydevelopmentjc.com'
 type FirstLookData = { who: string; beds: string; when: string; email: string }
 export const isFirstLookEmail = (email: string) => FIRST_LOOK_EMAIL.test(email)
 export const firstLookSubject = (d: FirstLookData) => 'First Look · ' + d.who + ' · ' + d.email
 const firstLookSentence = (d: Omit<FirstLookData, 'email'>) => 'I’m ' + d.who + ' and looking for ' + d.beds + ' within ' + d.when + '.'
 export const firstLookMailto = (d: FirstLookData) =>
-  'mailto:' + LEADS_MAILTO + '?subject=' + encodeURIComponent('First look') + '&body=' + encodeURIComponent(firstLookSentence(d) + '\n\nMy email: ' + d.email)
+  'mailto:' + EMAIL + '?subject=' + encodeURIComponent('First look') + '&body=' + encodeURIComponent(firstLookSentence(d) + '\n\nMy email: ' + d.email)
 /* Portfolio gallery: up to three cards are all large; more keep the large/small cycle. */
 export const xgridAllLarge = (count: number) => count <= 3
 
@@ -182,6 +183,9 @@ export function initSite() {
     const lbl = cta.firstChild
     if (!lbl || lbl.nodeType !== Node.TEXT_NODE) return
     const base = lbl.nodeValue
+    // The visually hidden submit button stays out of the tab order: every lead goes through the CTA.
+    const native = form.querySelector('button[type=submit]')
+    if (native) { native.setAttribute('tabindex', '-1'); extra.push(() => native.removeAttribute('tabindex')) }
     let busy = false
     const say = (t: string, cls?: string) => {
       lbl.nodeValue = t; cta.classList.remove('is-sending', 'is-sent', 'is-err'); if (cls) cta.classList.add(cls)
@@ -210,7 +214,8 @@ export function initSite() {
       e.preventDefault()
       if (busy) return
       const d = data()
-      if (!isFirstLookEmail(d.email)) {
+      // The browser's own check too: an address it refuses would block requestSubmit without a submit.
+      if (!isFirstLookEmail(d.email) || !mail.checkValidity()) {
         mail.classList.add('bad'); mail.setAttribute('aria-invalid', 'true'); mail.focus()
         if (!mail.value) mail.placeholder = 'your email.'
         return
@@ -231,16 +236,6 @@ export function initSite() {
       watch.observe(form, { attributes: true, attributeFilter: ['data-estado'] })
       extra.push(() => watch.disconnect())
       form.requestSubmit()
-    })
-  })
-  /* A First Look outside a site form (none today): the CTA opens the e-mail app addressed to Joe. */
-  $$('a.cta').forEach((cta) => {
-    if (cta.closest('form.nw-form')) return
-    on(cta, 'click', () => {
-      const sec = cta.closest('section'), mail = sec && sec.querySelector('input.mail')
-      if (!mail) return
-      const v = (k: string, f: string) => { const d = sec.querySelector('.dd[data-key=' + k + ']'); return (d && d.getAttribute('data-val')) || f }
-      cta.href = firstLookMailto({ who: v('who', 'Buying a Home'), beds: v('beds', '4 Bedrooms'), when: v('when', '6 Months'), email: mail.value.trim() })
     })
   })
 

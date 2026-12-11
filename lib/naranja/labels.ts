@@ -22,6 +22,7 @@ const pt = {
   notFound: 'Página não encontrada',
   notFoundHint: 'O endereço pode ter mudado ou não existe mais.',
   backTo: 'Voltar para o início de',
+  honeypot: 'Não preencha',
 }
 
 export type Labels = typeof pt
@@ -44,6 +45,7 @@ const en: Labels = {
   notFound: 'Page not found',
   notFoundHint: 'The address may have changed or no longer exists.',
   backTo: 'Back to the home page of',
+  honeypot: 'Leave this field empty',
 }
 
 const es: Labels = {
@@ -64,6 +66,7 @@ const es: Labels = {
   notFound: 'Página no encontrada',
   notFoundHint: 'La dirección puede haber cambiado o ya no existe.',
   backTo: 'Volver al inicio de',
+  honeypot: 'No completar',
 }
 
 export const labelsFor = (language: string): Labels =>

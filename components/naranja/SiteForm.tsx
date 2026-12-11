@@ -48,6 +48,8 @@ export function SiteForm({
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(dados),
+        // A request that never answers ends as an error, so the visitor can try again.
+        signal: AbortSignal.timeout(20_000),
       })
       const corpo = (await resposta.json().catch(() => ({}))) as {
         status?: string
@@ -77,7 +79,7 @@ export function SiteForm({
       {children}
       <div className="nw-form__hp" aria-hidden="true">
         <label>
-          Não preencha
+          {labels.honeypot}
           <input type="text" name="nw_hp" tabIndex={-1} autoComplete="off" />
         </label>
       </div>

@@ -126,11 +126,12 @@ describe('processarEnvio', () => {
     expect(envio?.text).toContain('subject: Investing')
   })
 
-  test('a blank or oversized per-submission subject is refused or ignored', async () => {
+  test('an oversized per-submission subject is cut, never refused; a blank one is ignored', async () => {
     const { enviar, rodar } = cenario({ RESEND_API_KEY: 're_test', FORMS_CONFIG: config })
-    expect((await rodar('contato', { ...valido, nw_subject: 'x'.repeat(201) })).status).toBe(422)
+    expect((await rodar('contato', { ...valido, nw_subject: `a\u0000b${'x'.repeat(300)}` })).status).toBe(200)
+    expect(enviar.mock.calls[0]?.[0]?.subject).toBe(`a b${'x'.repeat(197)}`)
     await rodar('contato', { ...valido, nw_subject: '   ' })
-    expect(enviar.mock.calls[0]?.[0]?.subject).toBe('Contato')
+    expect(enviar.mock.calls[1]?.[0]?.subject).toBe('Contato')
   })
 
   test('without the key: success pending configuration, one log line without PII', async () => {

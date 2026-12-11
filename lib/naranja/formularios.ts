@@ -69,7 +69,11 @@ export const EnvioFormularioSchema = z
     telefone: texto(40).optional(),
     mensagem: texto(5000).optional(),
     [CAMPO_HONEYPOT]: z.string().optional(),
-    [SUBJECT_FIELD]: texto(200).optional(),
+    // One header line, never a reason to drop the lead: control characters collapse, then cut.
+    [SUBJECT_FIELD]: z
+      .string()
+      .transform((s) => s.replace(/[\u0000-\u001f\u007f\s]+/g, ' ').trim().slice(0, 200))
+      .optional(),
   })
   .catchall(texto(1000))
   .superRefine((v, ctx) => {
@@ -174,8 +178,7 @@ export async function processarEnvio(entrada: {
     return { status: 200, corpo: { status: 'pendente_configuracao' } }
   }
 
-  // One header line: line breaks a visitor sends collapse into a space.
-  const subject = r.data[SUBJECT_FIELD]?.replace(/\s+/g, ' ').trim() || config.subject
+  const subject = r.data[SUBJECT_FIELD] || config.subject
   const resultado = await entrada.enviar({
     chave,
     from: config.from,
