@@ -1,7 +1,7 @@
 /* Página de projeto: galeria em carrossel infinito (imagem 1 centralizada), arrasto com inércia e encaixe suave */
 (function () {
   'use strict';
-  var tr = document.querySelector('.pjtr'); if (!tr) return;
+  var tr = document.querySelector('.pjtr'); if (!tr || tr.closest('[hidden]')) return;
   var orig = [].slice.call(tr.children), n = orig.length, MID = 2;
   var cnt = document.querySelector('.pjc'), prev = document.querySelector('.pjprev'), next = document.querySelector('.pjnext');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,6 +85,32 @@
     tgt = t; animTo(pos(t), 950, easeOut);
   }
   window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+
+  /* clicar numa imagem (sem arrastar) abre ela em tela cheia; fecha no botão, no fundo ou com Esc */
+  var dragged = false;
+  tr.addEventListener('pointerdown', function () { dragged = false; });
+  window.addEventListener('pointermove', function () { if (down && moved) dragged = true; });
+  var lb = document.createElement('div'), lbImg = document.createElement('img'), lbX = document.createElement('button'), lastFocus = null;
+  lb.className = 'lbx'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Image viewer');
+  lbX.type = 'button'; lbX.className = 'lbx-x'; lbX.setAttribute('aria-label', 'Close image');
+  lbX.innerHTML = 'Close<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>';
+  lbImg.alt = ''; lb.appendChild(lbImg); lb.appendChild(lbX); document.body.appendChild(lb);
+  function openLb(img) {
+    lastFocus = document.activeElement; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt || '';
+    lb.classList.add('on'); document.documentElement.classList.add('lbx-open'); lbX.focus({ preventScroll: true });
+  }
+  function closeLb() {
+    if (!lb.classList.contains('on')) return;
+    lb.classList.remove('on'); document.documentElement.classList.remove('lbx-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  tr.addEventListener('click', function (e) {
+    var fig = e.target.closest && e.target.closest('.pjs'), img = fig && fig.querySelector('img'); if (!img || dragged) return;
+    openLb(img);
+  });
+  lbX.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); else if (e.key === 'Tab' && lb.classList.contains('on')) { e.preventDefault(); lbX.focus(); } });
   tr.addEventListener('dragstart', function (e) { e.preventDefault(); });
   window.addEventListener('resize', function () { jump(MID * n + logical(cur())); ui(); });
   jump(MID * n); ui();

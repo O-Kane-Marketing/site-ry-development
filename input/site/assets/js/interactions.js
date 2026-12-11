@@ -25,11 +25,15 @@
     el.setAttribute('aria-label', txt);
     var w = document.createElement('span');
     w.className = 'roll'; w.setAttribute('aria-hidden', 'true');
+    /* e-mail: dois blocos ("nome@" e "domínio") que só quebram de linha entre si, se não couber */
+    var brk = el.classList.contains('copy') && txt.indexOf('@') > 0 ? txt.indexOf('@') + 1 : -1, grp = w;
+    if (brk > 0) { w.classList.add('rwrap'); grp = document.createElement('span'); grp.className = 'rw'; w.appendChild(grp); }
     Array.from(txt).forEach(function (ch, i) {
+      if (i === brk) { grp = document.createElement('span'); grp.className = 'rw'; w.appendChild(grp); }
       var s = document.createElement('span');
       s.className = 'c'; s.textContent = ch; s.setAttribute('data-c', ch);
       s.style.setProperty('--i', i);
-      w.appendChild(s);
+      grp.appendChild(s);
     });
     var keep = Array.prototype.slice.call(el.children);
     el.textContent = ''; el.appendChild(w); keep.forEach(function (k) { el.appendChild(k); });
@@ -113,12 +117,63 @@
   });
   document.addEventListener('click', function () { closeAll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  /* Seção do portal (desktop): botão sempre 40px abaixo da lista */
+  function invBtn() {
+    $$('.inv').forEach(function (s) {
+      var ol = s.querySelector('ol'), b = s.querySelector('.btns');
+      if (!ol || !b) return;
+      if (innerWidth < 1024) { b.style.top = ''; return; }
+      b.style.top = (ol.offsetTop + ol.offsetHeight + 40) + 'px';
+    });
+  }
+  /* Seções de altura fixa (desktop): se o conteúdo crescer, a seção cresce e mantém embaixo o mesmo respiro de cima */
+  function secTy(e) { var t = (getComputedStyle(e).translate || '').split(' '); return t.length > 1 ? parseFloat(t[1]) || 0 : 0; }
+  function fitSecs() {
+    $$('.inv,.pjov').forEach(function (sec) {
+      sec.style.removeProperty('height');
+      if (innerWidth < 1024) return;
+      var top = 1e9, bot = 0;
+      Array.prototype.forEach.call(sec.children, function (c) {
+        if (getComputedStyle(c).display === 'none') return;
+        var y = c.offsetTop + secTy(c); top = Math.min(top, y); bot = Math.max(bot, y + c.offsetHeight);
+      });
+      if (top === 1e9) return;
+      var need = Math.ceil(bot + top);
+      if (need > sec.offsetHeight) sec.style.setProperty('height', need + 'px', 'important');
+    });
+  }
+  function layoutFix() { invBtn(); fitSecs(); }
+  layoutFix(); addEventListener('resize', layoutFix); addEventListener('load', layoutFix);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutFix);
+
+  /* First Look: envia seleções + e-mail para o Joe via /api/first-look; se a API falhar, abre o e-mail como reserva */
   $$('a.cta').forEach(function (cta) {
-    cta.addEventListener('click', function () {
-      var sec = cta.closest('section'), mail = sec.querySelector('input.mail');
-      var v = function (k, f) { var d = sec.querySelector('.dd[data-key=' + k + ']'); return d.getAttribute('data-val') || f; };
-      var body = 'I’m ' + v('who', 'Buying a Home') + ' and looking for ' + v('beds', '4 Bedrooms') + ' within ' + v('when', '6 Months') + '.\n\nMy email: ' + (mail.value || '');
-      cta.href = 'mailto:hello@ry.development?subject=' + encodeURIComponent('First look') + '&body=' + encodeURIComponent(body);
+    var sec = cta.closest('section'), mail = sec && sec.querySelector('input.mail');
+    if (!mail) return;
+    var lbl = cta.firstChild, base = lbl.nodeValue, busy = false;
+    function say(t, cls) { lbl.nodeValue = t; cta.classList.remove('is-sending', 'is-sent', 'is-err'); if (cls) cta.classList.add(cls); }
+    mail.addEventListener('input', function () { mail.classList.remove('bad'); mail.removeAttribute('aria-invalid'); if (cta.classList.contains('is-err') || cta.classList.contains('is-sent')) say(base); });
+    mail.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); cta.click(); } });
+    cta.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var v = function (k, f) { var d = sec.querySelector('.dd[data-key=' + k + ']'); return (d && d.getAttribute('data-val')) || f; };
+      var data = { who: v('who', 'Buying a Home'), beds: v('beds', '4 Bedrooms'), when: v('when', '6 Months'), email: mail.value.trim(), page: document.title };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
+        mail.classList.add('bad'); mail.setAttribute('aria-invalid', 'true'); mail.focus();
+        if (!mail.value) mail.placeholder = 'your email.';
+        return;
+      }
+      busy = true; say('Sending…', 'is-sending');
+      fetch('/api/first-look', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function () { say('Thank you, we’ll be in touch', 'is-sent'); mail.value = ''; })
+        .catch(function () {
+          say('Try again', 'is-err');
+          var body = 'I’m ' + data.who + ' and looking for ' + data.beds + ' within ' + data.when + '.\n\nMy email: ' + data.email;
+          location.href = 'mailto:joe@rydevelopmentjc.com?subject=' + encodeURIComponent('First look') + '&body=' + encodeURIComponent(body);
+        })
+        .then(function () { busy = false; });
     });
   });
 
@@ -590,7 +645,7 @@
     if (why) {
       var stat = $('.stat', why);
       st.sliders.push(slider(why, [
-        ['$200M', 'in development completed'], ['87%', 'of our first 100 homes sold before listing']
+        ['$200M', 'in development completed'], ['86%', 'of our first 100 homes sold before listing']
       ], function (d) { $('b', stat).textContent = d[0]; $('span', stat).textContent = d[1]; }, '.stat'));
     }
     var quote = $('.quote', pg);
@@ -669,7 +724,8 @@
     if (rel) {
       var rp = $$('.rpic .ph', pg), rd = $$('.rdesc p', pg);
       st.lists = (st.lists || []);
-      st.lists.push(actList(rel, '.rrow', function (i) { rp.forEach(function (p, k) { p.classList.toggle('on', k === i); }); rd.forEach(function (p, k) { p.classList.toggle('on', k === i); }); }));
+      var rl = $('.rpic', pg), rr = $$('.rrow', rel);
+      st.lists.push(actList(rel, '.rrow', function (i) { rp.forEach(function (p, k) { p.classList.toggle('on', k === i); }); rd.forEach(function (p, k) { p.classList.toggle('on', k === i); }); if (rl && rr[i]) rl.setAttribute('href', rr[i].getAttribute('href')); /* imagem leva à página do projeto ativo */ }));
     }
 
     /* páginas internas (Buyers / Investors) */
@@ -728,7 +784,8 @@
     /* galeria do Portfolio: dois tamanhos (grande/pequeno) em ciclo de 5 linhas de 3 */
     $$('.xgrid', pg).forEach(function (g) {
       var P = 'LLS SLL SSL LSS LLS'.replace(/ /g, '');
-      $$('.fig2', g).forEach(function (f, k) { f.classList.add(P.charAt(k % P.length) === 'L' ? 'lg' : 'sm'); });
+      var fs = $$('.fig2', g);
+      fs.forEach(function (f, k) { f.classList.add(fs.length <= 3 || P.charAt(k % P.length) === 'L' ? 'lg' : 'sm'); }); /* até 3 cards: todos grandes */
     });
     $$('.xtrk', pg).forEach(function (sec) { st.sliders.push(hslider(sec, { track: '.xtk', card: '.xit', sep: '/', visible: 3, noClamp: true, drag: true })); });
     /* pilares da home (hover troca o item ativo) */
@@ -1010,6 +1067,7 @@
     }
   }
   window.addEventListener('wheel', function (e) {
+    if (document.documentElement.classList.contains('lbx-open')) { e.preventDefault(); return; } /* imagem ampliada aberta: não rola a página */
     if (!ssActive() || e.ctrlKey || e.metaKey) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
@@ -1077,7 +1135,7 @@
   var bgDone = false;
   function bgRest() {
     if (bgDone) return; bgDone = true;
-    var q = ["/assets/img/fullimg-new.jpg", "/assets/img/hero-home.jpg", "/assets/img/home-1.jpg", "/assets/img/home-2.jpg", "/assets/img/home-3.jpg", "/assets/img/interior-1.jpg", "/assets/img/interior-2.jpg", "/assets/img/interior-3.jpg", "/assets/img/interior-4.jpg"], ric = window.requestIdleCallback || function (f) { setTimeout(f, 600); };
+    var q = ["/assets/img/hero-investor.webp", "/assets/img/hero-buyers.webp", "/assets/img/hero-home.webp", "/assets/img/c127-front.webp", "/assets/img/14o-building.webp", "/assets/img/c127-rear-garden.webp", "/assets/img/c127-living-2.webp", "/assets/img/c127-kitchen-unit1.webp", "/assets/img/c127-living.webp", "/assets/img/c127-bedroom.webp"], ric = window.requestIdleCallback || function (f) { setTimeout(f, 600); };
     function nx() { var u = q.shift(); if (!u) return; var im = new Image(); try { im.fetchPriority = 'low'; } catch (_) {} im.decoding = 'async'; im.onload = im.onerror = function () { setTimeout(nx, 120); }; im.src = u; }
     ric(function () { nx(); nx(); });
   }
@@ -1224,7 +1282,7 @@
       armTitles(curEl); armReveal(curEl); armCount(curEl);
     }, 1050);
   }
-  var PAGE_RE = /^(index|buyers|investors|about|portfolio|news|contact)\.html(#.*)?$/;
+  var PAGE_RE = /^[\w-]+\.html(#.*)?$/;   /* qualquer página do site (inclui as páginas de projeto): entra com a cortina, sem o loading */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     var h = a.getAttribute('href'); if (!PAGE_RE.test(h)) return;

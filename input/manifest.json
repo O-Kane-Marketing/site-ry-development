@@ -2,39 +2,75 @@
   "version": 1,
   "files": [
     {
+      "path": "127-congress-street.html",
+      "kind": "html",
+      "sha256": "1053c7d8129e5d8c33ea4af6eecfab2ad861af656833ec194cbd6bbc26ac83cf",
+      "split": null
+    },
+    {
+      "path": "14-16-oakland-avenue.html",
+      "kind": "html",
+      "sha256": "3a4523dd1ed5bdbd04ed077ce2834625c77be40d51b4d6d66fbf74cbfa95c92d",
+      "split": null
+    },
+    {
+      "path": "361-central-avenue.html",
+      "kind": "html",
+      "sha256": "809f14b09dcbca60dc8ab4de0882adbd158cb4ced56b9fd84755baa955a51aa3",
+      "split": null
+    },
+    {
+      "path": "api/comments.js",
+      "kind": "script",
+      "sha256": "ef1022d804a4ac69175886c874162be796940b27ae5fbc0b38a076c5bc0c5919",
+      "split": null
+    },
+    {
+      "path": "api/first-look.js",
+      "kind": "script",
+      "sha256": "eecd4903e3cf95261f0a344e807b65255e1edfd6e75a1621e651c52192d7fe2f",
+      "split": null
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "kind": "image",
+      "sha256": "b4892e0fdd63038c41c1da78956b6b9801e23e9a6e2a529dc422117d10a0b07d",
+      "split": null
+    },
+    {
       "path": "assets/css/home.css",
       "kind": "css",
-      "sha256": "a96b2fa2fa1cf6496ba042af50d055abab72af82d17ce8629a23f1d508290206",
+      "sha256": "a211bf3e0a012ea4f190b52388b88c2ec706d3a1e31c27016e9539bd550258f0",
       "split": null
     },
     {
       "path": "assets/css/inner.css",
       "kind": "css",
-      "sha256": "72e27895b8ce7c1c1f7ebc5be2bd8e8e6090c6391355442c8cb5a1594a21700e",
+      "sha256": "8101e877941517de6235706f879d9acd66be1442bff2364cd11b80129638e86c",
       "split": null
     },
     {
       "path": "assets/css/interactions.css",
       "kind": "css",
-      "sha256": "bc3c8a56ee8fd45c347c865564bbbcb92c05bc1a481cd9a514f896fa112301b4",
+      "sha256": "736a4844a74de9a30c9eecbcd567199aacc82cfacde9a16e95410a92451a04dd",
       "split": null
     },
     {
       "path": "assets/css/pages.css",
       "kind": "css",
-      "sha256": "0f41ca9a6868ca2a87634d9576dad3fc13f7bba17697e8d0c972d4b62691dbba",
+      "sha256": "9a85f3ad398f4e017a5cdfb32f8825606d94bb9ff4a7959a679e71ffbbfc9ceb",
       "split": null
     },
     {
       "path": "assets/css/responsive.css",
       "kind": "css",
-      "sha256": "b64399d3db179df72dfa2a74f28005f03b8e3f518de2732bfae436033c42d543",
+      "sha256": "793a34ca7ec770dc1d2b8295350d5daa0ac5289a8605d3762f17961bd7e48a9b",
       "split": null
     },
     {
       "path": "assets/css/styles.css",
       "kind": "css",
-      "sha256": "feba3360146d42ca45e70bed2a219a5e87011f85be97d94ca3730e919633931b",
+      "sha256": "42fad7aae21c8e2b565abed2b7b58f3dd815efcf7185fb234c95821d1e00ff58",
       "split": null
     },
     {
@@ -50,117 +86,231 @@
       "split": null
     },
     {
-      "path": "assets/img/fullimg-new.jpg",
+      "path": "assets/img/14o-building.webp",
       "kind": "image",
-      "sha256": "ccfcbc648e6b27ba2ddf748b3c69a087dd94f714317c171453c6633977794e53",
+      "sha256": "7574f0dbdb629b719fb8157c7d4bcdc615b546032e86a743bd8f8d67834a9500",
       "split": null
     },
     {
-      "path": "assets/img/hero-home.jpg",
+      "path": "assets/img/14o-rooftop.webp",
       "kind": "image",
-      "sha256": "54ef7696b8b618256e8c02b889301a6485cdabc413aadfa2a2c95b697b600ecf",
+      "sha256": "2f8c116aef322747c32eb10761bde0254f505f7b0586ff708337e310afce5d47",
       "split": null
     },
     {
-      "path": "assets/img/home-1.jpg",
+      "path": "assets/img/c127-basement-bar.webp",
       "kind": "image",
-      "sha256": "0b5d57e3bd65189a0a0ec8728c32c5c21057c2cf6fac32de42f5a8081d0c2052",
+      "sha256": "7414f93e22cec58e718318296c01c67d3b0d9f9ae8bc6d2c8652684335d6660b",
       "split": null
     },
     {
-      "path": "assets/img/home-2.jpg",
+      "path": "assets/img/c127-basement-lounge.webp",
       "kind": "image",
-      "sha256": "17af7a5a181ce9dfd72b17bbc59d4dcd15b0e126b3543d4e3da579f1fa92ae48",
+      "sha256": "3125c9fa38170b00767b09422d7157b6586b02585402b77652f4b7134828f1b2",
       "split": null
     },
     {
-      "path": "assets/img/home-3.jpg",
+      "path": "assets/img/c127-bath-primary.webp",
       "kind": "image",
-      "sha256": "594cdc06afb8f661f9c0e4acb26fdaee1aba7b8a29f5a52350d25d7cad936f43",
+      "sha256": "620d134c5481e18d3352be16f3c62670d974b7ff20556a2135626b749cb38766",
       "split": null
     },
     {
-      "path": "assets/img/interior-1.jpg",
+      "path": "assets/img/c127-bath-shared.webp",
       "kind": "image",
-      "sha256": "0b5cd6b707de366393256c4cf4816d9ace291a330e72a3c3e2db6aa2bf9a0f17",
+      "sha256": "8c7f1637b973a5ea040bb696552327ca2dfd45657822c114ad3fd94a7a4ec7c3",
       "split": null
     },
     {
-      "path": "assets/img/interior-2.jpg",
+      "path": "assets/img/c127-bedroom.webp",
       "kind": "image",
-      "sha256": "4e2f987676ed57f2294c7903fac361196005f0e57f763d931abff61dc88908fe",
+      "sha256": "2aa777a2b3bc42dcec1232ea7a4c3d4e72dbc68ef4579e0b989018da9591127b",
       "split": null
     },
     {
-      "path": "assets/img/interior-3.jpg",
+      "path": "assets/img/c127-front.webp",
       "kind": "image",
-      "sha256": "b76d483979f6c834a0bb77ac8770b74d4f0a1dff657a9a415055c4cacbccf49f",
+      "sha256": "45581cf3af7d8be8115d8ff138f00476194624cd3f2a391fec5801412583129a",
       "split": null
     },
     {
-      "path": "assets/img/interior-4.jpg",
+      "path": "assets/img/c127-kitchen-dining.webp",
       "kind": "image",
-      "sha256": "8e51dcf3d820127c69c361e036d5188f6b4b95b9fcb6d29ba5a394628ff8b719",
+      "sha256": "1a2eb0c66eef5916070b663d67fc640f8e93d7e3fbb8e77fb78e2a30d4f225c9",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-kitchen-unit1.webp",
+      "kind": "image",
+      "sha256": "b3c6cb3aac022d5820a233e9dc10ac8d11347438fb14875a4e91e54e44e77e7e",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-kitchen-unit2.webp",
+      "kind": "image",
+      "sha256": "bc2821063ada465d21f65d64c306a930fd5388c43aab7fed695252df563d97b2",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-kitchen.webp",
+      "kind": "image",
+      "sha256": "334372211fa9292b6f7ac2154fe1e5d819e5c2188c488f43a99d9a6a9c4cf6c2",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-living-2.webp",
+      "kind": "image",
+      "sha256": "0c0a580acd91d5c83069b0100c8c780ecadbf9d743329797893f06675bd83d00",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-living-kitchen.webp",
+      "kind": "image",
+      "sha256": "b853b34df39f9855474b25c6fc4c6a23c16bea35874964cab418f4e18c2b781b",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-living.webp",
+      "kind": "image",
+      "sha256": "7ba4310344e5ef334ac5cb0532822eb60b0ecc13fd5b76d351d1599fe563f721",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-powder.webp",
+      "kind": "image",
+      "sha256": "e37897d9697e78e996a8db22e9d0feb78bad51b1c8e4c31af67956f03b17fd62",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-rear-garden.webp",
+      "kind": "image",
+      "sha256": "1b0a13339729099bb51a148d93b84bf617a51f2d6066a2aca2b9bc4d874d0819",
+      "split": null
+    },
+    {
+      "path": "assets/img/c127-roof-deck.webp",
+      "kind": "image",
+      "sha256": "d1d504ad8f25a7b68a554da1037dfefbbd0efb96469bac12c2703f3b3356f136",
+      "split": null
+    },
+    {
+      "path": "assets/img/hero-buyers.webp",
+      "kind": "image",
+      "sha256": "75ac573b4cf7466e74ae512e072c9622d0e796e41eb4511d47d43e7422e02959",
+      "split": null
+    },
+    {
+      "path": "assets/img/hero-home.webp",
+      "kind": "image",
+      "sha256": "2a2d5b72c58b41887ecfbbe7ab79db1efeb9482d8d3b40575da3f9909e6b6504",
+      "split": null
+    },
+    {
+      "path": "assets/img/hero-investor.webp",
+      "kind": "image",
+      "sha256": "2bb6866f23a96a7cc5ab4d7cc1606ee7aa7077d19053625ac0ee281feef5cc1a",
       "split": null
     },
     {
       "path": "assets/js/contact.js",
       "kind": "script",
-      "sha256": "a88fa95a597b64ca0e86dea9c8a3387e85961e4e917d7b1c98ee5239aa54802c",
+      "sha256": "736e8add90092111512a943499f68b503c52b65ccd1b7e3c29e47abc5b17a7e6",
       "split": null
     },
     {
       "path": "assets/js/interactions.js",
       "kind": "script",
-      "sha256": "c98ae6b750e7b4664c6d3b3803e87bf5541e2438db58496e18b127905959b92a",
+      "sha256": "572a7e52c9184d36d5ac8f058258f0b30da5dafd4cc96c171da0f8d3ceed62f0",
       "split": null
     },
     {
       "path": "assets/js/project.js",
       "kind": "script",
-      "sha256": "4b48d579383b034becc1fdb59c654a3f8f69836c8c7d436531e8193f424623b0",
+      "sha256": "69b791208d5f36ac4c4742e2eb650d1603a24f217b6b816c1d75a529292a4366",
       "split": null
     },
     {
       "path": "assets/js/viewport.js",
       "kind": "script",
-      "sha256": "9f7f50c38f48be3683078ec7e64d69f520561db106060a9835346611a0e234d5",
+      "sha256": "60b2d8133c21158163ba65066611117bdac4ed1ed7f53ae9b56bde6a66177e42",
       "split": null
     },
     {
       "path": "buyers.html",
       "kind": "html",
-      "sha256": "a0e5843ff1a088c89009722f155beb8007f81ae5416c4841c7f75baed62c0e72",
+      "sha256": "de910527488145594fde2b11f03d020399a10bf06bf8be1749cc1f12871840ea",
       "split": null
     },
     {
       "path": "contact.html",
       "kind": "html",
-      "sha256": "45d84e60b7917184c2c118fc9197aa762298bf71c088d51bd08d86dd1fbde558",
+      "sha256": "3aea4c25de0e9b56cf77d7f1d20c7193b5dd113f5ad9c8027eb15b86bce1c318",
+      "split": null
+    },
+    {
+      "path": "favicon.ico",
+      "kind": "image",
+      "sha256": "f8f81d4cf63ab4479d96372f67d56a05acae241e280884f8d30dc2c29bc247ae",
+      "split": null
+    },
+    {
+      "path": "favicon.svg",
+      "kind": "image",
+      "sha256": "767dcec10310cfb0057e8cdc600d52d9b6fe764364b9eaf5de071eba1591cb93",
+      "split": null
+    },
+    {
+      "path": "icon-192.png",
+      "kind": "image",
+      "sha256": "7b859ee11f317edda88b49c350494345d781a4b313b5beed475791eb7db0ca47",
+      "split": null
+    },
+    {
+      "path": "icon-512.png",
+      "kind": "image",
+      "sha256": "9cce9ac38cb41cb8212e308a4685335c80bf14848c5a761ae85ed35a736af2f2",
       "split": null
     },
     {
       "path": "index.html",
       "kind": "html",
-      "sha256": "4496582e0ded8b64d16e3e120bdd56bf6d5d41a256a3d9b636e308486534e53e",
+      "sha256": "f4303565394a80bb40a2edbf2df303359c6c509348df627ca56cf7bce926cf1d",
       "split": null
     },
     {
       "path": "investors.html",
       "kind": "html",
-      "sha256": "b440e269586b2380139bd2592e72e6cbdbec71d660a73a166236419469d8098e",
+      "sha256": "05105a74483d2c8499dc6c3d67bc2ec1f5c28f34d32ef1770969a76bc2ecd86a",
+      "split": null
+    },
+    {
+      "path": "og-image.jpg",
+      "kind": "image",
+      "sha256": "9d1cc22c1602b2f36355c163a8a3c484909db384ae24aed6fa399e6e9deda6ec",
       "split": null
     },
     {
       "path": "portfolio.html",
       "kind": "html",
-      "sha256": "5c24d86a2477cf213ba130bffa3d43b2efda3e12e117c690ce55263d81f3458a",
+      "sha256": "bddcf6c5a414fd12e4a1b3312c84ac464cbea16947dc3913e25b599096eea058",
       "split": null
     },
     {
       "path": "project.html",
       "kind": "html",
-      "sha256": "01d75b3e800cdf06b0561af460937cf0fc48766d04e9702d6e4ee70579ab6faf",
+      "sha256": "3e492b1d6555fd8bcaa7f9f46b882a85130890b41af982758abaea512ca912e3",
+      "split": null
+    },
+    {
+      "path": "site.webmanifest",
+      "kind": "data",
+      "sha256": "ece01d7072b5cf311894cf0f45a27ca5dabefc947684d286003495aee37531b7",
+      "split": null
+    },
+    {
+      "path": "vercel.json",
+      "kind": "data",
+      "sha256": "6257b418ebd4bb5e521f291175f007f3926fe94cd64dd0e7fa2a9d22a2eb1021",
       "split": null
     }
   ]
