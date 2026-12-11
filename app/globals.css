@@ -176,24 +176,6 @@ html[data-smooth-scroll] {
   height: 2px;
   background: currentColor;
 }
-.nav.dark .nmenu {
-  visibility: hidden;
-}
-.nav .nvmm {
-  position: absolute;
-  right: var(--gm, 16px);
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--cream);
-}
-.nav.dark .nvmm {
-  color: var(--ink);
-}
-@media (max-width: 1023px) {
-  .nav:not(.dark) .nmenu {
-    visibility: hidden;
-  }
-}
 .nw-menu-mobile {
   position: fixed;
   inset: 0;

@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { MobileMenu } from '@/components/naranja/MobileMenu'
 import { MAPS, PHONE, PHONE_HREF } from '@/lib/site/contact'
 import { LogoSvg } from './Logo'
 import { Roll } from './Roll'
@@ -43,16 +42,6 @@ export function SiteHeader() {
       <button type="button" className="nmenu" data-menu aria-label="Open menu">
         Menu
       </button>
-      <MobileMenu
-        className="nvmm"
-        ate={1023}
-        links={[
-          { href: '/investors', rotulo: 'Investors' },
-          { href: '/buyers', rotulo: 'Buyers' },
-          { href: '/portfolio', rotulo: 'Portfolio' },
-          { href: '/contact', rotulo: 'Contact us' },
-        ]}
-      />
     </header>
   )
 }
