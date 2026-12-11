@@ -188,7 +188,7 @@
   .page :is(.xit em,.xr em){line-height:1.5!important}
   .page .xit.big em{line-height:1!important}
   .page :is(.eyebrow,.cnt,.fbot,.pr small,.fig2 figcaption.cap,.fig2 figcaption.cap b,.fig2 figcaption.cap span){line-height:1.4!important}
-  .card .lbl,.doc span.f,.tile i{font-size:calc(12*var(--fu))!important;line-height:1.3!important}
+  .card .lbl,.doc span.f,.tile i{font-size:max(11px,calc(12*var(--fu)))!important;line-height:1.3!important}
   .inv li em{display:block;box-sizing:border-box;height:calc(34*var(--u));line-height:1.3!important;padding-top:calc(9.2*var(--u))}
 }
 .intro .ic{font-size:clamp(70px,8.333vw,160px)!important}
@@ -307,3 +307,63 @@
   #home-3[data-page="investors"] .inv ol,#home-3[data-page="investors"] .inv .panel{margin-top:80px}
 }
 html.menu-open #cmt{display:none!important}
+
+/* client change 1 (2026-12-10) */
+/* ===== QA mobile (08/12) ===== */
+/* botão "Menu" escuro sobre o topo claro das páginas de projeto (antes: creme sobre creme, invisível) */
+.nav.dark .nmenu{color:var(--ink);border-color:rgba(31,18,2,.72)}
+@media (max-width:1023px){
+  /* setas (galeria do projeto e slider "Why Ry"): área de toque 44×44 sem mudar o desenho */
+  .pjar button,.pager .arrows button{position:relative}
+  .pjar button::after,.pager .arrows button::after{content:'';position:absolute;left:50%;top:50%;width:32px;height:44px;transform:translate(-50%,-50%)}  /* 32 = distância entre as setas: as áreas não se sobrepõem */
+  /* rodapé: área de toque maior nos links, mantendo o mesmo espaçamento entre eles */
+  #home-3 .foot .fcol>.fl{padding-top:7px;padding-bottom:7px;margin-top:-7px;margin-bottom:7px}
+  /* contato: links do bloco Office com área de toque maior (inline: não muda o layout) */
+  .ocols a{padding:6px 0}
+  /* mockup do portal do investidor: textos de 9–10px → 11px */
+  .card .lbl,.doc span.f,.tile i{font-size:11px}
+}
+
+/* ===== mobile e tablet (09/12) ===== */
+@media (max-width:1023px){
+  /* Investor portal (Home e Investors): a imagem do portal vem antes dos tópicos */
+  .inv{display:flex!important;flex-direction:column}
+  .inv .panel{order:2;margin-top:40px!important}
+  .inv ol{order:3;margin-top:32px!important}
+  .inv .btns{order:4}
+  /* carrosséis de anos/etapas (Investors e Buyers): sem timer; setas abaixo dos cards, à direita */
+  .xtrk{display:flex;flex-direction:column}
+  .xtrk>.xvw{order:2}
+  .xtrk>.pager,.xtrk.xtl>.pager{order:3;margin:24px 0 0}
+  .xtrk>.pager .rule{display:none}   /* sem a barra, o carrossel também não avança sozinho */
+  .xtrk>.pager .row{flex-direction:row-reverse;justify-content:space-between}
+}
+@media (max-width:1023px){
+  /* rodapé: a área de toque de cada link fica presa ao próprio link (antes, a de "Privacy" e "Made by Okane" se posicionava pelo rodapé inteiro e cobria Investors, Buyers e o telefone) */
+  #home-3 .foot a,#home-3 .foot>a.fbot{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important}
+  /* colunas: a área de toque já vem do padding (34px por link); sem a camada extra, um link não invade o vizinho */
+  #home-3 .foot .fcol>.fl::after{content:none}
+}
+/* menu mobile (09/12): mais espaço entre as linhas, sem traço na página ativa */
+@media (max-width:1023px){
+  .mnav ul{gap:16px}
+  .mnav a[aria-current]::after{content:none}
+}
+/* ===== QA 09/12: distância botão ↔ conteúdo = 40px no desktop, 32px no mobile/tablet (fixa, não escala) ===== */
+@media (min-width:1024px){
+  .pjov .pjb>.xbtn{margin-top:calc(40px - 40*var(--u))}
+  .xdemo .xgrp{gap:40px}
+  .cact{margin-top:calc(40px - 24*var(--u))}
+}
+@media (max-width:1023px){
+  .pjov .pjb>.xbtn{margin-top:0}
+  .xdemo .xgrp{gap:32px}
+  .inv .btns{margin-top:32px!important}
+  .cact{margin-top:16px}
+}
+/* rodapé desktop: coluna Office e "Made by Okane" nunca passam da margem direita (antes passavam até 39px em 1024) */
+@media (min-width:1024px){
+  #home-3 .foot .fcol.c3,#home-3 .foot .fbot.b3{left:min(var(--x6),calc(100% - var(--x1) - 14.6em))}
+}
+@media (min-width:1024px) and (max-width:1279px){#home-3 .foot .fbot{font-size:11px}#home-3 .foot .fcol.c3,#home-3 .foot .fbot.b3{left:min(var(--x6),calc(100% - var(--x1) - 175px))}}
+#home-3 .inv[hidden]{display:none!important}
