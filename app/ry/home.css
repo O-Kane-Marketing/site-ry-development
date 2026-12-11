@@ -26,7 +26,6 @@
 
 .look2.cream.ctaink{background:var(--ink);color:var(--cream);height:calc(369*var(--u))}
 .look2.cream.ctaink h2{width:calc(var(--w4) + 1px)}
-@media (min-width:1024px){.look2.cream.ctaink:not(.cta-c) h2{width:calc(676*var(--u))}}
 .look2.cream.ctaink input.mail,.look2.cream.ctaink input.mail::placeholder{color:rgba(245,245,237,.4)}
 .look2.cream.ctaink input.mail:focus{color:var(--cream)}
 .look2.cream.ctaink .eyebrow{color:var(--cream)}
