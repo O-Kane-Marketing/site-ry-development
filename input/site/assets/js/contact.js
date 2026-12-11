@@ -41,7 +41,7 @@
     var d = new FormData(form);
     var body = 'Name: ' + d.get('name') + '\nEmail: ' + d.get('email') + '\nSubject: ' + d.get('subject') + '\n\n' + d.get('message');
     msg.textContent = 'Opening your email app to send your message…';
-    location.href = 'mailto:contact@rydev.com?subject=' + encodeURIComponent('Website · ' + d.get('subject')) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:joe@rydevelopmentjc.com?subject=' + encodeURIComponent('Website · ' + d.get('subject')) + '&body=' + encodeURIComponent(body);
   });
   [].forEach.call(form.querySelectorAll('input,textarea'), function (f) { f.addEventListener('input', function () { var h = f.closest('.cf'); if (h) h.classList.remove('err'); }); });
 })();

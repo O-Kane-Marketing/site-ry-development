@@ -3,6 +3,7 @@ import { DragRail } from '@/components/naranja/DragRail'
 import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { metadataPara } from '@/lib/naranja/metadata'
+import { EMAIL } from '@/lib/site/contact'
 
 export const metadata = metadataPara('/buyers')
 
@@ -125,7 +126,7 @@ export default function Buyers() {
     <div className="pg on" data-page="buyers" id="home-3" data-fx="3">
       <section className="hero hx">
         <div className="ph">
-          <img src="/assets/img/fullimg-new.jpg" alt="" />
+          <img src="/assets/img/hero-buyers.webp" alt="" />
         </div>
         <HeaderSlot />
         <h1 className="disp hero-t" aria-label="The luxury is in the thinking behind it.">
@@ -156,7 +157,7 @@ export default function Buyers() {
           the hallway, the tree in July, everyone needing the bathroom at once.
         </p>
         <div className="xim ph rvh">
-          <img src="/assets/img/home-1.jpg" alt="" />
+          <img src="/assets/img/c127-living-2.webp" alt="" />
         </div>
       </section>
 
@@ -181,7 +182,7 @@ export default function Buyers() {
       </section>
 
       <div className="fullimg ph">
-        <img src="/assets/img/fullimg-new.jpg" alt="" />
+        <img src="/assets/img/14o-rooftop.webp" alt="" />
       </div>
 
       <section className="xs dk xst">
@@ -229,8 +230,8 @@ export default function Buyers() {
             the family who will live in it. If it doesn’t, we walk away.
           </p>
           <div className="xim ph rvh xmulti rv" style={{ '--d': '0ms' } as CSSProperties}>
-            <img className="on" src="/assets/img/home-1.jpg" alt="" />
-            <img src="/assets/img/interior-2.jpg" alt="" />
+            <img className="on" src="/assets/img/c127-living.webp" alt="" />
+            <img src="/assets/img/c127-kitchen-unit2.webp" alt="" />
           </div>
           <Lista itens={SELETIVO} />
         </section>
@@ -297,9 +298,9 @@ export default function Buyers() {
             attention, you know who to call.
           </p>
           <div className="xim ph rvh xmulti rv" style={{ '--d': '0ms' } as CSSProperties}>
-            <img className="on" src="/assets/img/interior-3.jpg" alt="" />
-            <img src="/assets/img/home-3.jpg" alt="" />
-            <img src="/assets/img/interior-4.jpg" alt="" />
+            <img className="on" src="/assets/img/c127-bath-primary.webp" alt="" />
+            <img src="/assets/img/c127-roof-deck.webp" alt="" />
+            <img src="/assets/img/c127-bedroom.webp" alt="" />
           </div>
           <Lista itens={DEPOIS} />
         </section>
@@ -336,7 +337,7 @@ export default function Buyers() {
               aria-label="Your email"
               autoComplete="email"
             />{' '}
-            <a className="cta" href="mailto:hello@ry.development">
+            <a className="cta" href={`mailto:${EMAIL}`}>
               Let’s talk
               <span className="arw" aria-hidden="true">
                 <svg viewBox="0 0 48 32">

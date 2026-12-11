@@ -1,6 +1,19 @@
 // @ts-nocheck
 /* Efeitos do site: porte do interactions.js da referência (cursor, intro, títulos, reveals, scroll suave, faixa, rodapé, menu). */
 
+import { EMAIL } from '@/lib/site/contact'
+
+/* First Look (client change 1): validation, lead subject and the mailto fallback to Joe. */
+const FIRST_LOOK_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+type FirstLookData = { who: string; beds: string; when: string; email: string }
+export const isFirstLookEmail = (email: string) => FIRST_LOOK_EMAIL.test(email)
+export const firstLookSubject = (d: FirstLookData) => 'First Look · ' + d.who + ' · ' + d.email
+const firstLookSentence = (d: Omit<FirstLookData, 'email'>) => 'I’m ' + d.who + ' and looking for ' + d.beds + ' within ' + d.when + '.'
+export const firstLookMailto = (d: FirstLookData) =>
+  'mailto:' + EMAIL + '?subject=' + encodeURIComponent('First look') + '&body=' + encodeURIComponent(firstLookSentence(d) + '\n\nMy email: ' + d.email)
+/* Portfolio gallery: up to three cards are all large; more keep the large/small cycle. */
+export const xgridAllLarge = (count: number) => count <= 3
+
 let booted = false
 /* Last pointer position, kept across route changes: initSite runs again on every navigation and the
    custom cursor must resume where the pointer is, not glide in from the top-left corner. */
@@ -162,50 +175,102 @@ export function initSite() {
   })
   on(document, 'click', () => closeAll())
   on(document, 'keydown', (e: any) => { if (e.key === 'Escape') closeAll() })
-  // First Look forms: the answer shows in the email field itself (the sentence has no room for a message).
+  /* First Look: the lead goes through the site form (Resend); the CTA shows sending/sent/error and,
+     if the send fails, the visitor's e-mail app opens addressed to Joe as the fallback. */
   $$('form.nw-form').forEach((form) => {
-    const mail = form.querySelector('input.mail')
-    if (!mail) return
-    const placeholder = mail.getAttribute('placeholder')
-    let timer: any
-    // The lead reads as a sentence (the same one the reference wrote into its mailto body).
-    const message = document.createElement('input')
-    message.type = 'hidden'; message.name = 'mensagem'
-    form.appendChild(message)
-    const pick = (k: string) => {
-      const d = form.querySelector('.dd[data-key=' + k + ']')
-      return (d?.getAttribute('data-val') || d?.querySelector('[role=option]')?.textContent || '').trim().toLowerCase()
+    const mail = form.querySelector('input.mail'), cta = form.querySelector('a.cta')
+    if (!mail || !cta) return
+    const lbl = cta.firstChild
+    if (!lbl || lbl.nodeType !== Node.TEXT_NODE) return
+    const base = lbl.nodeValue
+    // The visually hidden submit button stays out of the tab order: every lead goes through the CTA.
+    const native = form.querySelector('button[type=submit]')
+    if (native) { native.setAttribute('tabindex', '-1'); extra.push(() => native.removeAttribute('tabindex')) }
+    let busy = false
+    const say = (t: string, cls?: string) => {
+      lbl.nodeValue = t; cta.classList.remove('is-sending', 'is-sent', 'is-err'); if (cls) cta.classList.add(cls)
     }
-    on(form, 'submit', () => {
-      message.value = 'I’m ' + pick('who') + ' and looking for ' + pick('beds') + ' within ' + pick('when') + '.'
+    extra.push(() => say(base))
+    const hidden = (name: string) => {
+      const i = document.createElement('input')
+      i.type = 'hidden'; i.name = name
+      form.appendChild(i)
+      extra.push(() => i.remove())
+      return i
+    }
+    // The lead reads as a sentence (the same one the reference wrote into its mailto body).
+    const message = hidden('mensagem'), subject = hidden('nw_subject'), page = hidden('page')
+    const pick = (k: string, f: string) => {
+      const d = form.querySelector('.dd[data-key=' + k + ']')
+      return (d?.getAttribute('data-val') || d?.querySelector('[role=option]')?.textContent || f).trim()
+    }
+    const data = () => ({ who: pick('who', 'Buying a Home'), beds: pick('beds', '4 Bedrooms'), when: pick('when', '6 Months'), email: mail.value.trim() })
+    on(mail, 'input', () => {
+      mail.classList.remove('bad'); mail.removeAttribute('aria-invalid')
+      if (cta.classList.contains('is-err') || cta.classList.contains('is-sent')) say(base)
+    })
+    on(mail, 'keydown', (e: any) => { if (e.key === 'Enter') { e.preventDefault(); cta.click() } })
+    on(cta, 'click', (e: any) => {
+      e.preventDefault()
+      if (busy) return
+      const d = data()
+      // The browser's own check too: an address it refuses would block requestSubmit without a submit.
+      if (!isFirstLookEmail(d.email) || !mail.checkValidity()) {
+        mail.classList.add('bad'); mail.setAttribute('aria-invalid', 'true'); mail.focus()
+        if (!mail.value) mail.placeholder = 'your email.'
+        return
+      }
+      const sentence = d.who.toLowerCase() + ' and looking for ' + d.beds.toLowerCase() + ' within ' + d.when.toLowerCase() + '.'
+      message.value = 'I’m ' + sentence
+      subject.value = firstLookSubject(d)
+      page.value = document.title
+      busy = true; say('Sending…', 'is-sending')
       const watch = new MutationObserver(() => {
         const state = form.getAttribute('data-estado')
         if (state !== 'sucesso' && state !== 'erro') return
-        watch.disconnect()
-        clearTimeout(timer)
-        if (state === 'sucesso') mail.value = ''
-        mail.setAttribute('placeholder', state === 'sucesso' ? 'sent. thank you.' : 'try again.')
-        timer = setTimeout(() => mail.setAttribute('placeholder', placeholder), 6000)
+        watch.disconnect(); busy = false
+        // A send the server could not mail (no recipients or key configured) is not a success:
+        // the visitor gets the e-mail fallback instead of a thank-you for a lead nobody receives.
+        const mailed = form.getAttribute('data-resultado') !== 'pendente_configuracao'
+        if (state === 'sucesso' && mailed) { say('Thank you, we’ll be in touch', 'is-sent'); mail.value = ''; return }
+        if (state === 'sucesso') mail.value = d.email // the form reset itself: keep the address for a retry
+        say('Try again', 'is-err')
+        location.href = firstLookMailto(d)
       })
       watch.observe(form, { attributes: true, attributeFilter: ['data-estado'] })
+      extra.push(() => watch.disconnect())
+      form.requestSubmit()
     })
   })
-  $$('a.cta').forEach((cta) => {
-    on(cta, 'click', (e: any) => {
-      const sec = cta.closest('section'), mail = sec.querySelector('input.mail')
-      // The lead goes through the site form (Resend) when the section has one; mailto is the fallback.
-      const form = cta.closest('form.nw-form')
-      if (form) {
-        e.preventDefault()
-        if (!mail.value || !mail.checkValidity()) { mail.focus(); mail.reportValidity(); return }
-        form.requestSubmit()
-        return
-      }
-      const v = (k: string, f: string) => { const d = sec.querySelector('.dd[data-key=' + k + ']'); return d.getAttribute('data-val') || f }
-      const body = 'I’m ' + v('who', 'Buying a Home') + ' and looking for ' + v('beds', '4 Bedrooms') + ' within ' + v('when', '6 Months') + '.\n\nMy email: ' + (mail.value || '')
-      cta.href = 'mailto:hello@ry.development?subject=' + encodeURIComponent('First look') + '&body=' + encodeURIComponent(body)
+
+  /* Portal section (desktop): the button sits 40px below the list */
+  function invBtn() {
+    $$('.inv').forEach((s) => {
+      const ol = s.querySelector('ol'), b = s.querySelector('.btns')
+      if (!ol || !b) return
+      if (innerWidth < 1024) { b.style.top = ''; return }
+      b.style.top = (ol.offsetTop + ol.offsetHeight + 40) + 'px'
     })
-  })
+  }
+  /* Fixed-height sections (desktop): if the content grows, the section grows and keeps the top gap at the bottom too */
+  function secTy(e: any) { const t = (getComputedStyle(e).translate || '').split(' '); return t.length > 1 ? parseFloat(t[1]) || 0 : 0 }
+  function fitSecs() {
+    $$('.inv,.pjov').forEach((sec) => {
+      sec.style.removeProperty('height')
+      if (innerWidth < 1024) return
+      let top = 1e9, bot = 0
+      Array.prototype.forEach.call(sec.children, (c: any) => {
+        if (getComputedStyle(c).display === 'none') return
+        const y = c.offsetTop + secTy(c); top = Math.min(top, y); bot = Math.max(bot, y + c.offsetHeight)
+      })
+      if (top === 1e9) return
+      const need = Math.ceil(bot + top)
+      if (need > sec.offsetHeight) sec.style.setProperty('height', need + 'px', 'important')
+    })
+  }
+  function layoutFix() { if (!dead) { invBtn(); fitSecs() } }
+  layoutFix(); on(window, 'resize', layoutFix); on(window, 'load', layoutFix)
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutFix)
 
   if (!curEl) {
     return () => {
@@ -534,7 +599,7 @@ export function initSite() {
     const why = $('.why', pg)
     if (why) {
       const stat = $('.stat', why)
-      st.sliders.push(slider(why, [['$200M', 'in development completed'], ['87%', 'of our first 100 homes sold before listing']],
+      st.sliders.push(slider(why, [['$200M', 'in development completed'], ['86%', 'of our first 100 homes sold before listing']],
         (d) => { $('b', stat).textContent = d[0]; $('span', stat).textContent = d[1] }, '.stat'))
     }
     const rel = $('#rel', pg)
@@ -551,6 +616,8 @@ export function initSite() {
         e.preventDefault(); e.stopPropagation(); ativa.click()
       })
     }
+    /* portfolio gallery: up to three cards, all large (the data marks the small ones of the cycle) */
+    $$('.xgrid', pg).forEach((g) => { const fs = $$('.fig2', g); if (xgridAllLarge(fs.length)) fs.forEach((f) => f.classList.remove('sm')) })
     $$('.pils2', pg).forEach((box) => st.lists.push(actList(box, '.pr')))
     $$('.xtrk', pg).forEach((sec) => {
       const rail = $('.nw-drag-rail', sec)
@@ -845,6 +912,7 @@ export function initSite() {
     return out
   }
   on(window, 'wheel', (e: any) => {
+    if (root.classList.contains('lbx-open')) { e.preventDefault(); return } /* enlarged image open: the page does not scroll */
     if (!ssActive() || e.ctrlKey || e.metaKey) return
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
     e.preventDefault()
@@ -899,7 +967,7 @@ export function initSite() {
   let bgDone = false
   function bgRest() {
     if (bgDone) return; bgDone = true
-    const q = ['/assets/img/fullimg-new.jpg', '/assets/img/hero-home.jpg', '/assets/img/home-1.jpg', '/assets/img/home-2.jpg', '/assets/img/home-3.jpg', '/assets/img/interior-1.jpg', '/assets/img/interior-2.jpg', '/assets/img/interior-3.jpg', '/assets/img/interior-4.jpg']
+    const q = ['/assets/img/hero-investor.webp', '/assets/img/hero-buyers.webp', '/assets/img/hero-home.webp', '/assets/img/c127-front.webp', '/assets/img/14o-building.webp', '/assets/img/c127-rear-garden.webp', '/assets/img/c127-living-2.webp', '/assets/img/c127-kitchen-unit1.webp', '/assets/img/c127-living.webp', '/assets/img/c127-bedroom.webp']
     const ric = (window as any).requestIdleCallback || ((f: any) => setTimeout(f, 600))
     function nx() { const u = q.shift(); if (!u) return; const im: any = new Image(); try { im.fetchPriority = 'low' } catch (_) {} im.decoding = 'async'; im.onload = im.onerror = () => { setTimeout(nx, 120) }; im.src = u }
     ric(() => { nx(); nx() })

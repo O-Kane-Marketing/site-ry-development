@@ -24,9 +24,8 @@ const TUDO = [
 
 const LINHA = [
   ['2015', 'The first project', 'A single 600 sq ft condominium in Jersey City.'],
-  ['2018', '100 homes', '87 of the first 100 sold before they reached the market.'],
+  ['2018', '100 homes', '86 of the first 100 sold before they reached the market.'],
   ['2019', 'The double duplex', 'The first layout to give both top-floor homes a private roof deck.'],
-  ['2022', 'The Baxter', 'Seven homes on Hancock Avenue, each customised for its buyer.'],
   ['2024', 'Sales in-house', 'Sales and marketing brought under one roof.'],
   ['2026', 'Ry Development', '$200M in development completed. A new name for the next eleven years.'],
 ]
@@ -44,7 +43,7 @@ export default function Investors() {
     <div className="pg on" data-page="investors" id="home-3" data-fx="3">
       <section className="hero hx hi">
         <div className="ph">
-          <img src="/assets/img/fullimg-new.jpg" alt="" />
+          <img src="/assets/img/hero-investor.webp" alt="" />
         </div>
         <HeaderSlot />
         <h1 className="disp hero-t" aria-label="Your investment, in plain sight.">
@@ -133,7 +132,7 @@ export default function Investors() {
             <div className="docs">
               <div className="doc">
                 <Slash />
-                <span>Quarterly report — 81 Hutton Street</span>
+                <span>Quarterly report — 14-16 Oakland Ave</span>
                 <span className="f">PDF</span>
               </div>
               <div className="doc">
@@ -157,7 +156,7 @@ export default function Investors() {
       </section>
 
       <div className="fullimg ph">
-        <img src="/assets/img/fullimg-new.jpg" alt="" />
+        <img src="/assets/img/c127-kitchen-dining.webp" alt="" />
       </div>
 
       <section className="band ink b3 flow" aria-label="Eleven years of building it right">
@@ -174,7 +173,7 @@ export default function Investors() {
         </div>
         <h2 className="disp ttl xh">See it before you decide.</h2>
         <div className="xim ph rvh">
-          <img src="/assets/img/home-1.jpg" alt="" />
+          <img src="/assets/img/c127-living-kitchen.webp" alt="" />
         </div>
         <div className="xgrp rvh">
           <p className="xpar">
@@ -216,7 +215,7 @@ export default function Investors() {
                 </svg>
               </button>
             </div>
-            <span className="cnt">01/06</span>
+            <span className="cnt">01/05</span>
           </div>
         </div>
         <div className="xvw rvh" data-cursor="Drag">

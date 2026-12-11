@@ -3,17 +3,19 @@
  * the client's review; contact data matches the site (office in Jersey City, NJ). Update
  * `effective` whenever the text changes.
  */
+import { ADDRESS, EMAIL, PHONE, PHONE_HREF } from '@/lib/site/contact'
+
 export type PolicyBlock = { title: string; body: (string | string[])[] }
 
 export const privacy = {
   company: 'Ry Development',
-  effective: 'December 10, 2026',
+  effective: 'December 11, 2026',
   governingLaw: 'New Jersey',
   contact: {
-    email: 'contact@rydev.com',
-    phone: '(201) 000-0000',
-    phoneHref: 'tel:+12010000000',
-    address: '15 Central Ave, Suite 202, Jersey City, NJ 07306',
+    email: EMAIL,
+    phone: PHONE,
+    phoneHref: PHONE_HREF,
+    address: ADDRESS,
   },
   blocks: [
     {

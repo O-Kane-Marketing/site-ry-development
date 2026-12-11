@@ -27,6 +27,8 @@ export function SiteForm({
   mensagemErro?: ReactNode
 }) {
   const [estado, setEstado] = useState<Estado>('ocioso')
+  // The API's status of the last send (`enviado`, or `pendente_configuracao` when nothing was mailed).
+  const [resultado, setResultado] = useState<string | undefined>()
   const [invalidos, setInvalidos] = useState<string[]>([])
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
@@ -48,12 +50,15 @@ export function SiteForm({
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(dados),
+        // A request that never answers ends as an error, so the visitor can try again.
+        signal: AbortSignal.timeout(20_000),
       })
       const corpo = (await resposta.json().catch(() => ({}))) as {
         status?: string
         campos?: string[]
       }
       if (resposta.ok) {
+        setResultado(corpo.status)
         setEstado('sucesso')
         form.reset()
         return
@@ -72,12 +77,13 @@ export function SiteForm({
       noValidate={false}
       data-form-id={formId}
       data-estado={estado}
+      data-resultado={resultado}
       aria-busy={estado === 'enviando'}
     >
       {children}
       <div className="nw-form__hp" aria-hidden="true">
         <label>
-          Não preencha
+          {labels.honeypot}
           <input type="text" name="nw_hp" tabIndex={-1} autoComplete="off" />
         </label>
       </div>

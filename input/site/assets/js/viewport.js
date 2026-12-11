@@ -8,12 +8,13 @@
     });
     return;
   }
-  var P = [
-    { w: 375, n: 'Mobile', g: '4 col · margem 16 · gutter 16 · vert. 56' },
-    { w: 768, n: 'Tablet', g: '6 col · margem 32 · gutter 32 · vert. 96' },
-    { w: 1280, n: 'Laptop', g: '12 col · margem 57 · gutter 14 (fluido)' },
-    { w: 1440, n: 'Desktop', g: '12 col · margem 64 · gutter 16' },
-    { w: 1920, n: 'Wide', g: '12 col · margem 120 · gutter 24' }
+  var P = [   /* todas as resoluções com largura × altura fixas (tela inteira do aparelho) */
+    { w: 375, h: 812, r: 44, n: 'Mobile', g: '375 × 812 · 4 col · margem 16 · gutter 16 · vert. 56' },
+    { w: 390, h: 844, r: 44, n: 'iPhone', g: '390 × 844 (iPhone 12–15) · 4 col · margem 16' },
+    { w: 768, h: 1024, r: 28, n: 'Tablet', g: '768 × 1024 · 6 col · margem 32 · gutter 32 · vert. 96' },
+    { w: 1280, h: 800, r: 8, n: 'Laptop', g: '1280 × 800 · 12 col · margem 57 · gutter 14 (fluido)' },
+    { w: 1440, h: 900, r: 8, n: 'Desktop', g: '1440 × 900 · 12 col · margem 64 · gutter 16' },
+    { w: 1920, h: 1080, r: 8, n: 'Wide', g: '1920 × 1080 · 12 col · margem 120 · gutter 24' }
   ];
   var q = new URLSearchParams(location.search), vp = parseInt(q.get('vp'), 10) || 0;
   var base = location.href.split('#')[0].split('?')[0];
@@ -35,7 +36,7 @@
     var m = document.createElement('div'); m.className = 'vpm';
     var items = '<button type="button" data-w="0"' + (!vp ? ' class="cur"' : '') + '><span>Automático<small>Largura real da janela do navegador</small></span><b id="vpw"></b></button>';
     P.forEach(function (p) {
-      items += '<button type="button" data-w="' + p.w + '"' + (vp === p.w ? ' class="cur"' : '') + '><span>' + p.n + '<small>' + p.g + '</small></span><b>' + p.w + '</b></button>';
+      items += '<button type="button" data-w="' + p.w + '"' + (vp === p.w ? ' class="cur"' : '') + '><span>' + p.n + '<small>' + p.g + '</small></span><b>' + p.w + (p.h ? '×' + p.h : '') + '</b></button>';
     });
     m.innerHTML = '<div class="vpp" role="menu"><h6>Resolução</h6>' + items + '<hr><button type="button" data-g="1"><span>Mostrar / ocultar grade</span><b>G</b></button></div>' +
       '<button type="button" class="vpb" aria-expanded="false"><i></i><span class="vpl"></span></button>';
@@ -44,7 +45,7 @@
     function label() {
       var cur = P.filter(function (p) { return p.w === vp; })[0];
       var w = vp || window.innerWidth;
-      lab.textContent = (cur ? cur.n : (w <= 600 ? 'Mobile' : w <= 1023 ? 'Tablet' : 'Desktop')) + ' · ' + w;
+      lab.textContent = (cur ? cur.n : (w <= 600 ? 'Mobile' : w <= 1023 ? 'Tablet' : 'Desktop')) + ' · ' + w + (cur && cur.h ? ' × ' + cur.h : '');
       if (vpw) vpw.textContent = window.innerWidth;
     }
     label(); window.addEventListener('resize', label);
@@ -70,11 +71,18 @@
     document.open();
     document.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + (document.title || 'Ry Development') + ' · ' + vp + 'px</title>' +
       '<style>html,body{margin:0;height:100%;background:#2b2b29;overflow:hidden}#cmt,.cm-ui{display:none!important}#stage{height:100%;display:flex;justify-content:center;overflow:hidden}' +
-      '#vpf{border:0;background:#f5f5ed;transform-origin:top left;display:block}#wr{overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 80px rgba(0,0,0,.5)}</style></head>' +
+      '#vpf{border:0;background:#f5f5ed;transform-origin:top left;display:block}#wr{overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 80px rgba(0,0,0,.5)}#wr.dev{box-sizing:content-box;border:12px solid #0d0b09;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 90px rgba(0,0,0,.6)}</style></head>' +
       '<body><div id="stage"><div id="wr"><iframe id="vpf" src="' + base + '?embed=1" title="Pré-visualização ' + vp + 'px"></iframe></div></div></body></html>');
     document.close();
-    var f = document.getElementById('vpf'), wr = document.getElementById('wr');
+    var f = document.getElementById('vpf'), wr = document.getElementById('wr'), dev = P.filter(function (p) { return p.w === vp && p.h; })[0];
+    if (dev) { document.getElementById('stage').style.alignItems = 'center'; wr.classList.add('dev'); }
     function fit() {
+      if (dev) {   /* aparelho com altura fixa (ex.: iPhone 390×844): tela inteira, reduzida para caber na janela */
+        var k = Math.min(1, (window.innerWidth - 48) / (vp + 24), (window.innerHeight - 48) / (dev.h + 24));
+        f.style.width = vp + 'px'; f.style.height = dev.h + 'px'; f.style.transform = 'scale(' + k + ')';
+        wr.style.width = (vp * k) + 'px'; wr.style.height = (dev.h * k) + 'px'; wr.style.borderRadius = (dev.r * k) + 'px'; wr.style.borderWidth = Math.max(4, (dev.r > 20 ? 12 : 10) * k) + 'px';
+        return;
+      }
       var s = Math.min(1, window.innerWidth / vp);
       f.style.width = vp + 'px'; f.style.height = (window.innerHeight / s) + 'px';
       f.style.transform = 'scale(' + s + ')';

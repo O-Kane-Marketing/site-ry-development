@@ -13,7 +13,9 @@ import { ProjectGallery } from '@/components/site/project/ProjectGallery'
 import { Roll } from '@/components/site/Roll'
 import { itemPorSlug, paramsDosItens } from '@/lib/naranja/colecao'
 import { metadataPara } from '@/lib/naranja/metadata'
+import { EMAIL } from '@/lib/site/contact'
 import { itens } from '@/lib/site/colecoes/project'
+import { galleryImages, heroLabel, heroLines, locationRows, moreCards } from '@/lib/site/project-view'
 import { carregarProjetos } from '@/lib/site/sanity-live'
 
 export const dynamicParams = false
@@ -82,33 +84,28 @@ export default async function Project({ params }: Props) {
   const item = itemPorSlug(await carregarProjetos(), slug)
   if (!item) notFound()
   const c = item.campos
-  const l3Start = c.subtitle ? 2 : 1
+  const linhas = heroLines(item)
+  const rotulo = heroLabel(item)
+  const galeria = galleryImages(c.gallery)
   return (
     <RaizDoItem raiz={item.raiz}>
       <section className="hero pjh">
         <HeaderSlot />
         <div className="pjt">
-          <h1
-            className="disp hero-t"
-            aria-label={c.subtitle ? `${item.titulo}, ${c.subtitle}` : item.titulo}
-          >
-            <span className="hl l1">
-              <span className="hw a0">
-                <span style={idx(0)}>{item.titulo}</span>
-              </span>
-            </span>
-            {c.subtitle && (
-              <span className="hl l2">
-                <span className="hw a">
-                  <span style={idx(1)}>{c.subtitle}</span>
+          <h1 className="disp hero-t" aria-label={rotulo}>
+            {linhas.map((linha, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: lines of one title
+              <span key={i} className={`hl l${i + 1}`}>
+                <span className={i === 0 ? 'hw a0' : 'hw a'}>
+                  <span style={idx(i)}>{linha}</span>
                 </span>
               </span>
-            )}
-            <span className="hl l3">
-              {c.location.map((l, i) => (
+            ))}
+            <span className={`hl l${linhas.length + 1}`}>
+              {locationRows(c.location).map((l, i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: words of one line
                 <span key={i} className="hw b mv loc">
-                  <span style={idx(l3Start + i)}>{l.text}</span>
+                  <span style={idx(linhas.length + i)}>{l}</span>
                 </span>
               ))}
             </span>
@@ -131,11 +128,13 @@ export default async function Project({ params }: Props) {
         </div>
       </section>
 
-      <section className="pjimg">
-        <div className="ph">
-          <img src={c.cover.src} alt={c.cover.alt} />
-        </div>
-      </section>
+      {c.cover && (
+        <section className="pjimg">
+          <div className="ph">
+            <img src={c.cover.src} alt={c.cover.alt} />
+          </div>
+        </section>
+      )}
 
       <section className="xs cr pjov">
         <div className="eyebrow rvh ">
@@ -144,7 +143,7 @@ export default async function Project({ params }: Props) {
         </div>
         <h2 className="disp ttl xh">{c.overview_title}</h2>
         <div className="pjb">
-          <p className="pjp rvh">{c.description}</p>
+          <p className="pjp rvh">{c.overview_text}</p>
           <ul className="pjl rvh">
             {c.highlights.map((d, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: editable list
@@ -162,9 +161,11 @@ export default async function Project({ params }: Props) {
         </div>
       </section>
 
-      <section className="pjg" aria-label="Project gallery">
-        <ProjectGallery imagens={c.gallery.map((g) => g.image.src)} />
-      </section>
+      {galeria.length > 0 && (
+        <section className="pjg" aria-label="Project gallery">
+          <ProjectGallery imagens={galeria} />
+        </section>
+      )}
 
       <section className="xs dk pjmore">
         <div className="eyebrow rvh ">
@@ -175,11 +176,11 @@ export default async function Project({ params }: Props) {
           <Lines text={c.more_title} />
         </h2>
         <div className="pjgrid">
-          {c.more.map((m, i) => (
+          {moreCards(c.more).map((m, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: editable list
             <Link key={i} className="fig2 sm rvh" href={m.link.href} data-cursor="View Project">
               <div className="ph">
-                <img src={m.photo.src} alt={m.photo.alt} />
+                <img src={m.photo.src} alt={m.photo.alt} loading="lazy" />
               </div>
               <figcaption className="cap">
                 <span>{m.link.texto}</span>
@@ -221,7 +222,7 @@ export default async function Project({ params }: Props) {
               aria-label="Your email"
               autoComplete="email"
             />{' '}
-            <a className="cta" href="mailto:hello@ry.development">
+            <a className="cta" href={`mailto:${EMAIL}`}>
               Let’s talk
               <span className="arw" aria-hidden="true">
                 <svg viewBox="0 0 48 32">

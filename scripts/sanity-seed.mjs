@@ -60,7 +60,8 @@ export function itemsToDocuments(collection, items, assets) {
   return items.map((item) => {
     const fields = {}
     for (const [name, v] of Object.entries(item.campos)) {
-      if (FIXED.has(name)) continue
+      // A field left empty in code (e.g. `cover: null`) stays unset: the client fills it in the Studio.
+      if (FIXED.has(name) || v === null) continue
       fields[name] = Array.isArray(v)
         ? v.map((record, i) => ({
             _key: `i${i}`,

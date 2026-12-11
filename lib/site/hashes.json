@@ -4,5 +4,8 @@
   "contact.html": "/contact",
   "investors.html": "/investors",
   "portfolio.html": "/portfolio",
-  "project.html": "/project/the-baxter"
+  "project.html": "/portfolio",
+  "127-congress-street.html": "/project/127-congress-street",
+  "14-16-oakland-avenue.html": "/project/14-16-oakland-avenue",
+  "361-central-avenue.html": "/project/361-central-avenue"
 }

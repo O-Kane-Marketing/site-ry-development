@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { EMAIL, MAPS, PHONE, PHONE_HREF } from '@/lib/site/contact'
 import { Roll } from './Roll'
 
 const RING = [
@@ -57,23 +58,29 @@ export function SiteFooter() {
       </div>
       <div className="fcol c2">
         <h4>Contact</h4>
-        <button
-          type="button"
-          className="copy fl"
-          data-copy="hello@[domain TBC]"
-          data-roll
-          aria-label="hello@[domain TBC]"
-        >
-          <Roll text="hello@[domain TBC]" />
-        </button>
-        <a className="fl" href="tel:+12010000000" data-roll aria-label="(201) 000-0000">
-          <Roll text="(201) 000-0000" />
+        <a className="fl" href={`mailto:${EMAIL}`} data-roll aria-label="Get in touch">
+          <Roll text="Get in touch" />
+        </a>
+        <a className="fl" href={PHONE_HREF} data-roll aria-label={PHONE}>
+          <Roll text={PHONE} />
         </a>
       </div>
       <div className="fcol c3">
         <h4>Office</h4>
-        <span>15 Central Ave, Suite 202</span>
-        <span>Jersey City, NJ 07306</span>
+        <a className="fl" href={MAPS} target="_blank" rel="noopener" data-roll aria-label="15 Central Ave, Suite 202">
+          <Roll text="15 Central Ave, Suite 202" />
+        </a>
+        <a
+          className="fl"
+          href={MAPS}
+          target="_blank"
+          rel="noopener"
+          tabIndex={-1}
+          data-roll
+          aria-label="Jersey City, NJ 07306"
+        >
+          <Roll text="Jersey City, NJ 07306" />
+        </a>
       </div>
       <span className="fbot b1">© 2026 Ry Development</span>
       <Link className="fbot b2 fl" href="/privacy-policy" data-roll aria-label="Privacy · Terms">

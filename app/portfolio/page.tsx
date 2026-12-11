@@ -3,7 +3,8 @@ import type { CSSProperties } from 'react'
 import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { metadataPara } from '@/lib/naranja/metadata'
-import { listPhoto, galleryPhoto, projectLists } from '@/lib/site/projects'
+import { EMAIL } from '@/lib/site/contact'
+import { galleryPhoto, projectLists } from '@/lib/site/projects'
 
 export const metadata = metadataPara('/portfolio')
 
@@ -52,12 +53,12 @@ function Dd({
 }
 
 export default async function Portfolio() {
-  const { portfolioGallery, releases } = await projectLists()
+  const { portfolioGallery } = await projectLists()
   return (
     <div className="pg on" data-page="portfolio" id="home-3" data-fx="3">
       <section className="hero hx">
         <div className="ph">
-          <img src="/assets/img/fullimg-new.jpg" alt="" />
+          <img src="/assets/img/14o-rooftop.webp" alt="" />
         </div>
         <HeaderSlot />
         <h1 className="disp hero-t" aria-label="Ahead of the trend, not chasing it.">
@@ -95,44 +96,6 @@ export default async function Portfolio() {
                 <p>{t}</p>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="rel3 homes3 relH xrel">
-        <div className="eyebrow rvh ">
-          <Slash />
-          New homes, now releasing
-        </div>
-        <div className="rlist actgrp" id="rel">
-          {releases.map((p, i) => (
-            <Link
-              key={p.slug}
-              className="rrow ai rvh"
-              href={p.rota}
-              data-cursor="View Project"
-              data-i={i}
-            >
-              {p.titulo}
-            </Link>
-          ))}
-        </div>
-        {/* Follows the active row: components/site/fx.ts sends its click to that row's link. */}
-        <Link
-          className="rpic ph"
-          href={releases[0].rota}
-          data-cursor="View Project"
-          aria-label="View project"
-        >
-          {releases.map((p) => (
-            <span key={p.slug} className="ph">
-              <img src={listPhoto(p).src} alt={listPhoto(p).alt} />
-            </span>
-          ))}
-        </Link>
-        <div className="rdesc">
-          {releases.map((p) => (
-            <p key={p.slug}>{p.campos.description}</p>
           ))}
         </div>
       </section>
@@ -194,7 +157,7 @@ export default async function Portfolio() {
               aria-label="Your email"
               autoComplete="email"
             />{' '}
-            <a className="cta" href="mailto:hello@ry.development">
+            <a className="cta" href={`mailto:${EMAIL}`}>
               Let’s talk
               <span className="arw" aria-hidden="true">
                 <svg viewBox="0 0 48 32">

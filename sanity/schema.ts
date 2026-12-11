@@ -17,6 +17,7 @@ export const schemaTypes = [
       defineField({ name: 'ordem', type: 'number', readOnly: true }),
       defineField({ name: 'rota', type: 'string', readOnly: true }),
       defineField({ name: "subtitle", title: "Subtitle", type: "string" }),
+      defineField({ name: "hero_title", title: "Hero title", description: "The big title at the top of the project page, one line per row. The Title above still names the project in lists and in the browser tab.", type: "text", rows: 2 }),
       defineField({ name: "location", title: "Location", type: 'array', of: [
       defineArrayMember({ type: 'object', fields: [
         defineField({ name: "text", title: "Text", type: "string" }),
@@ -34,7 +35,8 @@ export const schemaTypes = [
       ] }),
       defineField({ name: "overview_label", title: "Overview label", type: "string" }),
       defineField({ name: "overview_title", title: "Overview title", type: "string" }),
-      defineField({ name: "description", title: "Description", type: "text" }),
+      defineField({ name: "overview_text", title: "Overview text", type: "text" }),
+      defineField({ name: "description", title: "List description", type: "text" }),
       defineField({ name: "seo_description", title: "Seo description", type: "text" }),
       defineField({ name: "highlights", title: "Highlights", type: 'array', of: [
       defineArrayMember({ type: 'object', fields: [

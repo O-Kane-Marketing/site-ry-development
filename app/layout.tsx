@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { EfeitosDeTroca } from '@/components/naranja/EfeitosDeTroca'
 import { HashRedirect } from '@/components/naranja/HashRedirect'
@@ -51,8 +51,17 @@ export const metadata: Metadata = {
   ...metadataPara('/'),
   metadataBase: new URL(ambiente.url),
   applicationName: site.marca,
-  twitter: { card: 'summary_large_image' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+  manifest: '/site.webmanifest',
 }
+
+export const viewport: Viewport = { themeColor: site.corTema }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
