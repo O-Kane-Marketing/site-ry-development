@@ -432,14 +432,14 @@ div[tabindex="0"]:focus-visible,.xvw:focus-visible,.xtk:focus-visible,.pjtr:focu
 .nav.nv ul.nvl,.navfix.nv ul.nvl{left:50%;transform:translate(-50%,-50%)}
 
 /* client change 1 (2026-12-10) */
-/* rodapé: e-mail em caixa-alta como os outros itens; quebra depois do "@" quando não cabe na coluna */
+/* footer: e-mail in caps like the other items; wraps after the "@" when the column is too narrow */
 .roll.rwrap{flex-wrap:wrap;overflow:visible}
 .roll.rwrap .rw{display:inline-flex;overflow:hidden;white-space:pre}
 @media (min-width:1024px){#home-3 .foot .fcol.c2{max-width:calc(var(--x6) - var(--x5) - var(--gt))}}
 #home-3 .foot .fcol .copy{text-align:left}
-/* portfolio: lista "Now releasing" escondida */
+/* portfolio: "Now releasing" list hidden */
 .rel3[hidden]{display:none!important}
-/* galeria do projeto: imagem ampliada (lightbox) — fica fora de #home-3, por isso usa medidas próprias */
+/* project gallery lightbox: lives outside #home-3, so it uses its own measures */
 .pjtr .pjs{cursor:zoom-in}
 .lbx{--lm:clamp(16px,4.444vw,120px);--lt:clamp(72px,7vw,104px);position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(31,18,2,.94);opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.16,1,.3,1),visibility 0s linear .45s}
 .lbx.on{opacity:1;visibility:visible;transition:opacity .45s cubic-bezier(.16,1,.3,1),visibility 0s}
@@ -450,9 +450,9 @@ div[tabindex="0"]:focus-visible,.xvw:focus-visible,.xtk:focus-visible,.pjtr:focu
 .lbx-x svg{width:14px;height:14px}
 @media (max-width:600px){.lbx img{max-width:100vw}.lbx-x{height:44px;padding:0 14px;top:14px}}
 html.lbx-open,html.lbx-open body{overflow:hidden}
-/* galeria de projeto escondida (sem imagens ainda) */
+/* project gallery hidden (no images yet) */
 .pjg[hidden]{display:none!important}
-/* First Look: estados do envio */
+/* First Look: sending states */
 .look2 input.mail.bad,.look h2 input.mail.bad{border-bottom-color:#E04200!important}
 .look2 input.mail.bad::placeholder{color:#E04200!important}
 a.cta.is-sending{opacity:.5;pointer-events:none}

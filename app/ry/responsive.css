@@ -309,47 +309,47 @@
 html.menu-open #cmt{display:none!important}
 
 /* client change 1 (2026-12-10) */
-/* ===== QA mobile (08/12) ===== */
-/* botão "Menu" escuro sobre o topo claro das páginas de projeto (antes: creme sobre creme, invisível) */
+/* ===== mobile QA (client, 2026-12-08) ===== */
+/* dark "Menu" button over the light top of project pages (was cream on cream, invisible) */
 .nav.dark .nmenu{color:var(--ink);border-color:rgba(31,18,2,.72)}
 @media (max-width:1023px){
-  /* setas (galeria do projeto e slider "Why Ry"): área de toque 44×44 sem mudar o desenho */
+  /* arrows (project gallery and "Why Ry" slider): 44×44 tap area, same drawing */
   .pjar button,.pager .arrows button{position:relative}
-  .pjar button::after,.pager .arrows button::after{content:'';position:absolute;left:50%;top:50%;width:32px;height:44px;transform:translate(-50%,-50%)}  /* 32 = distância entre as setas: as áreas não se sobrepõem */
-  /* rodapé: área de toque maior nos links, mantendo o mesmo espaçamento entre eles */
+  .pjar button::after,.pager .arrows button::after{content:'';position:absolute;left:50%;top:50%;width:32px;height:44px;transform:translate(-50%,-50%)}  /* 32 = gap between the arrows, so the areas never overlap */
+  /* footer: larger tap area on the links, same spacing between them */
   #home-3 .foot .fcol>.fl{padding-top:7px;padding-bottom:7px;margin-top:-7px;margin-bottom:7px}
-  /* contato: links do bloco Office com área de toque maior (inline: não muda o layout) */
+  /* contact: larger tap area on the Office links (inline, layout unchanged) */
   .ocols a{padding:6px 0}
-  /* mockup do portal do investidor: textos de 9–10px → 11px */
+  /* investor portal mockup: 9–10px texts become 11px */
   .card .lbl,.doc span.f,.tile i{font-size:11px}
 }
 
-/* ===== mobile e tablet (09/12) ===== */
+/* ===== mobile and tablet (client, 2026-12-09) ===== */
 @media (max-width:1023px){
-  /* Investor portal (Home e Investors): a imagem do portal vem antes dos tópicos */
+  /* Investor portal (Home and Investors): the portal image comes before the topics */
   .inv{display:flex!important;flex-direction:column}
   .inv .panel{order:2;margin-top:40px!important}
   .inv ol{order:3;margin-top:32px!important}
   .inv .btns{order:4}
-  /* carrosséis de anos/etapas (Investors e Buyers): sem timer; setas abaixo dos cards, à direita */
+  /* year/step carousels (Investors and Buyers): no timer; arrows below the cards, on the right */
   .xtrk{display:flex;flex-direction:column}
   .xtrk>.xvw{order:2}
   .xtrk>.pager,.xtrk.xtl>.pager{order:3;margin:24px 0 0}
-  .xtrk>.pager .rule{display:none}   /* sem a barra, o carrossel também não avança sozinho */
+  .xtrk>.pager .rule{display:none}   /* without the bar the carousel does not advance on its own */
   .xtrk>.pager .row{flex-direction:row-reverse;justify-content:space-between}
 }
 @media (max-width:1023px){
-  /* rodapé: a área de toque de cada link fica presa ao próprio link (antes, a de "Privacy" e "Made by Okane" se posicionava pelo rodapé inteiro e cobria Investors, Buyers e o telefone) */
+  /* footer: each tap area stays on its own link ("Privacy" and "Made by Okane" used to cover Investors, Buyers and the phone) */
   #home-3 .foot a,#home-3 .foot>a.fbot{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important}
-  /* colunas: a área de toque já vem do padding (34px por link); sem a camada extra, um link não invade o vizinho */
+  /* columns: the tap area comes from the padding (34px per link); without the extra layer a link never covers its neighbour */
   #home-3 .foot .fcol>.fl::after{content:none}
 }
-/* menu mobile (09/12): mais espaço entre as linhas, sem traço na página ativa */
+/* mobile menu: more space between rows, no underline on the active page */
 @media (max-width:1023px){
   .mnav ul{gap:16px}
   .mnav a[aria-current]::after{content:none}
 }
-/* ===== QA 09/12: distância botão ↔ conteúdo = 40px no desktop, 32px no mobile/tablet (fixa, não escala) ===== */
+/* ===== button to content gap: 40px on desktop, 32px on mobile/tablet (fixed, does not scale) ===== */
 @media (min-width:1024px){
   .pjov .pjb>.xbtn{margin-top:calc(40px - 40*var(--u))}
   .xdemo .xgrp{gap:40px}
@@ -361,7 +361,7 @@ html.menu-open #cmt{display:none!important}
   .inv .btns{margin-top:32px!important}
   .cact{margin-top:16px}
 }
-/* rodapé desktop: coluna Office e "Made by Okane" nunca passam da margem direita (antes passavam até 39px em 1024) */
+/* desktop footer: the Office column and "Made by Okane" never pass the right margin (they overflowed by up to 39px at 1024) */
 @media (min-width:1024px){
   #home-3 .foot .fcol.c3,#home-3 .foot .fbot.b3{left:min(var(--x6),calc(100% - var(--x1) - 14.6em))}
 }
