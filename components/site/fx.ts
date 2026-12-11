@@ -229,7 +229,11 @@ export function initSite() {
         const state = form.getAttribute('data-estado')
         if (state !== 'sucesso' && state !== 'erro') return
         watch.disconnect(); busy = false
-        if (state === 'sucesso') { say('Thank you, we’ll be in touch', 'is-sent'); mail.value = ''; return }
+        // A send the server could not mail (no recipients or key configured) is not a success:
+        // the visitor gets the e-mail fallback instead of a thank-you for a lead nobody receives.
+        const mailed = form.getAttribute('data-resultado') !== 'pendente_configuracao'
+        if (state === 'sucesso' && mailed) { say('Thank you, we’ll be in touch', 'is-sent'); mail.value = ''; return }
+        if (state === 'sucesso') mail.value = d.email // the form reset itself: keep the address for a retry
         say('Try again', 'is-err')
         location.href = firstLookMailto(d)
       })

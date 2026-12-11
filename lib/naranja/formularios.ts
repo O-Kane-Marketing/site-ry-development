@@ -72,7 +72,9 @@ export const EnvioFormularioSchema = z
     // One header line, never a reason to drop the lead: control characters collapse, then cut.
     [SUBJECT_FIELD]: z
       .string()
-      .transform((s) => s.replace(/[\u0000-\u001f\u007f\s]+/g, ' ').trim().slice(0, 200))
+      .transform((s) =>
+        Array.from(s.replace(/[\u0000-\u001f\u007f\s]+/g, ' ').trim()).slice(0, 200).join('').trimEnd(),
+      )
       .optional(),
   })
   .catchall(texto(1000))

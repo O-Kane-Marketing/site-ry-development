@@ -27,6 +27,8 @@ export function SiteForm({
   mensagemErro?: ReactNode
 }) {
   const [estado, setEstado] = useState<Estado>('ocioso')
+  // The API's status of the last send (`enviado`, or `pendente_configuracao` when nothing was mailed).
+  const [resultado, setResultado] = useState<string | undefined>()
   const [invalidos, setInvalidos] = useState<string[]>([])
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
@@ -56,6 +58,7 @@ export function SiteForm({
         campos?: string[]
       }
       if (resposta.ok) {
+        setResultado(corpo.status)
         setEstado('sucesso')
         form.reset()
         return
@@ -74,6 +77,7 @@ export function SiteForm({
       noValidate={false}
       data-form-id={formId}
       data-estado={estado}
+      data-resultado={resultado}
       aria-busy={estado === 'enviando'}
     >
       {children}
