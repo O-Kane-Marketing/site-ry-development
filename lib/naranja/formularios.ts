@@ -16,6 +16,12 @@ export const CAMPO_HONEYPOT = 'nw_hp'
  * is configured (key + recipients) without validating fields or sending anything.
  */
 export const CAMPO_VERIFICACAO = 'nw_verificacao'
+/**
+ * Optional per-submission email subject (e.g. "First Look · <profile> · <email>"). It replaces the
+ * configured subject for that email only; recipients still come from FORMS_CONFIG. Reserved name,
+ * so a form field called `subject` stays an ordinary body field.
+ */
+export const SUBJECT_FIELD = 'nw_subject'
 
 const ID_FORMULARIO = /^[a-z0-9][a-z0-9_-]{0,39}$/
 const MAX_EXTRAS = 20
@@ -63,6 +69,7 @@ export const EnvioFormularioSchema = z
     telefone: texto(40).optional(),
     mensagem: texto(5000).optional(),
     [CAMPO_HONEYPOT]: z.string().optional(),
+    [SUBJECT_FIELD]: texto(200).optional(),
   })
   .catchall(texto(1000))
   .superRefine((v, ctx) => {
@@ -70,7 +77,7 @@ export const EnvioFormularioSchema = z
       ctx.addIssue({ code: 'custom', path: ['email'], message: 'Informe e-mail ou telefone.' })
     }
     const extras = Object.keys(v).filter(
-      (k) => !['nome', 'email', 'telefone', 'mensagem', CAMPO_HONEYPOT].includes(k),
+      (k) => !['nome', 'email', 'telefone', 'mensagem', CAMPO_HONEYPOT, SUBJECT_FIELD].includes(k),
     )
     if (extras.length > MAX_EXTRAS) {
       ctx.addIssue({ code: 'custom', path: ['_extras'], message: 'Campos demais.' })
@@ -113,7 +120,7 @@ function corpoDoEmail(
 ): string {
   const rotulos = idioma.toLowerCase().startsWith('pt') ? ROTULOS.pt : ROTULOS.en
   const linhas = Object.entries(dados)
-    .filter(([k, v]) => k !== CAMPO_HONEYPOT && v)
+    .filter(([k, v]) => k !== CAMPO_HONEYPOT && k !== SUBJECT_FIELD && v)
     .map(([k, v]) => `${rotulos[k] ?? k}: ${v}`)
   return [`${rotulos._form}: ${formId}`, '', ...linhas].join('\n')
 }
@@ -167,11 +174,13 @@ export async function processarEnvio(entrada: {
     return { status: 200, corpo: { status: 'pendente_configuracao' } }
   }
 
+  // One header line: line breaks a visitor sends collapse into a space.
+  const subject = r.data[SUBJECT_FIELD]?.replace(/\s+/g, ' ').trim() || config.subject
   const resultado = await entrada.enviar({
     chave,
     from: config.from,
     to: config.to,
-    subject: config.subject,
+    subject,
     text: corpoDoEmail(formId, r.data, entrada.idioma),
     ...(r.data.email ? { replyTo: r.data.email } : {}),
   })

@@ -102,6 +102,37 @@ describe('processarEnvio', () => {
     expect(linhas).toEqual(['Name: Ana', 'Email: ana@exemplo.com', 'Message: I’m investing.', 'who: Investing'])
   })
 
+  test('a per-submission subject replaces the configured one and stays out of the body', async () => {
+    const { enviar, rodar } = cenario({ RESEND_API_KEY: 're_test', FORMS_CONFIG: config })
+    const r = await rodar('contato', {
+      email: 'ana@exemplo.com',
+      mensagem: 'I’m investing.',
+      nw_subject: 'First Look · Investing ·\r\n ana@exemplo.com',
+      page: 'Ry Development',
+    })
+    expect(r.status).toBe(200)
+    const envio = enviar.mock.calls[0]?.[0]
+    expect(envio?.subject).toBe('First Look · Investing · ana@exemplo.com')
+    expect(envio?.to).toEqual(['equipe@exemplo.com'])
+    expect(envio?.text).not.toContain('nw_subject')
+    expect(envio?.text).toContain('page: Ry Development')
+  })
+
+  test('a form field called subject is a body field, not the email subject', async () => {
+    const { enviar, rodar } = cenario({ RESEND_API_KEY: 're_test', FORMS_CONFIG: config })
+    await rodar('contato', { ...valido, subject: 'Investing' })
+    const envio = enviar.mock.calls[0]?.[0]
+    expect(envio?.subject).toBe('Contato')
+    expect(envio?.text).toContain('subject: Investing')
+  })
+
+  test('a blank or oversized per-submission subject is refused or ignored', async () => {
+    const { enviar, rodar } = cenario({ RESEND_API_KEY: 're_test', FORMS_CONFIG: config })
+    expect((await rodar('contato', { ...valido, nw_subject: 'x'.repeat(201) })).status).toBe(422)
+    await rodar('contato', { ...valido, nw_subject: '   ' })
+    expect(enviar.mock.calls[0]?.[0]?.subject).toBe('Contato')
+  })
+
   test('without the key: success pending configuration, one log line without PII', async () => {
     const { enviar, rodar, logs } = cenario({ FORMS_CONFIG: config })
     const r = await rodar('contato', valido)
