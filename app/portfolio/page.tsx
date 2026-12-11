@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { metadataPara } from '@/lib/naranja/metadata'
+import { EMAIL } from '@/lib/site/contact'
 import { galleryPhoto, projectLists } from '@/lib/site/projects'
 
 export const metadata = metadataPara('/portfolio')
@@ -114,7 +115,7 @@ export default async function Portfolio() {
               data-cursor="View Project"
             >
               <div className="ph">
-                <img src={galleryPhoto(p).src} alt={galleryPhoto(p).alt} loading="lazy" />
+                <img src={galleryPhoto(p).src} alt={galleryPhoto(p).alt} />
               </div>
               <figcaption className="cap">
                 <span>{p.titulo}</span>
@@ -156,7 +157,7 @@ export default async function Portfolio() {
               aria-label="Your email"
               autoComplete="email"
             />{' '}
-            <a className="cta" href="mailto:joe@rydevelopmentjc.com">
+            <a className="cta" href={`mailto:${EMAIL}`}>
               Let’s talk
               <span className="arw" aria-hidden="true">
                 <svg viewBox="0 0 48 32">

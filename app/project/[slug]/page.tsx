@@ -13,8 +13,9 @@ import { ProjectGallery } from '@/components/site/project/ProjectGallery'
 import { Roll } from '@/components/site/Roll'
 import { itemPorSlug, paramsDosItens } from '@/lib/naranja/colecao'
 import { metadataPara } from '@/lib/naranja/metadata'
+import { EMAIL } from '@/lib/site/contact'
 import { itens } from '@/lib/site/colecoes/project'
-import { galleryImages, heroLabel, heroLines } from '@/lib/site/project-view'
+import { galleryImages, heroLabel, heroLines, locationRows, moreCards } from '@/lib/site/project-view'
 import { carregarProjetos } from '@/lib/site/sanity-live'
 
 export const dynamicParams = false
@@ -101,10 +102,10 @@ export default async function Project({ params }: Props) {
               </span>
             ))}
             <span className={`hl l${linhas.length + 1}`}>
-              {c.location.map((l, i) => (
+              {locationRows(c.location).map((l, i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: words of one line
                 <span key={i} className="hw b mv loc">
-                  <span style={idx(linhas.length + i)}>{l.text}</span>
+                  <span style={idx(linhas.length + i)}>{l}</span>
                 </span>
               ))}
             </span>
@@ -175,7 +176,7 @@ export default async function Project({ params }: Props) {
           <Lines text={c.more_title} />
         </h2>
         <div className="pjgrid">
-          {c.more.filter((m) => m.photo?.src).map((m, i) => (
+          {moreCards(c.more).map((m, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: editable list
             <Link key={i} className="fig2 sm rvh" href={m.link.href} data-cursor="View Project">
               <div className="ph">
@@ -221,7 +222,7 @@ export default async function Project({ params }: Props) {
               aria-label="Your email"
               autoComplete="email"
             />{' '}
-            <a className="cta" href="mailto:joe@rydevelopmentjc.com">
+            <a className="cta" href={`mailto:${EMAIL}`}>
               Let’s talk
               <span className="arw" aria-hidden="true">
                 <svg viewBox="0 0 48 32">

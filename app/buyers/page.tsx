@@ -3,6 +3,7 @@ import { DragRail } from '@/components/naranja/DragRail'
 import { SiteForm } from '@/components/naranja/SiteForm'
 import { FooterSlot, HeaderSlot } from '@/components/site/Chrome'
 import { metadataPara } from '@/lib/naranja/metadata'
+import { EMAIL } from '@/lib/site/contact'
 
 export const metadata = metadataPara('/buyers')
 
@@ -336,7 +337,7 @@ export default function Buyers() {
               aria-label="Your email"
               autoComplete="email"
             />{' '}
-            <a className="cta" href="mailto:joe@rydevelopmentjc.com">
+            <a className="cta" href={`mailto:${EMAIL}`}>
               Let’s talk
               <span className="arw" aria-hidden="true">
                 <svg viewBox="0 0 48 32">
