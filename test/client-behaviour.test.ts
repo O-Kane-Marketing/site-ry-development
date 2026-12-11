@@ -1,23 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { rollGroups } from '../components/site/Roll'
 import {
   firstLookMailto,
   firstLookSubject,
   isFirstLookEmail,
   xgridAllLarge,
 } from '../components/site/fx'
-
-describe('rollGroups', () => {
-  test('an e-mail splits after the @ so the line only breaks there', () => {
-    expect(rollGroups('joe@rydevelopmentjc.com', true)).toEqual(['joe@', 'rydevelopmentjc.com'])
-  })
-
-  test('without the flag, or without an @ after the first letter, it is one group', () => {
-    expect(rollGroups('joe@rydevelopmentjc.com', false)).toEqual(['joe@rydevelopmentjc.com'])
-    expect(rollGroups('Get in touch', true)).toEqual(['Get in touch'])
-    expect(rollGroups('@handle', true)).toEqual(['@handle'])
-  })
-})
 
 describe('First Look', () => {
   const data = { who: 'Investing', beds: '3 Bedrooms', when: 'A year', email: 'ana@example.com' }

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { MAPS } from '@/lib/site/contact'
+import { EMAIL, MAPS, PHONE, PHONE_HREF } from '@/lib/site/contact'
 import { Roll } from './Roll'
 
 const RING = [
@@ -58,11 +58,11 @@ export function SiteFooter() {
       </div>
       <div className="fcol c2">
         <h4>Contact</h4>
-        <a className="fl" href="mailto:joe@rydevelopmentjc.com" data-roll aria-label="Get in touch">
+        <a className="fl" href={`mailto:${EMAIL}`} data-roll aria-label="Get in touch">
           <Roll text="Get in touch" />
         </a>
-        <a className="fl" href="tel:+19174700007" data-roll aria-label="917-470-0007">
-          <Roll text="917-470-0007" />
+        <a className="fl" href={PHONE_HREF} data-roll aria-label={PHONE}>
+          <Roll text={PHONE} />
         </a>
       </div>
       <div className="fcol c3">
