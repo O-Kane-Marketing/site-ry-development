@@ -148,7 +148,11 @@ export function ProjectGallery({ imagens }: { imagens: Imagem[] }) {
       const img = fig?.querySelector('img')
       if (!img) return
       lastFocus.current = document.activeElement as HTMLElement | null
-      const v = { src: img.currentSrc || img.src, alt: img.alt }
+      // Loop clones carry an empty alt: take it from the original slide with the same image.
+      const original = [...(trilho.current?.querySelectorAll<HTMLImageElement>('.pjs:not(.cl) img') ?? [])].find(
+        (o) => o.getAttribute('src') === img.getAttribute('src'),
+      )
+      const v = { src: img.currentSrc || img.src, alt: img.alt || original?.alt || '' }
       setShown(v)
       setViewed(v)
     }
