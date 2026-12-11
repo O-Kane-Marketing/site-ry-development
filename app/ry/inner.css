@@ -449,6 +449,19 @@ div[tabindex="0"]:focus-visible,.xvw:focus-visible,.xtk:focus-visible,.pjtr:focu
 .lbx-x svg{width:14px;height:14px}
 @media (max-width:600px){.lbx img{max-width:100vw}.lbx-x{height:44px;padding:0 14px;top:14px}}
 html.lbx-open,html.lbx-open body{overflow:hidden}
+/* viewer navigation: crossfading images, prev/next arrows and counter */
+.lbx,.lbx *{cursor:auto!important}.lbx button{cursor:pointer!important}
+.lbx{touch-action:pan-y}
+.lbx-i{display:grid;place-items:center}
+.lbx-i img{grid-area:1/1;opacity:0;transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.lbx-i img[data-current]{opacity:1}
+.lbx.nav img{max-width:calc(100vw - 2*var(--lm) - 2*72px)}
+.lbx-a{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(245,245,237,.32);border-radius:0;background:transparent;color:#F5F5ED;transition:background .3s,border-color .3s}
+.lbx-a svg{width:20px;height:20px;fill:currentColor}
+.lbx-p{left:var(--lm)}.lbx-n{right:var(--lm)}
+.lbx-a:focus-visible{background:rgba(245,245,237,.1);border-color:#F5F5ED;outline:none}@media (hover:hover){.lbx-a:hover{background:rgba(245,245,237,.1);border-color:#F5F5ED}}
+.lbx-c{position:absolute;left:50%;bottom:calc((var(--lt) - 14px)/2);transform:translateX(-50%);color:rgba(245,245,237,.64);font-size:14px;font-weight:500;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.lbx.nav img{max-width:100vw}.lbx-a{top:auto;bottom:14px;transform:none;width:44px;height:44px}.lbx-c{bottom:29px}}
 /* project gallery hidden (no images yet) */
 .pjg[hidden]{display:none!important}
 /* First Look: sending states */

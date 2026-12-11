@@ -23,8 +23,8 @@ export function itensUnicos(
   return { itens, indice }
 }
 
-/** The closing fade, before the dialog leaves the page (`.nw-lightbox` in globals.css). */
-export const FADE_MS = 350
+/** The closing fade, before the dialog leaves the page (`.lbx` transition in app/ry/inner.css). */
+export const FADE_MS = 450
 
 /** The image shown and its neighbours are in the dialog: a change cross-fades, already loaded. */
 export const isNear = (i: number, current: number, total: number): boolean =>

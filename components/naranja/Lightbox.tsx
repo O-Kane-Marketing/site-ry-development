@@ -146,7 +146,15 @@ export function LightboxGroup({
   )
 }
 
-function LightboxDialog({
+const ARROW_PREV = 'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'
+const ARROW_NEXT = 'M4 13h12.17l-5.59 5.59L12 20l8-8-8-8-1.41 1.41L16.17 11H4v2z'
+const pad = (i: number) => (i < 10 ? '0' : '') + i
+
+/**
+ * The image viewer, drawn as the client's `.lbx` (ink veil, outlined Close) with previous/next
+ * arrows and a counter when there is more than one image. Also used by the project gallery.
+ */
+export function LightboxDialog({
   itens,
   indice,
   rotulo,
@@ -164,6 +172,7 @@ function LightboxDialog({
   const dialogo = useRef<HTMLDivElement>(null)
   const fecharBtn = useRef<HTMLButtonElement>(null)
   const toque = useRef<{ x: number; y: number } | null>(null)
+  const [visivel, setVisivel] = useState(false)
   const total = itens.length
   const ir = useCallback(
     (d: number) => aoMudar((indice + d + total) % total),
@@ -176,8 +185,14 @@ function LightboxDialog({
     const html = document.documentElement
     const antes = html.style.overflow
     html.style.overflow = 'hidden'
+    // The site's scroll handlers stand still while an enlarged image is open.
+    html.classList.add('lbx-open')
+    // Next frame: the veil fades in from the closed state (.lbx → .lbx.on).
+    const raf = requestAnimationFrame(() => setVisivel(true))
     return () => {
+      cancelAnimationFrame(raf)
       html.style.overflow = antes
+      html.classList.remove('lbx-open')
     }
   }, [])
 
@@ -209,15 +224,19 @@ function LightboxDialog({
   }
 
   if (!item) return null
+  const classes = ['lbx', visivel && !closing ? 'on' : '', total > 1 ? 'nav' : ''].filter(Boolean)
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: Esc closes from the keyboard
     <div
       ref={dialogo}
       role="dialog"
       aria-modal="true"
       aria-label={rotulo}
-      className="nw-lightbox"
-      data-closing={closing ? '' : undefined}
+      className={classes.join(' ')}
       onKeyDown={aoTeclar}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) aoFechar()
+      }}
       onPointerDown={(e) => {
         toque.current = { x: e.clientX, y: e.clientY }
       }}
@@ -229,59 +248,59 @@ function LightboxDialog({
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - inicio.y)) ir(dx < 0 ? 1 : -1)
       }}
     >
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop click closes, Esc covers keyboard */}
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: Esc on the dialog closes it */}
-      <div className="nw-lightbox__fundo" onClick={aoFechar} data-lightbox-backdrop="" />
-      <figure className="nw-lightbox__figura">
-        <div className="nw-lightbox__images">
-          {itens.map((it, i) =>
-            isNear(i, indice, total) ? (
-              <img
-                key={it.src}
-                src={it.src}
-                alt={i === indice ? it.alt : ''}
-                aria-hidden={i === indice ? undefined : true}
-                data-current={i === indice ? '' : undefined}
-                draggable={false}
-              />
-            ) : null,
-          )}
-        </div>
-        {total > 1 ? (
-          <figcaption aria-live="polite">
-            {indice + 1} / {total}
-          </figcaption>
-        ) : null}
-      </figure>
+      <div className="lbx-i">
+        {itens.map((it, i) =>
+          isNear(i, indice, total) ? (
+            <img
+              key={it.src}
+              src={it.src}
+              alt={i === indice ? it.alt : ''}
+              aria-hidden={i === indice ? undefined : true}
+              data-current={i === indice ? '' : undefined}
+              draggable={false}
+            />
+          ) : null,
+        )}
+      </div>
+      <button
+        ref={fecharBtn}
+        type="button"
+        className="lbx-x"
+        aria-label={labels.close}
+        onClick={aoFechar}
+      >
+        Close
+        <svg viewBox="0 0 14 14" aria-hidden="true">
+          <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" fill="none" />
+        </svg>
+      </button>
       {total > 1 ? (
         <>
           <button
             type="button"
-            className="nw-lightbox__anterior"
+            className="lbx-a lbx-p"
             aria-label={labels.previousImage}
             onClick={() => ir(-1)}
           >
-            ‹
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={ARROW_PREV} fill="currentColor" />
+            </svg>
           </button>
           <button
             type="button"
-            className="nw-lightbox__proxima"
+            className="lbx-a lbx-n"
             aria-label={labels.nextImage}
             onClick={() => ir(1)}
           >
-            ›
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={ARROW_NEXT} fill="currentColor" />
+            </svg>
           </button>
+          <span className="lbx-c" aria-live="polite">
+            {pad(indice + 1)}/{pad(total)}
+          </span>
         </>
       ) : null}
-      <button
-        ref={fecharBtn}
-        type="button"
-        className="nw-lightbox__fechar"
-        aria-label={labels.close}
-        onClick={aoFechar}
-      >
-        ×
-      </button>
     </div>
   )
 }

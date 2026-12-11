@@ -2,49 +2,40 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { LightboxDialog } from '@/components/naranja/Lightbox'
+import { prefereMenosMovimento } from '@/components/naranja/movimento'
 import type { Imagem } from '@/lib/naranja/colecao'
+import { FADE_MS } from '@/lib/naranja/lightbox'
 
 const COPIAS = [0, 1, 2, 3, 4]
 const ORIGINAL = 2
-
-type Viewed = { src: string; alt: string }
 
 export function ProjectGallery({ imagens }: { imagens: Imagem[] }) {
   const trilho = useRef<HTMLDivElement>(null)
   const contador = useRef<HTMLSpanElement>(null)
   const anterior = useRef<HTMLButtonElement>(null)
   const proximo = useRef<HTMLButtonElement>(null)
-  // Image viewer (client change 1): a click on a slide that was not a drag enlarges it.
-  const [viewed, setViewed] = useState<Viewed | null>(null)
-  const [shown, setShown] = useState<Viewed | null>(null)
-  const [mounted, setMounted] = useState(false)
-  const closeBtn = useRef<HTMLButtonElement>(null)
+  // Image viewer (client change 1): a click on a slide that was not a drag enlarges it; the viewer
+  // steps through the project's images (the originals, not the loop clones).
+  const [aberta, setAberta] = useState<number | null>(null)
+  const [closing, setClosing] = useState(false)
   const lastFocus = useRef<HTMLElement | null>(null)
   // Stable across renders that pass an equal list: the carousel only re-arms when the images change.
   const n = imagens.length
   const sources = imagens.map((i) => i.src).join('\n')
 
-  useEffect(() => setMounted(true), [])
-
   useEffect(() => {
-    if (!viewed) return
-    const html = document.documentElement
-    html.classList.add('lbx-open')
-    closeBtn.current?.focus({ preventScroll: true })
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setViewed(null)
-      else if (e.key === 'Tab') {
-        e.preventDefault()
-        closeBtn.current?.focus()
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      html.classList.remove('lbx-open')
-      lastFocus.current?.focus({ preventScroll: true })
-    }
-  }, [viewed])
+    if (!closing) return
+    const timer = setTimeout(
+      () => {
+        setClosing(false)
+        setAberta(null)
+        lastFocus.current?.focus({ preventScroll: true })
+      },
+      prefereMenosMovimento() ? 0 : FADE_MS,
+    )
+    return () => clearTimeout(timer)
+  }, [closing])
 
   useEffect(() => {
     const tr = trilho.current
@@ -145,16 +136,11 @@ export function ProjectGallery({ imagens }: { imagens: Imagem[] }) {
     const aoVoltar = () => move(-1)
     const aoAvancar = () => move(1)
     const open = (fig: Element | null | undefined) => {
-      const img = fig?.querySelector('img')
-      if (!img) return
+      const src = fig?.querySelector('img')?.getAttribute('src')
+      const i = imagens.findIndex((img) => img.src === src)
+      if (i < 0) return
       lastFocus.current = document.activeElement as HTMLElement | null
-      // Loop clones carry an empty alt: take it from the original slide with the same image.
-      const original = [...(trilho.current?.querySelectorAll<HTMLImageElement>('.pjs:not(.cl) img') ?? [])].find(
-        (o) => o.getAttribute('src') === img.getAttribute('src'),
-      )
-      const v = { src: img.currentSrc || img.src, alt: img.alt || original?.alt || '' }
-      setShown(v)
-      setViewed(v)
+      setAberta(i)
     }
     // A click after a drag never gets here: `semClique` swallows it in the capture phase.
     const aoClicar = (e: MouseEvent) => open((e.target as Element).closest?.('.pjs'))
@@ -293,35 +279,16 @@ export function ProjectGallery({ imagens }: { imagens: Imagem[] }) {
           </Fragment>
         ))}
       </div>
-      {mounted
+      {aberta !== null
         ? createPortal(
-            // biome-ignore lint/a11y/useKeyWithClickEvents: Esc closes from the keyboard
-            <div
-              className={viewed ? 'lbx on' : 'lbx'}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Image viewer"
-              aria-hidden={viewed ? undefined : true}
-              onClick={(e) => {
-                if (e.target === e.currentTarget) setViewed(null)
-              }}
-            >
-              {/* The last image stays while the viewer fades out. */}
-              {shown ? <img src={shown.src} alt={shown.alt} /> : null}
-              <button
-                ref={closeBtn}
-                type="button"
-                className="lbx-x"
-                aria-label="Close image"
-                tabIndex={viewed ? undefined : -1}
-                onClick={() => setViewed(null)}
-              >
-                Close
-                <svg viewBox="0 0 14 14" aria-hidden="true">
-                  <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" fill="none" />
-                </svg>
-              </button>
-            </div>,
+            <LightboxDialog
+              itens={imagens}
+              indice={aberta}
+              rotulo="Image viewer"
+              closing={closing}
+              aoMudar={setAberta}
+              aoFechar={() => setClosing(true)}
+            />,
             document.body,
           )
         : null}
