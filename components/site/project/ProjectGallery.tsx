@@ -285,7 +285,7 @@ export function ProjectGallery({ imagens }: { imagens: Imagem[] }) {
                   aria-hidden={original ? undefined : true}
                 >
                   <div className="ph">
-                    <img src={img.src} alt={original ? img.alt : ''} />
+                    <img src={img.src} alt={original ? img.alt : ''} loading="lazy" />
                   </div>
                 </figure>
               )
@@ -339,7 +339,7 @@ export function ProjectGallery({ imagens }: { imagens: Imagem[] }) {
           </button>
         </div>
         <span className="pjc" ref={contador}>
-          01/03
+          {`01/${n < 10 ? '0' : ''}${n}`}
         </span>
       </div>
     </>

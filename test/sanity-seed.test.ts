@@ -74,3 +74,13 @@ describe('Sanity seed', () => {
     expect(Object.keys(JSON.parse(calls.at(-1)?.body as string).mutations[0])).toEqual(['createOrReplace'])
   })
 })
+
+test('a field left empty in code is not written to the document', () => {
+  const [doc] = itemsToDocuments(
+    'project',
+    [{ slug: 'a', titulo: 'A', ordem: 0, rota: '/project/a', raiz: { tag: 'div', props: {} }, campos: { cover: null, overview_text: 'x' } }],
+    new Map(),
+  )
+  expect('cover' in doc).toBe(false)
+  expect(doc.overview_text).toBe('x')
+})

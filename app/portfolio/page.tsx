@@ -114,7 +114,7 @@ export default async function Portfolio() {
               data-cursor="View Project"
             >
               <div className="ph">
-                <img src={galleryPhoto(p).src} alt={galleryPhoto(p).alt} />
+                <img src={galleryPhoto(p).src} alt={galleryPhoto(p).alt} loading="lazy" />
               </div>
               <figcaption className="cap">
                 <span>{p.titulo}</span>

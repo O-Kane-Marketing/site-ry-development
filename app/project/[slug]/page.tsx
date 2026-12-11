@@ -14,6 +14,7 @@ import { Roll } from '@/components/site/Roll'
 import { itemPorSlug, paramsDosItens } from '@/lib/naranja/colecao'
 import { metadataPara } from '@/lib/naranja/metadata'
 import { itens } from '@/lib/site/colecoes/project'
+import { galleryImages, heroLabel, heroLines } from '@/lib/site/project-view'
 import { carregarProjetos } from '@/lib/site/sanity-live'
 
 export const dynamicParams = false
@@ -82,13 +83,9 @@ export default async function Project({ params }: Props) {
   const item = itemPorSlug(await carregarProjetos(), slug)
   if (!item) notFound()
   const c = item.campos
-  const linhas = c.hero_title
-    ? c.hero_title.split('\n')
-    : [item.titulo, ...(c.subtitle ? [c.subtitle] : [])]
-  // As the HTML: the hero_title pages read "Title, Neighborhood, City"; the others "Title, Subtitle".
-  const rotulo = c.hero_title
-    ? `${item.titulo}, ${c.location.map((l) => l.text).join(' ')}`
-    : [item.titulo, c.subtitle].filter(Boolean).join(', ')
+  const linhas = heroLines(item)
+  const rotulo = heroLabel(item)
+  const galeria = galleryImages(c.gallery)
   return (
     <RaizDoItem raiz={item.raiz}>
       <section className="hero pjh">
@@ -163,9 +160,9 @@ export default async function Project({ params }: Props) {
         </div>
       </section>
 
-      {c.gallery.length > 0 && (
+      {galeria.length > 0 && (
         <section className="pjg" aria-label="Project gallery">
-          <ProjectGallery imagens={c.gallery.map((g) => g.image)} />
+          <ProjectGallery imagens={galeria} />
         </section>
       )}
 
@@ -178,11 +175,11 @@ export default async function Project({ params }: Props) {
           <Lines text={c.more_title} />
         </h2>
         <div className="pjgrid">
-          {c.more.map((m, i) => (
+          {c.more.filter((m) => m.photo?.src).map((m, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: editable list
             <Link key={i} className="fig2 sm rvh" href={m.link.href} data-cursor="View Project">
               <div className="ph">
-                <img src={m.photo.src} alt={m.photo.alt} />
+                <img src={m.photo.src} alt={m.photo.alt} loading="lazy" />
               </div>
               <figcaption className="cap">
                 <span>{m.link.texto}</span>

@@ -13,7 +13,7 @@ export type CamposProject = {
   stats_label: string
   stats: { label: string; value: string }[]
   /** Wide image under the hero; the section is left out when the project has none yet. */
-  cover?: Imagem
+  cover?: Imagem | null
   overview_label: string
   overview_title: string
   /** Overview paragraph on the project page. */
@@ -288,6 +288,7 @@ export const itens: ItemProject[] = [
           "value": "Site plan approved"
         }
       ],
+      "cover": null,
       "overview_label": "Overview",
       "overview_title": "Twenty rental homes in Journal Square.",
       "overview_text": "Twenty rental homes in a four-story building on two lots on Oakland Avenue, inside the Journal Square 2060 redevelopment area. The site plan is approved by the Jersey City Planning Board. Join the list for floor plans and leasing dates.",
@@ -416,6 +417,7 @@ export const itens: ItemProject[] = [
           "value": "NC-1 Commercial"
         }
       ],
+      "cover": null,
       "overview_label": "Overview",
       "overview_title": "A new address on the main street of The Heights.",
       "overview_text": "Fifty feet of frontage on Central Avenue, the neighborhood shopping district at the heart of The Heights. A 0.10-acre lot zoned NC-1, where a 1940s three-story building will make way for a new mixed-use address. Join the list to see the plans before anyone else does.",

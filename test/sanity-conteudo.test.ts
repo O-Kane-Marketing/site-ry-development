@@ -53,6 +53,16 @@ describe('Sanity content in the build', () => {
     expect(itens[1]).toEqual(item('b'))
   })
 
+  test('an image left empty in code (cover: null) is filled from the Studio once uploaded', () => {
+    const semCapa = { ...item('a'), campos: { ...item('a').campos, capa: null } }
+    const doc = { _id: idDoItem('projetos', 'a'), capa: { _type: 'image', asset: { _ref: 'image-h-10x10-jpg' }, alt: '' } }
+    expect(mesclarItens('projetos', [semCapa], [doc], ctx).itens[0].campos.capa).toEqual({
+      src: 'https://cdn.sanity.io/images/p1/production/h-10x10.jpg',
+      alt: '',
+    })
+    expect(mesclarItens('projetos', [semCapa], [{ _id: idDoItem('projetos', 'a') }], ctx).itens[0].campos.capa).toBeNull()
+  })
+
   test('the module source round-trips', () => {
     const f = fonte([item('a')])
     expect(lerItens(f)).toEqual([item('a')])
