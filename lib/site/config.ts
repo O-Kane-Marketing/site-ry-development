@@ -12,6 +12,10 @@ export type ConfigSite = RotasSite & {
   logo: string | null
   /** Share image under public/ (1200×630 cut chosen by the pipeline); null → brand colors. */
   og: string | null
+  /** Alt text of the share image, as the client's HTML writes it. */
+  ogAlt: string
+  /** Browser UI color (theme-color). */
+  corTema: string
   cores: { fundo: string; texto: string; destaque: string }
   consentimento: TextosConsentimento
 }
@@ -21,7 +25,9 @@ export const site: ConfigSite = {
   "descricao": "Ry Development builds homes that look like nothing else on the block and hold up to real life. Jersey City, NJ.",
   "idioma": "en",
   "logo": null,
-  "og": "/og/compartilhamento.jpg",
+  "og": "/og-image.jpg",
+  "ogAlt": "Ry Development — You’ll never see most of it. You’ll live with all of it.",
+  "corTema": "#1F1202",
   "cores": {
     "fundo": "#151311",
     "texto": "#f6f1ea",
