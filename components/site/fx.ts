@@ -243,13 +243,19 @@ export function initSite() {
     })
   })
 
-  /* Portal section (desktop): the button sits 40px below the list */
+  /* Portal section (desktop): the buttons end where the panel ends, at least 40px below the list;
+     on short screens the panel grows down to the buttons so both still end on the same line */
   function invBtn() {
     $$('.inv').forEach((s) => {
-      const ol = s.querySelector('ol'), b = s.querySelector('.btns')
+      const ol = s.querySelector('ol'), b = s.querySelector('.btns'), pn = s.querySelector('.panel')
       if (!ol || !b) return
+      if (pn) pn.style.removeProperty('height')
       if (innerWidth < 1024) { b.style.top = ''; return }
-      b.style.top = (ol.offsetTop + ol.offsetHeight + 40) + 'px'
+      const belowList = ol.offsetTop + ol.offsetHeight + 40
+      if (!pn) { b.style.top = belowList + 'px'; return }
+      const atPanelEnd = pn.offsetTop + pn.offsetHeight - b.offsetHeight
+      if (belowList > atPanelEnd) pn.style.height = (belowList + b.offsetHeight - pn.offsetTop) + 'px'
+      b.style.top = Math.max(belowList, atPanelEnd) + 'px'
     })
   }
   /* Fixed-height sections (desktop): if the content grows, the section grows and keeps the top gap at the bottom too */
