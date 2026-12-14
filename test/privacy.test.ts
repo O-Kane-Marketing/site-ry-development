@@ -28,6 +28,10 @@ describe('privacy policy copy', () => {
     ])
   })
 
+  test('lists every device detail the approved text names', () => {
+    expect(privacy.blocks[1]?.body.flat()).toContain('Device information and operating system')
+  })
+
   test('names the company in the introduction', () => {
     expect(privacy.blocks[0]?.body[0]).toStartWith('Welcome to m2m ventures group llc')
   })

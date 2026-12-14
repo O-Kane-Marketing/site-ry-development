@@ -42,7 +42,7 @@ export const privacy = {
           'IP address and browser type',
           'Pages visited and time spent on our site',
           'Referring website addresses',
-          'Device information',
+          'Device information and operating system',
         ],
       ],
     },
