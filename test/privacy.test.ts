@@ -28,7 +28,7 @@ describe('privacy policy copy', () => {
     ])
   })
 
-  test('lists every device detail the approved text names', () => {
+  test('keeps the operating system in the device item', () => {
     expect(privacy.blocks[1]?.body.flat()).toContain('Device information and operating system')
   })
 
