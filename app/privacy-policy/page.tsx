@@ -70,10 +70,6 @@ export default function PrivacyPolicy() {
               <dd>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
               </dd>
-              <dt>Phone</dt>
-              <dd>
-                <a href={contact.phoneHref}>{contact.phone}</a>
-              </dd>
               <dt>Company</dt>
               <dd>{privacy.company}</dd>
               <dt>Mailing address</dt>
